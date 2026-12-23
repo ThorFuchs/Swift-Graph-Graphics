@@ -92,19 +92,22 @@ private struct Ink {
         values = bytes.map { 1 - Float($0) / 255 }
     }
 
-    /// The ink inside a box in scene coordinates, without the pixels that `other` already draws on.
-    func amount(in frame: GraphRect, canvas: GraphRect, scale: Double, freeIn other: Ink? = nil) -> Double {
+    /// The ink of one pixel, none outside of the image.
+    func at(_ x: Int, _ y: Int) -> Double {
+        x >= 0 && y >= 0 && x < width && y < height ? Double(values[y * width + x]) : 0
+    }
+
+    /// The pixels of a box in scene coordinates.
+    func pixels(in frame: GraphRect, canvas: GraphRect, scale: Double) -> [(x: Int, y: Int)] {
         let left = max(0, Int(((frame.x - canvas.x) * scale).rounded(.down))), right = min(width, Int(((frame.maxX - canvas.x) * scale).rounded(.up)))
         let top = max(0, Int(((frame.y - canvas.y) * scale).rounded(.down))), bottom = min(height, Int(((frame.maxY - canvas.y) * scale).rounded(.up)))
-        var sum = 0.0
-        for y in top..<max(top, bottom) {
-            for x in left..<max(left, right) {
-                // Fills of nodes and groups are lighter than this, lines and their soft edges darker.
-                if let other, x < other.width, y < other.height, other.values[y * other.width + x] > 0.12 { continue }
-                sum += Double(values[y * width + x])
-            }
-        }
-        return sum
+        return (top..<max(top, bottom)).flatMap { y in (left..<max(left, right)).map { (x: $0, y: y) } }
+    }
+
+    func amount(at pixels: [(x: Int, y: Int)]) -> Double { pixels.reduce(0) { $0 + at($1.x, $1.y) } }
+
+    func amount(in frame: GraphRect, canvas: GraphRect, scale: Double) -> Double {
+        amount(at: pixels(in: frame, canvas: canvas, scale: scale))
     }
 }
 
@@ -113,6 +116,7 @@ private struct Part {
     let name: String
     let frame: GraphRect
     let without: GraphScene
+    var isRoute = false
 
     /// Everything visible, one part at a time.
     static func all(_ scene: GraphScene) throws -> [Part] {
@@ -146,7 +150,7 @@ private struct Part {
             edges[index] = edge(value, sections: [], label: value.label)
             // Room for the pen, and for a line that is exactly horizontal.
             let bounds = try #require(interaction.frame(of: .edge(value.id)))
-            parts.append(.init(name: "route \(value.id)", frame: bounds.insetBy(-4), without: try with(edges: edges)))
+            parts.append(.init(name: "route \(value.id)", frame: bounds.insetBy(-4), without: try with(edges: edges), isRoute: true))
         }
         return parts
     }
@@ -155,8 +159,8 @@ private struct Part {
 /// How much of the ink of every part `image` shows, compared with the reference: 1 is the same, 0 is missing.
 ///
 /// A mean over the page misses small parts: all labels together are less than one percent of it.
-/// Only pixels that belong to the part alone count. Routes of an indented tree share a trunk, where
-/// one more line changes nothing but the soft edges.
+/// The box around a route also holds other nodes and lines, and routes of an indented tree share a
+/// trunk. So for routes only the pixels count that clearly change without it, and their neighbors.
 private func shares(_ image: CGImage, of scene: GraphScene, scale: Double) throws -> [(part: Part, share: Double)] {
     let renderer = GraphRenderer(scene), canvas = renderer.drawing.canvas
     let reference = try Ink(renderer.image(scale: scale)), candidate = try Ink(image)
@@ -165,10 +169,14 @@ private func shares(_ image: CGImage, of scene: GraphScene, scale: Double) throw
         let other = GraphRenderer(part.without)
         try #require(other.drawing.canvas.x == canvas.x && other.drawing.canvas.y == canvas.y, "\(part.name)")
         let without = try Ink(other.image(scale: scale))
-        func own(_ ink: Ink) -> Double { ink.amount(in: part.frame, canvas: canvas, scale: scale, freeIn: without) }
-        let background = own(without), expected = own(reference) - background
+        var pixels = reference.pixels(in: part.frame, canvas: canvas, scale: scale)
+        if part.isRoute {
+            func changes(_ x: Int, _ y: Int) -> Bool { abs(reference.at(x, y) - without.at(x, y)) > 0.2 }
+            pixels = pixels.filter { p in (-1...1).contains { dy in (-1...1).contains { dx in changes(p.x + dx, p.y + dy) } } }
+        }
+        let background = without.amount(at: pixels), expected = reference.amount(at: pixels) - background
         #expect(expected > 0, "\(part.name) has ink")
-        return (part, (own(candidate) - background) / expected)
+        return (part, (candidate.amount(at: pixels) - background) / expected)
     }
 }
 
