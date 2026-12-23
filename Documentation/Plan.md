@@ -11,7 +11,7 @@ Keep semantic input and measured text separate from placement. Providers return 
 | [GG03](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/3) | Radial trees and two-sided mind maps | Implemented |
 | [GG04](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/4) | SwiftUI interaction, accessibility, PDF and SVG | Implemented; the [VoiceOver check](Profiles.md#check-with-voiceover) needs a person |
 | [GG05](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/5) | Graphviz as the first automatic provider | Implemented as a [separate package](../Integrations/Graphviz) |
-| [GG06](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/6) | ElkSwift experiment and comparison | Done, [recommendation: defer](ElkComparison.md) |
+| [GG06](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/6) | ElkSwift experiment and comparison | Done, [not adopted](ElkComparison.md) |
 | [GG07](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/7) | Examples, support matrix and evidence | [Documented](Profiles.md); the clean consumer waits for a binary release |
 
 What remains after a Swift-GraphViz release with layout geometry:

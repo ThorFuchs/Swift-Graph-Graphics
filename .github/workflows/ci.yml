@@ -117,16 +117,3 @@ jobs:
         with:
           name: gallery
           path: ${{ runner.temp }}/gallery
-      - name: Test and measure the ElkSwift experiment
-        working-directory: Swift-Graph-Graphics/Experiments/ElkComparison
-        run: |
-          swift test
-          swift build -c release
-          mkdir -p "$RUNNER_TEMP/elk"
-          swift run -c release elk-comparison images "$RUNNER_TEMP/elk"
-          swift run -c release elk-comparison robust | tee "$RUNNER_TEMP/elk/robust.md"
-          swift run -c release elk-comparison | tee "$RUNNER_TEMP/elk/comparison.md"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: elk-comparison
-          path: ${{ runner.temp }}/elk

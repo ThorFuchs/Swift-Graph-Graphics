@@ -6,10 +6,10 @@ All work packages are implemented; [the plan](Plan.md) lists what is left. Publi
 
 ## Rules
 
-- Keep developer-specific paths and unreleased pins out of the root package. The packages in `Integrations` and `Experiments` use relative sibling paths.
+- Keep developer-specific paths and unreleased pins out of the root package. The package in `Integrations` uses relative sibling paths.
 - Swift-GraphViz owns units and the direction of y. Convert nothing twice.
 - Build the bridge from source for joint work. Check a clean checkout with the released binary separately.
-- ElkSwift stays pinned to the measured revision and outside of every product.
+- Graphviz is the only automatic graph provider. ElkSwift was compared and [not adopted](ElkComparison.md).
 
 ## Checks
 
@@ -24,7 +24,6 @@ Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
 swift test --manifest-cache none
 swift test -c release
 cd ../Swift-Graph-Graphics/Integrations/Graphviz && swift test
-cd ../../Experiments/ElkComparison && swift test
 ```
 
 The XCFramework command assumes Apple silicon. Without `Artifacts/`, `GraphvizEngine.supportsLayout` is false and the layout tests of Swift-GraphViz are skipped, so a green run doesn't cover the new interface. Follow both CI workflows for the simulator and Xcode versions.

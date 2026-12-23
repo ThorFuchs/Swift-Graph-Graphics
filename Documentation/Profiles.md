@@ -39,7 +39,7 @@ The provider is in [Integrations/Graphviz](../Integrations/Graphviz) until Swift
 
 ## Not supported
 
-Matrix, icicle and sunburst charts, circle packing, treemaps, swimlanes, sequence diagrams, complete UML notation, and parsing of DOT, Mermaid or PlantUML. Boxes and arrows alone don't make these. [ElkSwift](ElkComparison.md) remains an experiment.
+Matrix, icicle and sunburst charts, circle packing, treemaps, swimlanes, sequence diagrams, complete UML notation, and parsing of DOT, Mermaid or PlantUML. Boxes and arrows alone don't make these. [ElkSwift](ElkComparison.md) was compared and isn't used.
 
 ## Use in Swift Diagram Engine
 

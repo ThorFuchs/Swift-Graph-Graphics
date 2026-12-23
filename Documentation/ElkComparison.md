@@ -1,8 +1,6 @@
 # ElkSwift compared with Graphviz dot
 
-**Recommendation: defer.** ElkSwift draws clear orthogonal routes and handles nested groups and edge labels, but revision `32f8042` ignores ports, ends the process on graphs with groups and ports, can't be cancelled, and takes three to five times as long as dot. Graphviz stays the only automatic graph provider. ElkSwift isn't a dependency of any product; the experiment lives in [Experiments/ElkComparison](../Experiments/ElkComparison).
-
-Look again when a release reads `portConstraints` and the crash is fixed. The test `portsAreStillIgnored` then fails, and `elk-comparison robust` shows whether the crash is gone.
+**Not adopted, decided on 2026-12-23.** ElkSwift draws clear orthogonal routes and handles nested groups and edge labels, but revision `32f8042` ignores ports, ends the process on graphs with groups and ports, can't be cancelled, and takes three to five times as long as dot. Graphviz stays the only automatic graph provider. The code of the experiment was removed after the decision; it is [kept in the history](https://github.com/ThorFuchs/Swift-Graph-Graphics/tree/edc2e8215dc405fd4fb0036cc5971b7f4a2ca0c0/Experiments/ElkComparison).
 
 | | dot | ElkSwift |
 | --- | --- | --- |
@@ -70,20 +68,8 @@ Twenty random graphs per line, each in its own process. "Defects" means that a r
 - **Repeatable** compares all runs in one process and the exact geometry of two processes. ElkSwift gives a different result per process for the plain graph with 500 nodes. That rules out caching or comparing its geometry between launches.
 - dot refuses the largest graphs with groups: Swift-GraphViz limits a drawing to 16,384 points per side. ElkSwift draws them 35,366 points high.
 
-Linux x86_64 in a container with 4 cores, Swift 6.4.2, release build, 2026-12-23. Two runs to warm up, then 30 samples (10 for 500 nodes). Other work ran on the machine at times, so treat differences below 30% as noise. CI repeats all of it on Apple silicon and keeps the tables in the artifact `elk-comparison`.
+Linux x86_64 in a container with 4 cores, Swift 6.4.2, release build, 2026-12-23. Two runs to warm up, then 30 samples (10 for 500 nodes). Other work ran on the machine at times, so treat differences below 30% as noise. It was not measured on Apple silicon.
 
 ## Time limit and cancellation
 
 `ELK.layout` takes a timeout and checks it between phases: with 1 ms, a graph of 200 nodes and 597 edges stopped after about 10 ms and threw. There is no way to stop a layout from outside, so an obsolete request runs on until it ends or times out; `GraphLayoutSession` drops its result. Graphviz has neither a timeout nor cancellation. Both need the limits on graph size.
-
-## Repeat it
-
-With Swift-GraphViz as a sibling and its bridge built, see the [integration package](Profiles.md#run-the-examples):
-
-```sh
-cd Experiments/ElkComparison
-swift test
-swift run -c release elk-comparison robust
-swift run -c release elk-comparison
-swift run -c release elk-comparison images /tmp/elk
-```
