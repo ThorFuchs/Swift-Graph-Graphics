@@ -1,0 +1,31 @@
+{
+  "name": "GroupedControlFlow",
+  "direction": "right",
+  "units": "pt",
+  "groups": [
+    { "id": "service", "label": { "text": "Dienst", "width": 42, "height": 15 } },
+    { "id": "checks", "parent": "service", "label": { "text": "Prüfungen", "width": 62, "height": 15 } },
+    { "id": "output", "label": { "text": "Output", "width": 42, "height": 15 } }
+  ],
+  "nodes": [
+    { "id": "entry", "label": "Input", "width": 72, "height": 36 },
+    { "id": "parse", "label": "Parse", "width": 84, "height": 60, "group": "service",
+      "ports": [ { "id": "ok", "side": "right", "offset": 15 }, { "id": "error", "side": "right", "offset": 45 }, { "id": "in", "side": "left", "offset": 30 } ] },
+    { "id": "syntax", "label": "Syntax", "width": 88, "height": 32, "group": "checks" },
+    { "id": "größe", "label": "Größe", "width": 88, "height": 32, "group": "checks" },
+    { "id": "draw", "label": "描画 Draw", "width": 104, "height": 36, "group": "output" },
+    { "id": "log", "label": "Log", "width": 64, "height": 32, "group": "output" },
+    { "id": "idle", "label": "Isolated", "width": 80, "height": 32 }
+  ],
+  "edges": [
+    { "id": "read", "source": "entry", "target": { "node": "parse", "port": "in" }, "label": { "text": "DOT", "width": 28, "height": 14 } },
+    { "id": "valid", "source": { "node": "parse", "port": "ok" }, "target": { "group": "checks" }, "label": { "text": "gültig", "width": 36, "height": 14 } },
+    { "id": "invalid", "source": { "node": "parse", "port": "error" }, "target": "log", "label": { "text": "error", "width": 30, "height": 14 } },
+    { "id": "order", "source": "syntax", "target": "größe", "isConstraint": true },
+    { "id": "retry", "source": "syntax", "target": "syntax", "label": { "text": "retry", "width": 28, "height": 14 } },
+    { "id": "s1", "source": "syntax", "target": "draw" },
+    { "id": "s2", "source": "größe", "target": "draw", "arrows": "both" },
+    { "id": "s3", "source": "größe", "target": "draw", "arrows": "none" },
+    { "id": "back", "source": "draw", "target": "entry" }
+  ]
+}

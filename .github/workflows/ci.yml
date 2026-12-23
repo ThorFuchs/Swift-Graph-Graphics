@@ -65,3 +65,41 @@ jobs:
           xcodebuild test -scheme Swift-Graph-Graphics-Package \
             -destination "platform=iOS Simulator,id=$simulator" \
             -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+
+  graphviz:
+    name: Graphviz integration on macOS
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: Swift-Graph-Graphics
+      - name: Check out Swift-GraphViz as a sibling
+        # The branch of the same name if there is one, otherwise main.
+        run: |
+          git clone --depth 1 --branch "$BRANCH" https://github.com/ThorFuchs/Swift-GraphViz.git \
+            || git clone --depth 1 https://github.com/ThorFuchs/Swift-GraphViz.git
+          git -C Swift-GraphViz log -1 --format='Swift-GraphViz %H'
+      - name: Build the bridge
+        run: |
+          rustup toolchain install 1.94.1 --profile minimal
+          rustup default 1.94.1
+          rustup target add aarch64-apple-darwin aarch64-apple-ios-sim
+          Swift-GraphViz/Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
+      - name: Test the integration
+        working-directory: Swift-Graph-Graphics/Integrations/Graphviz
+        run: swift test
+      - name: Draw the examples and measure placement
+        working-directory: Swift-Graph-Graphics/Integrations/Graphviz
+        run: |
+          swift build -c release
+          swift run -c release graph-gallery images "$RUNNER_TEMP/gallery"
+          swift run -c release graph-gallery measure | tee "$RUNNER_TEMP/gallery/measurements.csv"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: gallery
+          path: ${{ runner.temp }}/gallery

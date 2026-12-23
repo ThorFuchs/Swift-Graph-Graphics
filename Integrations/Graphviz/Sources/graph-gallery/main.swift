@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: Apache-2.0
+// Draws every supported profile, or measures placement times:
+//   swift run graph-gallery images <folder>
+//   swift run -c release graph-gallery measure
+import Foundation
+import GraphGraphicsCore
+import GraphGraphicsGraphviz
+
+let examples = (0..<5).reduce(URL(fileURLWithPath: #filePath)) { url, _ in url.deletingLastPathComponent() }.appendingPathComponent("Examples")
+
+func read<Value: Decodable>(_ type: Value.Type, _ name: String) throws -> Value {
+    try JSONDecoder().decode(type, from: Data(contentsOf: examples.appendingPathComponent(name + ".json")))
+}
+
+func images(in folder: URL) throws {
+    let tree = try read([TreeItem].self, "tree")
+    let flow = try read(MeasuredGraph.self, "control-flow"), grouped = try read(MeasuredGraph.self, "grouped-control-flow")
+    let network = try MeasuredGraph(name: flow.name, nodes: flow.nodes, edges: flow.edges)
+    var scenes: [(String, GraphScene)] = [
+        ("prepared-directed-network", try read(GraphScene.self, "prepared-directed-network")),
+        ("indented-tree", try IndentedTreeLayout().layout(tree)),
+        ("tidy-tree", try TidyTreeLayout().layout(tree)),
+        ("radial-node-tree", try RadialTreeLayout().layout(tree)),
+        ("mindmap", try MindMapLayout().layout(tree)),
+        ("control-flow", try GraphvizGraphLayout().layout(flow)),
+        ("control-flow-groups", try GraphvizGraphLayout().layout(grouped)),
+    ]
+    for engine in GraphvizGraphLayout.Engine.allCases where engine != .dot {
+        scenes.append(("network-\(engine.rawValue)", try GraphvizGraphLayout(engine).layout(network)))
+    }
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    for (name, scene) in scenes {
+        for (suffix, style) in [("", GraphStyle.light), ("-dark", .dark)] {
+            let svg = SVGExporter(style: style, title: name).svg(scene)
+            try Data(svg.utf8).write(to: folder.appendingPathComponent("\(name)\(suffix).svg"))
+        }
+        print("\(name): \(scene.nodes.count) nodes, \(scene.edges.count) edges, \(Int(scene.width)) × \(Int(scene.height)) pt",
+              scene.diagnostics.map { "\($0.code.rawValue) \($0.element ?? ""): \($0.message)" }.joined(separator: "; "))
+    }
+}
+
+/// A repeatable tree with `count` nodes and one to four children for each inner node.
+func tree(_ count: Int) throws -> [TreeItem] {
+    try (0..<count).map { index in
+        .init(try .init(id: .init("n\(index)"), label: "", width: Double(60 + index * 37 % 90), height: Double(20 + index * 13 % 20)),
+              parent: index == 0 ? nil : .init("n\((index - 1) / (1 + index % 4 + 1))"))
+    }
+}
+
+/// Median and 95th percentile in milliseconds, after three runs to warm up.
+func time(_ name: String, _ count: Int, samples: Int = 30, _ body: () throws -> Void) rethrows {
+    var times: [Double] = []
+    for index in 0..<(samples + 3) {
+        let duration = try ContinuousClock().measure(body)
+        if index >= 3 { times.append(Double(duration.components.attoseconds) / 1e15 + Double(duration.components.seconds) * 1e3) }
+    }
+    times.sort()
+    let p95 = times[min(times.count - 1, Int((Double(times.count) * 0.95).rounded(.up)) - 1)]
+    print("\(name),\(count),\(samples),\(String(format: "%.3f,%.3f", times[times.count / 2], p95))")
+}
+
+func measure() throws {
+    print("layout,nodes,samples,median ms,p95 ms")
+    for count in [50, 500, 5_000] {
+        let items = try tree(count)
+        try time("indented", count) { _ = try IndentedTreeLayout().layout(items) }
+        try time("tidy", count) { _ = try TidyTreeLayout().layout(items) }
+        try time("radial", count) { _ = try RadialTreeLayout().layout(items) }
+        try time("mindmap", count) { _ = try MindMapLayout().layout(items) }
+        let scene = try TidyTreeLayout().layout(items)
+        time("svg export", count) { _ = SVGExporter().svg(scene) }
+    }
+    let flow = try read(MeasuredGraph.self, "control-flow"), grouped = try read(MeasuredGraph.self, "grouped-control-flow")
+    try time("dot control-flow", flow.nodes.count) { _ = try GraphvizGraphLayout().layout(flow) }
+    try time("dot grouped-control-flow", grouped.nodes.count) { _ = try GraphvizGraphLayout().layout(grouped) }
+}
+
+switch CommandLine.arguments.dropFirst().first {
+case "images" where CommandLine.arguments.count == 3: try images(in: URL(fileURLWithPath: CommandLine.arguments[2]))
+case "measure": try measure()
+default:
+    print("usage: graph-gallery images <folder> | measure")
+    exit(2)
+}
