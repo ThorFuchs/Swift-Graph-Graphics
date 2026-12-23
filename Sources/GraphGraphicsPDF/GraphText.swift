@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: Apache-2.0
+#if canImport(CoreText)
+import CoreGraphics
+import CoreText
+import Foundation
+import GraphGraphicsCore
+
+/// Measures and draws labels with Core Text. Use it for both, so that boxes fit their text.
+public struct GraphText: Sendable {
+    public let font: GraphStyle.Font
+
+    public init(font: GraphStyle.Font) { self.font = font }
+
+    var ctFont: CTFont {
+        guard let name = font.name else {
+            return CTFontCreateUIFontForLanguage(.system, font.size, nil) ?? CTFontCreateWithName("Helvetica" as CFString, font.size, nil)
+        }
+        return CTFontCreateWithName(name as CFString, font.size, nil)
+    }
+
+    /// Whether Core Text finds the named font. It silently draws another one otherwise.
+    public var isAvailable: Bool {
+        guard let name = font.name else { return true }
+        let found = ctFont
+        return [CTFontCopyPostScriptName(found), CTFontCopyFamilyName(found), CTFontCopyFullName(found)].contains { $0 as String == name }
+    }
+
+    func line(_ text: String, color: CGColor? = nil) -> CTLine {
+        var attributes: [NSAttributedString.Key: Any] = [.init(kCTFontAttributeName as String): ctFont]
+        if let color { attributes[.init(kCTForegroundColorAttributeName as String)] = color }
+        return CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: attributes))
+    }
+
+    /// The width and line height of one line, rounded up to whole points.
+    public func measure(_ text: String) -> MeasuredLabel {
+        var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+        let width = CTLineGetTypographicBounds(line(text.isEmpty ? " " : text), &ascent, &descent, &leading)
+        return .init(text, width: max(1, width.rounded(.up)), height: max(1, (ascent + descent + leading).rounded(.up)))
+    }
+
+    /// A node that fits its label with padding on every side.
+    public func node(id: NodeID, label: String, horizontalPadding: Double = 12, verticalPadding: Double = 7,
+                     minimumWidth: Double = 0, ports: [GraphPort] = [], group: GroupID? = nil) throws -> MeasuredNode {
+        let size = measure(label)
+        return try MeasuredNode(id: id, label: label, width: max(minimumWidth, size.width + 2 * horizontalPadding),
+                                height: size.height + 2 * verticalPadding, ports: ports, group: group)
+    }
+
+    /// Draws one line in a frame of a context whose y axis points down. Text that is wider than
+    /// the frame is shortened with an ellipsis.
+    func draw(_ text: String, in frame: GraphRect, alignment: GraphStyle.Alignment, color: CGColor, context: CGContext) {
+        var line = line(text, color: color)
+        var ascent: CGFloat = 0, descent: CGFloat = 0
+        var width = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
+        // The measurement is rounded up, so half a point can't cut a label that was measured with this font.
+        if width > frame.width + 0.5 {
+            line = CTLineCreateTruncatedLine(line, frame.width, .end, self.line("…", color: color)) ?? line
+            width = CTLineGetTypographicBounds(line, &ascent, &descent, nil)
+        }
+        context.saveGState()
+        context.textMatrix = CGAffineTransform(scaleX: 1, y: -1)
+        context.textPosition = CGPoint(x: alignment == .center ? frame.center.x - width / 2 : frame.x,
+                                       y: frame.center.y + (ascent - descent) / 2)
+        CTLineDraw(line, context)
+        context.restoreGState()
+    }
+}
+#endif

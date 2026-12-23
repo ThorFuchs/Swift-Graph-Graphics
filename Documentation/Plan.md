@@ -4,15 +4,21 @@ Keep semantic input and measured text separate from placement. Providers return 
 
 ## Work packages
 
-| Issue | Deliverable | Prerequisite |
+| Issue | Deliverable | State |
 | --- | --- | --- |
-| [GG01](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/1) | Measured input, prepared scene, stable IDs and diagnostics | Current scaffold |
-| [GG02](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/2) | Ordered tidy trees with measured contour separation | GG01 |
-| [GG03](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/3) | Radial trees and two-sided mind maps | GG02 |
-| [GG04](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/4) | SwiftUI interaction, accessibility, PDF and SVG | Start with GG01 |
-| [GG05](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/5) | First automatic graph provider using Swift-GraphViz | GG01 and [GV02](https://github.com/ThorFuchs/Swift-GraphViz/issues/13) |
-| [GG06](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/6) | Isolated ElkSwift Layered experiment and comparison | GG05 |
-| [GG07](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/7) | Consumer examples, profile support matrix and release evidence | GG03–06 and [GV03](https://github.com/ThorFuchs/Swift-GraphViz/issues/14) |
+| [GG01](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/1) | Measured input, prepared scene, stable IDs and diagnostics | Implemented |
+| [GG02](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/2) | Ordered tidy trees with measured contour separation | Implemented |
+| [GG03](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/3) | Radial trees and two-sided mind maps | Implemented |
+| [GG04](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/4) | SwiftUI interaction, accessibility, PDF and SVG | Implemented; the [VoiceOver check](Profiles.md#check-with-voiceover) needs a person |
+| [GG05](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/5) | Graphviz as the first automatic provider | Implemented as a [separate package](../Integrations/Graphviz) |
+| [GG06](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/6) | ElkSwift experiment and comparison | Done, [not adopted](ElkComparison.md) |
+| [GG07](https://github.com/ThorFuchs/Swift-Graph-Graphics/issues/7) | Examples, support matrix and evidence | [Documented](Profiles.md); the clean consumer waits for a binary release |
+
+What remains after a Swift-GraphViz release with layout geometry:
+
+1. Move the target `GraphGraphicsGraphviz` into the root package, behind a trait, with a version requirement instead of the sibling path.
+2. Build an empty package that depends on both releases, without any `Artifacts/` folder.
+3. Let Swift Diagram Engine adopt the profiles in its own pull request.
 
 ## Geometry contract
 

@@ -1,0 +1,163 @@
+[
+  {
+    "node": {
+      "id": "docs",
+      "label": "Documentation",
+      "width": 128,
+      "height": 36
+    }
+  },
+  {
+    "node": {
+      "id": "start",
+      "label": "Getting started",
+      "width": 124,
+      "height": 28
+    },
+    "parent": "docs"
+  },
+  {
+    "node": {
+      "id": "install",
+      "label": "Installation",
+      "width": 104,
+      "height": 28
+    },
+    "parent": "start"
+  },
+  {
+    "node": {
+      "id": "first",
+      "label": "First diagram",
+      "width": 112,
+      "height": 28
+    },
+    "parent": "start"
+  },
+  {
+    "node": {
+      "id": "guides",
+      "label": "Guides",
+      "width": 76,
+      "height": 28
+    },
+    "parent": "docs"
+  },
+  {
+    "node": {
+      "id": "trees",
+      "label": "Trees",
+      "width": 68,
+      "height": 28
+    },
+    "parent": "guides"
+  },
+  {
+    "node": {
+      "id": "tidy",
+      "label": "Tidy",
+      "width": 60,
+      "height": 28
+    },
+    "parent": "trees"
+  },
+  {
+    "node": {
+      "id": "radial",
+      "label": "Radial",
+      "width": 68,
+      "height": 28
+    },
+    "parent": "trees"
+  },
+  {
+    "node": {
+      "id": "mind",
+      "label": "Mind maps",
+      "width": 92,
+      "height": 28
+    },
+    "parent": "trees"
+  },
+  {
+    "node": {
+      "id": "graphs",
+      "label": "Graphs",
+      "width": 76,
+      "height": 28
+    },
+    "parent": "guides"
+  },
+  {
+    "node": {
+      "id": "ports",
+      "label": "Ports",
+      "width": 64,
+      "height": 28
+    },
+    "parent": "graphs"
+  },
+  {
+    "node": {
+      "id": "groups",
+      "label": "Gruppen und Untergruppen",
+      "width": 196,
+      "height": 28
+    },
+    "parent": "graphs"
+  },
+  {
+    "node": {
+      "id": "i18n",
+      "label": "多言語ラベル",
+      "width": 108,
+      "height": 28
+    },
+    "parent": "docs"
+  },
+  {
+    "node": {
+      "id": "ar",
+      "label": "تسميات عربية",
+      "width": 104,
+      "height": 28
+    },
+    "parent": "i18n"
+  },
+  {
+    "node": {
+      "id": "ref",
+      "label": "Reference",
+      "width": 92,
+      "height": 28
+    },
+    "parent": "docs"
+  },
+  {
+    "node": {
+      "id": "api",
+      "label": "API",
+      "width": 52,
+      "height": 28
+    },
+    "parent": "ref"
+  },
+  {
+    "node": {
+      "id": "limits",
+      "label": "Limits",
+      "width": 68,
+      "height": 28
+    },
+    "parent": "ref"
+  },
+  {
+    "node": {
+      "id": "changes",
+      "label": "Änderungsprotokoll",
+      "width": 148,
+      "height": 28
+    },
+    "parent": "ref"
+  }
+]

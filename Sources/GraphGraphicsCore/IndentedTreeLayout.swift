@@ -1,17 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-public struct TreeItem: Equatable, Sendable {
-    public let node: MeasuredNode
-    public let parent: String?
-
-    public init(_ node: MeasuredNode, parent: String? = nil) {
-        self.node = node
-        self.parent = parent
-    }
-}
-
-/// Iterative preorder. Input order defines sibling order, even when children
-/// precede their parents. One row per node using the measured height.
+/// One row per node in preorder, indented by depth, with the measured heights.
 public struct IndentedTreeLayout: GraphLayoutProvider {
     public let indent, rowGap: Double
 
@@ -20,51 +9,33 @@ public struct IndentedTreeLayout: GraphLayoutProvider {
         self.rowGap = rowGap
     }
 
+    public var identity: GraphLayoutIdentity {
+        .init(name: "indented-tree", version: "1", options: "indent=\(indent);rowGap=\(rowGap)")
+    }
+
+    public var capabilities: Set<GraphFeature> { [.measuredSizes] }
+
     public func layout(_ input: [TreeItem]) throws -> GraphScene {
-        guard indent.isFinite, rowGap.isFinite, indent > 0, rowGap >= 0 else {
-            throw GraphIssue.invalidGeometry
-        }
-        guard input.count <= 5_000 else { throw GraphIssue.tooLarge }
-        var root: MeasuredNode?
-        var children: [String: [MeasuredNode]] = [:]
-        var ids = Set<String>()
-        for item in input {
-            guard ids.insert(item.node.id).inserted else { throw GraphIssue.invalidID(item.node.id) }
-            if let parent = item.parent {
-                children[parent, default: []].append(item.node)
-            } else {
-                guard root == nil else { throw GraphIssue.invalidTree }
-                root = item.node
-            }
-        }
-        for item in input {
-            if let parent = item.parent, !ids.contains(parent) { throw GraphIssue.missingNode(parent) }
-        }
-        guard let root else { throw GraphIssue.invalidTree }
-        var pending: [(MeasuredNode, GraphScene.Node?, Int)] = [(root, nil, 0)]
+        guard indent.isFinite, rowGap.isFinite, indent > 0, rowGap >= 0 else { throw GraphIssue.invalidGeometry }
+        let tree = try OrderedTree(input)
         var nodes: [GraphScene.Node] = []
         var edges: [GraphScene.Edge] = []
         var y = 0.0
-        while let (node, parent, depth) = pending.popLast() {
-            let x = Double(depth) * indent
-            let placed = GraphScene.Node(node, origin: .init(x: x, y: y))
-            nodes.append(placed)
-            if let parent {
-                let trunk = parent.origin.x + min(indent, parent.value.width) / 2
-                let mid = y + node.height / 2
-                edges.append(.init(id: "parent/" + node.id, source: parent.id, target: node.id, points: [
-                    .init(x: trunk, y: parent.origin.y + parent.value.height),
-                    .init(x: trunk, y: mid),
-                    .init(x: x, y: mid),
-                ]))
+        for index in tree.nodes.indices {
+            let node = tree.nodes[index]
+            let x = Double(tree.depth[index]) * indent
+            nodes.append(.init(node, origin: .init(x: x, y: y)))
+            if tree.parent[index] >= 0 {
+                let parent = nodes[tree.parent[index]].frame
+                let trunk = parent.x + min(indent, parent.width) / 2
+                let middle = y + node.height / 2
+                let section = GraphSection(start: .init(x: trunk, y: parent.maxY), segments: [
+                    .line(to: .init(x: trunk, y: middle)), .line(to: .init(x: x, y: middle)),
+                ])
+                edges.append(tree.edge(to: index, sections: [section]))
             }
             y += node.height + rowGap
-            for child in (children[node.id] ?? []).reversed() {
-                pending.append((child, placed, depth + 1))
-            }
         }
-        // Unique IDs and at most one parent make a disconnected cycle unreachable.
-        guard nodes.count == input.count else { throw GraphIssue.invalidTree }
         return try GraphScene(nodes: nodes, edges: edges)
     }
 }
