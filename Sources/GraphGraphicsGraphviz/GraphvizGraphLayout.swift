@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+#if Graphviz
 import Foundation
 import GraphGraphicsCore
 import GraphViz
@@ -85,3 +86,4 @@ public struct GraphvizGraphLayout: GraphLayoutProvider {
         return try DotPlan(input, options: self).source
     }
 }
+#endif

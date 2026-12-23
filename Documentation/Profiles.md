@@ -9,7 +9,7 @@ Six profiles are ready for use. Each one is chosen explicitly; no provider repla
 | `tidy-tree` | same | `TidyTreeLayout`, four directions, aligned or compact levels | curves or right angles | same, [image](images/tidy-tree.svg), [compact](images/tidy-tree-compact.svg) |
 | `radial-node-tree` | same | `RadialTreeLayout` | radial | same, [image](images/radial-node-tree.svg) |
 | `mindmap` | same, plus a side for each branch | `MindMapLayout`, aligned or compact levels | curves or right angles | same, [image](images/mindmap.svg) |
-| `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)`, **not released** | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg) |
+| `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)` with the trait `Graphviz` | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg) |
 
 All six end in a `GraphScene` and share one drawing:
 
@@ -34,7 +34,7 @@ For documents, prefer GraphGraphicsPDF: it draws with the font that measured the
 
 ## Graphviz engines
 
-The provider is in [Integrations/Graphviz](../Integrations/Graphviz) until a version of Swift-GraphViz with layout geometry is published. The bridge itself is released, so no Rust is needed.
+`GraphvizGraphLayout` is in the product `GraphGraphicsGraphviz` and needs the package trait `Graphviz`, on macOS and iOS. The trait adds Swift-GraphViz 0.3 or later, which downloads its prebuilt bridge, so no Rust is needed.
 
 | Engine | Groups and group endpoints | Ports, edge labels, loops, parallel edges | Direction, constraints |
 | --- | --- | --- | --- |
@@ -65,15 +65,12 @@ Matrix, icicle and sunburst charts, circle packing, treemaps, swimlanes, sequenc
 5. For static output, no view is needed: `SVGExporter(style:).svg(scene)` on every platform, `GraphRenderer(scene, style:).pdf()` on Apple platforms.
 6. Take colors from Swift-Styles with `GraphStyle(tokens:)`. A new color never needs a new layout.
 
-Trees, prepared scenes and all exports can be adopted now without a dependency. The Graphviz provider needs a Swift-GraphViz release first, and the engine shouldn't depend on this branch.
+Trees, prepared scenes and all exports need no dependency. Control flow needs the product `GraphGraphicsGraphviz` and the trait `Graphviz`. This package has no version yet, so depend on it only for trials.
 
 ## Run the examples
 
-Trees and SVG need only this package. For Graphviz, check out both repositories side by side:
-
 ```sh
-cd Swift-Graph-Graphics/Integrations/Graphviz
-swift test
+cd Demo
 swift run graph-example                           # app with all profiles
 swift run graph-gallery images /tmp/gallery       # SVG, light and dark
 swift run -c release graph-gallery measure

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+#if Graphviz
 import Foundation
 import GraphGraphicsCore
 @testable import GraphGraphicsGraphviz
@@ -6,7 +7,7 @@ import GraphViz
 import Testing
 
 private func example(_ name: String) throws -> MeasuredGraph {
-    let root = (0..<5).reduce(URL(fileURLWithPath: #filePath)) { url, _ in url.deletingLastPathComponent() }
+    let root = (0..<3).reduce(URL(fileURLWithPath: #filePath)) { url, _ in url.deletingLastPathComponent() }
     return try JSONDecoder().decode(MeasuredGraph.self, from: Data(contentsOf: root.appendingPathComponent("Examples/\(name).json")))
 }
 
@@ -233,3 +234,4 @@ private func distanceToBorder(_ point: GraphPoint, _ frame: GraphRect) -> Double
         #expect(await session.layoutCount == 2)
     }
 }
+#endif

@@ -9,6 +9,7 @@ Draws graphs and ordered trees from measured data, natively in SwiftUI, PDF and 
 | **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map), SVG export, hit testing and keyboard navigation. No dependencies. |
 | **GraphGraphicsPDF** | Text measurement with Core Text, PDF and bitmaps |
 | **GraphGraphicsSwiftUI** | `GraphSceneView` and the interactive `GraphBrowser` with accessibility |
+| **GraphGraphicsGraphviz** | Automatic layout of graphs with [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) 0.3 or later. Needs the package trait `Graphviz`. |
 | **GraphGraphicsVectorKit** | PDF and PNG from the exported SVG with [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit). Needs the package trait `VectorKit`. |
 
 ```swift
@@ -27,7 +28,19 @@ func example() throws -> GraphSceneView {
 
 The caller measures, a provider places, and one immutable `GraphScene` feeds every output. Selection, colors and zoom never start a layout. Problems such as a missing route are listed in `scene.diagnostics`.
 
-Automatic layout of general graphs uses [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz). It is complete in [Integrations/Graphviz](Integrations/Graphviz), but waits for a Swift-GraphViz release before it becomes a product.
+General graphs are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", branch: "main", traits: ["Graphviz"])
+```
+
+```swift
+import GraphGraphicsGraphviz
+
+let scene = try GraphvizGraphLayout(.dot).layout(graph)   // a MeasuredGraph
+```
+
+Without a trait, the package has no dependencies and downloads nothing.
 
 - [Supported profiles, limits and examples](Documentation/Profiles.md)
 - [Comparison with ElkSwift](Documentation/ElkComparison.md)

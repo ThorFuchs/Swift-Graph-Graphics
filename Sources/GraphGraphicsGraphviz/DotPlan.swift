@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+#if Graphviz
 import Foundation
 import GraphGraphicsCore
 import GraphViz
@@ -338,3 +339,4 @@ extension [GraphSection] {
         return true
     }
 }
+#endif
