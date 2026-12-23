@@ -1,0 +1,11 @@
+digraph ControlFlow {
+  graph [rankdir=LR, splines=spline];
+  node [shape=box, fixedsize=true, width=2, height=0.5, label=""];
+  entry; review; draw; save; idle;
+  entry -> review [id="e1"];
+  review -> draw [id="e2"];
+  review -> draw [id="e3"];
+  draw -> review [id="e4"];
+  draw -> draw [id="e5"];
+  draw -> save [id="e6"];
+}

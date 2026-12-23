@@ -1,0 +1,69 @@
+{
+  "name": "ControlFlow",
+  "direction": "right",
+  "units": "pt",
+  "nodes": [
+    {
+      "id": "entry",
+      "label": "Input",
+      "width": 144,
+      "height": 36
+    },
+    {
+      "id": "review",
+      "label": "Prüfung",
+      "width": 144,
+      "height": 36
+    },
+    {
+      "id": "draw",
+      "label": "Draw",
+      "width": 144,
+      "height": 36
+    },
+    {
+      "id": "save",
+      "label": "Save",
+      "width": 144,
+      "height": 36
+    },
+    {
+      "id": "idle",
+      "label": "Isolated",
+      "width": 144,
+      "height": 36
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "entry",
+      "target": "review"
+    },
+    {
+      "id": "e2",
+      "source": "review",
+      "target": "draw"
+    },
+    {
+      "id": "e3",
+      "source": "review",
+      "target": "draw"
+    },
+    {
+      "id": "e4",
+      "source": "draw",
+      "target": "review"
+    },
+    {
+      "id": "e5",
+      "source": "draw",
+      "target": "draw"
+    },
+    {
+      "id": "e6",
+      "source": "draw",
+      "target": "save"
+    }
+  ]
+}
