@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 import GraphGraphicsCore
-import GraphGraphicsGraphviz
+@testable import GraphGraphicsGraphviz
 import GraphViz
 import Testing
 
@@ -161,6 +161,58 @@ private func distanceToBorder(_ point: GraphPoint, _ frame: GraphRect) -> Double
         let scene = try GraphvizGraphLayout().layout(graph)
         expectSameTopology(scene, graph)
         #expect(scene.groups[0].label?.text == hostile)
+    }
+
+    @Test func directionsOutsideOfDotAreReported() throws {
+        let nodes = try ["a", "b"].map { try MeasuredNode(id: .init($0), label: $0, width: 40, height: 20) }
+        let graph = try MeasuredGraph(direction: .right, nodes: nodes, edges: [.init(id: "e", source: .node("a"), target: .node("b"))])
+        #expect(try GraphvizGraphLayout().layout(graph).diagnostics.isEmpty)
+        #expect(try GraphvizGraphLayout(.circo).layout(graph).diagnostics == [.init(.approximated, message: "circo has no direction, right was ignored")])
+    }
+
+    /// circo, in Graphviz itself too, places nodes of dense graphs on top of each other. That may never go unnoticed.
+    @Test func everyFlawOfTheGeometryIsReported() throws {
+        var state: UInt64 = 11, flawed = 0
+        func random(_ limit: Int) -> Int {
+            state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+            return Int(state >> 33) % limit
+        }
+        for _ in 0..<12 {
+            let nodes = try (0..<20).map { try MeasuredNode(id: .init("node \($0)"), label: "", width: Double(40 + random(100)), height: Double(20 + random(30))) }
+            let edges = (0..<34).map { MeasuredEdge(id: .init("edge \($0)"), source: .node(nodes[random(20)].id), target: .node(nodes[random(20)].id), arrows: .forward) }
+            for engine in GraphvizGraphLayout.Engine.allCases {
+                let scene = try GraphvizGraphLayout(engine).layout(MeasuredGraph(nodes: nodes, edges: edges))
+                let reported = Set(scene.diagnostics.compactMap(\.element))
+                let frames = Dictionary(uniqueKeysWithValues: scene.nodes.map { (GraphEndpoint.node($0.id), $0.frame) })
+                for (index, node) in scene.nodes.enumerated() {
+                    for other in scene.nodes.dropFirst(index + 1) where node.frame.intersects(other.frame, tolerance: 0.2) {
+                        #expect(reported.contains("node \(node.id)") || reported.contains("node \(other.id)"))
+                        flawed += 1
+                    }
+                }
+                for edge in scene.edges {
+                    let start = try distanceToBorder(tip(edge, start: true), #require(frames[edge.source])), end = try distanceToBorder(tip(edge, start: false), #require(frames[edge.target]))
+                    #expect(max(start, end) < 3.1 || reported.contains("edge \(edge.id)"), "\(engine) \(edge.id)")
+                }
+                if engine == .dot { #expect(scene.diagnostics.isEmpty, "\(scene.diagnostics)") }
+            }
+        }
+        #expect(flawed > 0, "the graphs are dense enough")
+    }
+
+    @Test func warningsUseTheCallersNames() throws {
+        let graph = try MeasuredGraph(nodes: [.init(id: "Eingabe", label: "", width: 40, height: 20)], groups: [.init(id: "Dienst")],
+                                      edges: [.init(id: "Schleife", source: .node("Eingabe"), target: .node("Eingabe"))])
+        let plan = try DotPlan(graph, options: .init())
+        #expect(plan.named("node n0 in cluster_0, edge e0, but not n1 or xn0") == "node Eingabe in Dienst, edge Schleife, but not n1 or xn0")
+    }
+
+    @Test func largeGraphsAreLaidOut() throws {
+        let nodes = try (0..<2_000).map { try MeasuredNode(id: .init("\($0)"), label: "", width: 108, height: 36) }
+        let edges = (1..<2_000).map { MeasuredEdge(id: .init("\($0)"), source: .node(nodes[max(0, $0 - 1 - $0 % 3)].id), target: .node(nodes[$0].id)) }
+        let scene = try GraphvizGraphLayout().layout(MeasuredGraph(nodes: nodes, edges: edges))
+        #expect(max(scene.width, scene.height) > 16_384, "larger than any drawing of Swift-GraphViz")
+        #expect(scene.diagnostics.isEmpty, "\(scene.diagnostics.prefix(3))")
     }
 
     @Test func emptyAndSingle() throws {

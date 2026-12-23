@@ -84,12 +84,6 @@ jobs:
           git clone --depth 1 --branch "$BRANCH" https://github.com/ThorFuchs/Swift-GraphViz.git \
             || git clone --depth 1 https://github.com/ThorFuchs/Swift-GraphViz.git
           git -C Swift-GraphViz log -1 --format='Swift-GraphViz %H'
-      - name: Build the bridge
-        run: |
-          rustup toolchain install 1.94.1 --profile minimal
-          rustup default 1.94.1
-          rustup target add aarch64-apple-darwin aarch64-apple-ios-sim
-          Swift-GraphViz/Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
       - name: Test the integration
         working-directory: Swift-Graph-Graphics/Integrations/Graphviz
         run: swift test

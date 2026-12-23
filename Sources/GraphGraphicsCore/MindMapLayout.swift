@@ -11,21 +11,23 @@ public struct MindMapLayout: GraphLayoutProvider {
 
     public let sides: [NodeID: Side]
     public let siblingGap, subtreeGap, levelGap: Double
+    public let levels: TreeLevels
     public let connector: TreeConnector
 
     public init(sides: [NodeID: Side] = [:], siblingGap: Double = 12, subtreeGap: Double = 20,
-                levelGap: Double = 40, connector: TreeConnector = .curve) {
+                levelGap: Double = 40, levels: TreeLevels = .aligned, connector: TreeConnector = .curve) {
         self.sides = sides
         self.siblingGap = siblingGap
         self.subtreeGap = subtreeGap
         self.levelGap = levelGap
+        self.levels = levels
         self.connector = connector
     }
 
     public var identity: GraphLayoutIdentity {
         let chosen = sides.sorted { $0.key < $1.key }.map { "\($0.key.rawValue.debugDescription):\($0.value.rawValue)" }
         return .init(name: "mind-map", version: "1", options: "siblingGap=\(siblingGap);subtreeGap=\(subtreeGap);"
-            + "levelGap=\(levelGap);connector=\(connector.rawValue);sides=[\(chosen.joined(separator: ","))]")
+            + "levelGap=\(levelGap);levels=\(levels.rawValue);connector=\(connector.rawValue);sides=[\(chosen.joined(separator: ","))]")
     }
 
     public var capabilities: Set<GraphFeature> { [.measuredSizes] }
@@ -43,7 +45,7 @@ public struct MindMapLayout: GraphLayoutProvider {
         for (direction, chosen) in [(GraphDirection.right, right), (.left, Set(branches).subtracting(right))] {
             let part = tree.keeping(branches: chosen)
             let placed = try TidyTreeLayout(direction: direction, siblingGap: siblingGap, subtreeGap: subtreeGap,
-                                            levelGap: levelGap, connector: connector).place(part.tree)
+                                            levelGap: levelGap, levels: levels, connector: connector).place(part.tree)
             // Both halves put the root's inner side at 0. Move them so that the root's center is there.
             let offset = direction == .right ? -root.width / 2 : root.width / 2
             for (local, index) in part.indices.enumerated() {

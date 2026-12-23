@@ -10,9 +10,9 @@ import Musl
 /// Depth on rings, ordered siblings around the root, clockwise from `startAngle`.
 ///
 /// Each node reserves the wedge that the circle around its box covers on its ring, or the sum of
-/// its children's wedges if that is larger. The ring distance grows until all wedges fit a full
-/// turn, and the remaining angle is shared in proportion. Boxes therefore can't overlap, also
-/// across the start angle. Labels stay horizontal.
+/// its children's wedges if that is larger. All rings move outward by the same distance until all
+/// wedges fit a full turn, and the remaining angle is shared in proportion. Boxes therefore can't
+/// overlap, also across the start angle. Labels stay horizontal.
 ///
 /// Connectors leave radially, follow an arc between two rings and arrive radially, so they pass
 /// no other box.
@@ -47,32 +47,34 @@ public struct RadialTreeLayout: GraphLayoutProvider {
         var base = [0.0]
         for ring in 1..<max(rings, 2) where ring < rings { base.append(base[ring - 1] + ringReach[ring - 1] + ringGap + ringReach[ring]) }
 
-        /// The wedge every subtree needs if ring distances grow by `scale`.
-        func wedges(_ scale: Double) -> [Double] {
+        /// The wedge every subtree needs if all rings move outward by `shift`.
+        func wedges(_ shift: Double) -> [Double] {
             var own = [Double](repeating: 0, count: count), below = own
             for index in stride(from: count - 1, to: 0, by: -1) {
-                let radius = base[tree.depth[index]] * scale
+                let radius = base[tree.depth[index]] + shift
                 own[index] = max(2 * asin(min(1, reach[index] / radius)), below[index])
                 below[tree.parent[index]] += own[index]
             }
             own[0] = below[0]
             return own
         }
-        var scale = 1.0
-        var need = wedges(scale)
+        var shift = 0.0
+        var need = wedges(shift)
         if need[0] > 2 * .pi {
-            var low = 1.0
-            repeat {
-                low = scale
-                scale *= 2
-                need = wedges(scale)
-            } while need[0] > 2 * .pi && scale < GraphLimits.coordinate
-            for _ in 0..<40 {
-                let middle = (low + scale) / 2
-                if wedges(middle)[0] > 2 * .pi { low = middle } else { scale = middle }
+            var low = 0.0
+            shift = ringGap
+            while wedges(shift)[0] > 2 * .pi && shift < GraphLimits.coordinate {
+                low = shift
+                shift *= 2
             }
-            need = wedges(scale)
+            for _ in 0..<40 {
+                let middle = (low + shift) / 2
+                if wedges(middle)[0] > 2 * .pi { low = middle } else { shift = middle }
+            }
+            need = wedges(shift)
         }
+        /// The root stays in the center.
+        let radii = base.enumerated().map { $0 == 0 ? 0 : $1 + shift }
 
         var wedge = [Double](repeating: 0, count: count), angle = wedge
         wedge[0] = 2 * .pi
@@ -89,13 +91,13 @@ public struct RadialTreeLayout: GraphLayoutProvider {
         }
         func polar(_ radius: Double, _ angle: Double) -> GraphPoint { .init(x: radius * cos(angle), y: radius * sin(angle)) }
         let frames = (0..<count).map { index in
-            GraphRect(center: polar(base[tree.depth[index]] * scale, angle[index]),
+            GraphRect(center: polar(radii[tree.depth[index]], angle[index]),
                       width: tree.nodes[index].width, height: tree.nodes[index].height)
         }
         var edges: [GraphScene.Edge] = []
         for index in 1..<max(count, 1) {
             let parent = tree.parent[index], ring = tree.depth[index]
-            let radius = base[ring] * scale, inner = base[ring - 1] * scale
+            let radius = radii[ring], inner = radii[ring - 1]
             // Midway between the two rings' reserved bands.
             let middle = (inner + ringReach[ring - 1] + radius - ringReach[ring]) / 2
             let from = ring == 1 ? angle[index] : angle[parent], to = angle[index]

@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
-// Development harness. It needs sibling checkouts of Swift-Graph-Graphics and Swift-GraphViz and
-// a bridge built with Swift-GraphViz/Scripts/build-xcframework.sh. The target moves into the root
-// package once a Swift-GraphViz release has `GraphvizEngine.layout`.
+// Development harness. It needs sibling checkouts of Swift-Graph-Graphics and Swift-GraphViz, which
+// downloads its bridge. The target moves into the root package once a version of Swift-GraphViz
+// with `GraphvizEngine.layout` is published.
 let package = Package(
     name: "GraphGraphicsGraphviz",
     platforms: [.macOS(.v15), .iOS(.v18)],

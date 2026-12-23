@@ -101,6 +101,24 @@ import Testing
         #expect(reader.ids["node"] == ["\"/><x"])
         #expect(svg.contains("viewBox=\"-18 -8 106 36\""))
     }
+
+    @Test func unusableStyleValuesDontReachTheDrawing() throws {
+        let scene = try Example.scene("prepared-directed-network.json")
+        let metrics: [WritableKeyPath<GraphStyle, Double>] = [\.lineWidth, \.cornerRadius, \.markerLength, \.markerWidth, \.font.size, \.nodePadding, \.margin, \.edge.red, \.nodeFill.alpha]
+        for path in metrics {
+            for value in [Double.nan, .infinity, -.infinity, -1, 1e300] {
+                var style = GraphStyle.light
+                style[keyPath: path] = value
+                let svg = SVGExporter(style: style).svg(scene)
+                _ = try read(svg)
+                #expect(!svg.contains("nan") && !svg.contains("inf"))
+            }
+            // A metric that isn't a number means the default.
+            var style = GraphStyle.light
+            style[keyPath: path] = .nan
+            if path != \.edge.red, path != \.nodeFill.alpha { #expect(SVGExporter(style: style).svg(scene) == SVGExporter().svg(scene)) }
+        }
+    }
 }
 
 @Suite struct InteractionTests {
@@ -149,5 +167,112 @@ import Testing
         #expect(elements[1].value == "Connects to Draw, Draw")
         #expect(elements[5].label == "Input to Prüfung")
         #expect(elements.count == 11)
+        #expect(GraphVocabulary.german.select == "Auswählen" && GraphVocabulary.english.open == "Open")
+    }
+
+    @Test func framesCoverEverySection() throws {
+        func line(_ x: Double) -> GraphSection { GraphSection(polyline: [.init(x: x, y: 0), .init(x: x + 10, y: 5)])! }
+        let scene = try GraphScene(nodes: [.init(node("a"), origin: .init(x: 0, y: 50))], groups: [.init(id: "g", frame: .init(x: 1, y: 2, width: 3, height: 4))],
+                                   edges: [.init(id: "e", source: .node("a"), target: .node("a"), sections: [line(0), line(40)])])
+        let interaction = GraphInteraction(scene)
+        #expect(interaction.frame(of: .edge("e")) == .init(x: 0, y: 0, width: 50, height: 5))
+        #expect(interaction.frame(of: .group("g")) == .init(x: 1, y: 2, width: 3, height: 4))
+        #expect(interaction.frame(of: .node("a"))?.y == 50 && interaction.frame(of: .edge("none")) == nil)
+    }
+}
+
+/// The behavior of `GraphBrowser`, without its view.
+@Suite struct NavigationTests {
+    private let size = GraphNavigation.Size(width: 300, height: 200)
+
+    private func network() throws -> (GraphInteraction, GraphRect) {
+        let scene = try Example.scene("prepared-directed-network.json")
+        return (GraphInteraction(scene), GraphDrawing(scene, style: .light).canvas)
+    }
+
+    private func isClose(_ a: GraphViewport, _ b: GraphViewport) -> Bool {
+        abs(a.scale - b.scale) < 1e-9 && abs(a.offset.x - b.offset.x) < 1e-6 && abs(a.offset.y - b.offset.y) < 1e-6
+    }
+
+    @Test func fitsUntilThePersonMovesTheScene() throws {
+        let (interaction, canvas) = try network()
+        var navigation = GraphNavigation()
+        let fitted = navigation.viewport(showing: canvas, in: size)
+        #expect(fitted == GraphViewport(fitting: canvas, width: 300, height: 200))
+        #expect(navigation.viewport(showing: canvas, in: .init(width: 150, height: 100)).scale < fitted.scale, "follows the window")
+        #expect(navigation.press(.character("+"), in: interaction, viewport: fitted, size: size) == .handled)
+        let zoomed = navigation.viewport(showing: canvas, in: size), center = GraphPoint(x: 150, y: 100)
+        #expect(abs(zoomed.scale / fitted.scale - 1.25) < 1e-9)
+        #expect(isClose(GraphViewport(offset: zoomed.scene(center)), GraphViewport(offset: fitted.scene(center))), "zooms around the middle")
+        #expect(navigation.viewport(showing: canvas, in: .init(width: 150, height: 100)) == zoomed, "stays put now")
+        _ = navigation.press(.character("-"), in: interaction, viewport: zoomed, size: size)
+        #expect(isClose(navigation.viewport(showing: canvas, in: size), fitted))
+        _ = navigation.press(.character("0"), in: interaction, viewport: zoomed, size: size)
+        #expect(navigation.moved == nil)
+        #expect(navigation.press(.character("x"), in: interaction, viewport: fitted, size: size) == .ignored && navigation.moved == nil)
+    }
+
+    @Test func keysSelectRevealActivateAndClear() throws {
+        let (interaction, _) = try network()
+        // Large enough that most of the scene is outside of the window.
+        let start = GraphViewport(scale: 1.2)
+        var navigation = GraphNavigation()
+        func press(_ key: GraphNavigation.Key) -> GraphNavigation.Outcome {
+            navigation.press(key, in: interaction, viewport: navigation.moved ?? start, size: size)
+        }
+        #expect(press(.escape) == .ignored && press(.enter) == .ignored, "nothing is selected")
+        #expect(press(.arrow(.right)) == .handled && navigation.selection == .node("entry"), "starts with the first element")
+        #expect(press(.arrow(.right)) == .handled && navigation.selection == .node("review"))
+        let frame = try #require(interaction.frame(of: .node("review"))), shown = try #require(navigation.moved).view(frame)
+        #expect(shown.x >= 0 && shown.y >= 0 && shown.maxX <= 300 && shown.maxY <= 200, "the selection moves into view: \(shown)")
+        #expect(press(.enter) == .activate(.node("review")))
+        #expect(press(.character("p")) == .handled && navigation.selection == .node("entry"))
+        #expect(press(.character("p")) == .ignored && navigation.selection == .node("entry"), "stops at the first")
+        var visited: [GraphElementID] = [.node("entry")]
+        while press(.character("n")) == .handled, let next = navigation.selection { visited.append(next) }
+        #expect(visited == interaction.readingOrder)
+        #expect(press(.escape) == .handled && navigation.selection == nil)
+        navigation.selection = .node("idle")
+        #expect(press(.arrow(.up)) == .ignored && navigation.selection == .node("idle"), "nothing on that side")
+    }
+
+    @Test func tapsSelectAtEveryZoom() throws {
+        let (interaction, _) = try network()
+        for scale in [0.25, 1, 4] {
+            let viewport = GraphViewport(scale: scale, offset: .init(x: 30, y: -12))
+            var navigation = GraphNavigation()
+            navigation.tap(at: viewport.view(GraphPoint(x: 10, y: 110)), in: interaction, viewport: viewport)
+            #expect(navigation.selection == .node("entry"))
+            // A route is hit up to eight points beside it on the screen.
+            let route = viewport.view(GraphPoint(x: 512, y: 70))
+            navigation.tap(at: route, in: interaction, viewport: viewport)
+            #expect(navigation.selection == .edge("e5"))
+            navigation.tap(at: viewport.view(GraphPoint(x: 300, y: -400)), in: interaction, viewport: viewport)
+            #expect(navigation.selection == nil && navigation.moved == nil)
+        }
+    }
+
+    @Test func dragAndPinchCombine() {
+        let start = GraphViewport(scale: 1, offset: .init(x: 5, y: 5)), anchor = GraphPoint(x: 100, y: 50)
+        var navigation = GraphNavigation()
+        navigation.drag(by: .init(x: 10, y: 0), from: start)
+        navigation.drag(by: .init(x: 30, y: -8), from: navigation.moved!)
+        #expect(navigation.moved == start.panned(x: 30, y: -8), "translations are totals, not steps")
+        navigation.pinch(by: 2, around: anchor, from: navigation.moved!)
+        let both = navigation.moved!
+        #expect(both.scale == 2)
+        // Ending one keeps the picture still, and the other goes on from there.
+        var dragEndsFirst = navigation, pinchEndsFirst = navigation
+        dragEndsFirst.endDrag()
+        dragEndsFirst.pinch(by: 2, around: anchor, from: both)
+        #expect(isClose(dragEndsFirst.moved!, both))
+        pinchEndsFirst.endPinch()
+        pinchEndsFirst.drag(by: .init(x: 30, y: -8), from: both)
+        #expect(isClose(pinchEndsFirst.moved!, both))
+        pinchEndsFirst.drag(by: .init(x: 31, y: -8), from: both)
+        #expect(isClose(pinchEndsFirst.moved!, both.panned(x: 1, y: 0)))
+        pinchEndsFirst.endDrag()
+        pinchEndsFirst.drag(by: .init(x: 1, y: 1), from: both)
+        #expect(isClose(pinchEndsFirst.moved!, both.panned(x: 1, y: 1)), "a new gesture starts fresh")
     }
 }
