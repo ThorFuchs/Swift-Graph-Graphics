@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: Apache-2.0
+
+/// The drawing instructions of a scene, shared by SwiftUI, PDF and SVG.
+///
+/// Order, back to front: group boxes (parents first), connections, arrowheads, node boxes, and
+/// labels of groups, edges and nodes. Constraints aren't drawn.
+public struct GraphDrawing: Sendable {
+    public enum Role: Hashable, Sendable { case group, edge, node }
+
+    public enum Shape: Hashable, Sendable {
+        case box(GraphRect)
+        /// Stroked. Ends where an arrowhead begins.
+        case route(GraphSection)
+        /// A filled triangle: tip, then both corners of its base.
+        case marker(GraphPoint, GraphPoint, GraphPoint)
+        /// One line of text, centered or leading in the measured frame.
+        case text(String, GraphRect, GraphStyle.Alignment)
+    }
+
+    public struct Item: Hashable, Sendable {
+        public let element: GraphElementID
+        public let role: Role
+        public let shape: Shape
+    }
+
+    public let items: [Item]
+    /// The scene's bounds with the margin of the style.
+    public let canvas: GraphRect
+
+    public init(_ scene: GraphScene, style: GraphStyle) {
+        var routes: [Item] = [], markers: [Item] = [], labels: [Item] = []
+        for group in scene.groups {
+            if let label = group.label { labels.append(.init(element: .group(group.id), role: .group, shape: .text(label.text, label.frame, .center))) }
+        }
+        for edge in scene.edges where !edge.isConstraint {
+            let id = GraphElementID.edge(edge.id)
+            for section in edge.sections.withTips(edge.arrows, length: style.markerLength) {
+                routes.append(.init(element: id, role: .edge, shape: .route(section)))
+                for (tip, base) in [(section.startTip, section.start), (section.endTip, section.end)] {
+                    guard let tip, let marker = Shape.arrowhead(tip: tip, base: base, width: style.markerWidth) else { continue }
+                    markers.append(.init(element: id, role: .edge, shape: marker))
+                }
+            }
+            if let label = edge.label { labels.append(.init(element: id, role: .edge, shape: .text(label.text, label.frame, .center))) }
+        }
+        let boxes = scene.nodes.map { Item(element: .node($0.id), role: .node, shape: .box($0.frame)) }
+        for node in scene.nodes where !node.value.label.isEmpty {
+            let frame = style.nodeAlignment == .leading
+                ? GraphRect(x: node.frame.x + style.nodePadding, y: node.frame.y, width: max(0, node.frame.width - 2 * style.nodePadding), height: node.frame.height)
+                : node.frame
+            labels.append(.init(element: .node(node.id), role: .node, shape: .text(node.value.label, frame, style.nodeAlignment)))
+        }
+        let groups = scene.groups.map { Item(element: .group($0.id), role: .group, shape: .box($0.frame)) }
+        items = groups + routes + markers + boxes + labels
+        canvas = scene.bounds.insetBy(-max(style.margin, style.lineWidth, style.markerWidth / 2))
+    }
+}
+
+private extension GraphDrawing.Shape {
+    static func arrowhead(tip: GraphPoint, base: GraphPoint, width: Double) -> Self? {
+        let length = base.distance(to: tip)
+        guard length > 1e-6 else { return nil }
+        let dx = (tip.x - base.x) / length * width / 2, dy = (tip.y - base.y) / length * width / 2
+        return .marker(tip, .init(x: base.x - dy, y: base.y + dx), .init(x: base.x + dy, y: base.y - dx))
+    }
+}
+
+extension [GraphSection] {
+    /// Tips from the provider are kept. For an arrow without one, the outer end of the route
+    /// becomes the tip and the path is shortened by the length of the arrowhead.
+    func withTips(_ arrows: GraphArrows, length: Double) -> [GraphSection] {
+        guard !isEmpty else { return [] }
+        var result = self
+        if arrows.atEnd, !contains(where: { $0.endTip != nil }) {
+            result[count - 1] = result[count - 1].shortened(by: length)
+        }
+        if arrows.atStart, !contains(where: { $0.startTip != nil }) {
+            result[0] = result[0].reversed().shortened(by: length).reversed()
+        }
+        return result
+    }
+}
+
+extension GraphSection {
+    func reversed() -> GraphSection {
+        var from = start
+        var result: [GraphSegment] = []
+        for segment in segments {
+            switch segment {
+            case .line: result.append(.line(to: from))
+            case .cubic(let a, let b, _): result.append(.cubic(b, a, to: from))
+            }
+            from = segment.end
+        }
+        return .init(start: end, segments: result.reversed(), startTip: endTip, endTip: startTip)
+    }
+
+    /// Ends the path `length` before its end, but never before its last segment, and makes the old end the tip.
+    func shortened(by length: Double) -> GraphSection {
+        guard let last = segments.last else { return self }
+        let from = segments.count > 1 ? segments[segments.count - 2].end : start
+        let tip = last.end
+        let cut: GraphSegment
+        switch last {
+        case .line:
+            let full = from.distance(to: tip)
+            // Keeps a bit of the line, so the arrowhead has a direction.
+            cut = .line(to: from.interpolated(to: tip, full > 0 ? max(0.05, 1 - length / full) : 0))
+        case .cubic(let a, let b, _):
+            func split(_ t: Double) -> (GraphPoint, GraphPoint, GraphPoint) {
+                let p = from.interpolated(to: a, t), q = a.interpolated(to: b, t), r = b.interpolated(to: tip, t)
+                let s = p.interpolated(to: q, t)
+                return (p, s, s.interpolated(to: q.interpolated(to: r, t), t))
+            }
+            // The last point of the curve at that distance from the tip.
+            var low = 0.05, high = 1.0
+            for step in stride(from: 15, through: 1, by: -1) where split(Double(step) / 16).2.distance(to: tip) >= length {
+                low = Double(step) / 16
+                break
+            }
+            for _ in 0..<24 {
+                let middle = (low + high) / 2
+                if split(middle).2.distance(to: tip) >= length { low = middle } else { high = middle }
+            }
+            let (p, s, end) = split(low)
+            cut = .cubic(p, s, to: end)
+        }
+        return .init(start: start, segments: segments.dropLast() + [cut], startTip: startTip, endTip: tip)
+    }
+}

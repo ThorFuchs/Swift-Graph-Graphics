@@ -1,0 +1,248 @@
+{
+  "nodes": [
+    {
+      "value": {
+        "id": "entry",
+        "label": "Input",
+        "width": 144,
+        "height": 36
+      },
+      "origin": {
+        "x": 0,
+        "y": 100
+      }
+    },
+    {
+      "value": {
+        "id": "review",
+        "label": "Prüfung",
+        "width": 144,
+        "height": 36
+      },
+      "origin": {
+        "x": 220,
+        "y": 100
+      }
+    },
+    {
+      "value": {
+        "id": "draw",
+        "label": "Draw",
+        "width": 144,
+        "height": 36
+      },
+      "origin": {
+        "x": 440,
+        "y": 100
+      }
+    },
+    {
+      "value": {
+        "id": "save",
+        "label": "Save",
+        "width": 144,
+        "height": 36
+      },
+      "origin": {
+        "x": 660,
+        "y": 100
+      }
+    },
+    {
+      "value": {
+        "id": "idle",
+        "label": "Isolated",
+        "width": 144,
+        "height": 36
+      },
+      "origin": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "entry",
+      "target": "review",
+      "arrows": "forward",
+      "isConstraint": false,
+      "sections": [
+        {
+          "start": {
+            "x": 144,
+            "y": 118
+          },
+          "segments": [
+            {
+              "line": {
+                "to": {
+                  "x": 210,
+                  "y": 118
+                }
+              }
+            }
+          ],
+          "endTip": {
+            "x": 220,
+            "y": 118
+          }
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "source": "review",
+      "target": "draw",
+      "arrows": "forward",
+      "isConstraint": false,
+      "sections": [
+        {
+          "start": {
+            "x": 364,
+            "y": 106
+          },
+          "segments": [
+            {
+              "line": {
+                "to": {
+                  "x": 430,
+                  "y": 106
+                }
+              }
+            }
+          ],
+          "endTip": {
+            "x": 440,
+            "y": 106
+          }
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "source": "review",
+      "target": "draw",
+      "arrows": "forward",
+      "isConstraint": false,
+      "sections": [
+        {
+          "start": {
+            "x": 364,
+            "y": 118
+          },
+          "segments": [
+            {
+              "line": {
+                "to": {
+                  "x": 430,
+                  "y": 118
+                }
+              }
+            }
+          ],
+          "endTip": {
+            "x": 440,
+            "y": 118
+          }
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "source": "draw",
+      "target": "review",
+      "arrows": "forward",
+      "isConstraint": false,
+      "sections": [
+        {
+          "start": {
+            "x": 440,
+            "y": 130
+          },
+          "segments": [
+            {
+              "line": {
+                "to": {
+                  "x": 374,
+                  "y": 130
+                }
+              }
+            }
+          ],
+          "endTip": {
+            "x": 364,
+            "y": 130
+          }
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "source": "draw",
+      "target": "draw",
+      "arrows": "forward",
+      "isConstraint": false,
+      "sections": [
+        {
+          "start": {
+            "x": 480,
+            "y": 100
+          },
+          "segments": [
+            {
+              "cubic": {
+                "_0": {
+                  "x": 480,
+                  "y": 60
+                },
+                "_1": {
+                  "x": 544,
+                  "y": 60
+                },
+                "to": {
+                  "x": 544,
+                  "y": 90
+                }
+              }
+            }
+          ],
+          "endTip": {
+            "x": 544,
+            "y": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "source": "draw",
+      "target": "save",
+      "arrows": "forward",
+      "isConstraint": false,
+      "sections": [
+        {
+          "start": {
+            "x": 584,
+            "y": 118
+          },
+          "segments": [
+            {
+              "line": {
+                "to": {
+                  "x": 650,
+                  "y": 118
+                }
+              }
+            }
+          ],
+          "endTip": {
+            "x": 660,
+            "y": 118
+          }
+        }
+      ]
+    }
+  ]
+}

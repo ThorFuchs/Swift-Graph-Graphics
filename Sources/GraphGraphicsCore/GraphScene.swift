@@ -1,45 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 
-public enum GraphIssue: Error, Equatable, Sendable {
-    case invalidGeometry
-    case invalidID(String)
-    case missingNode(String)
-    case invalidTree
-    case tooLarge
-}
-
-/// Coordinates in points relative to the upper left of the scene.
-public struct GraphPoint: Equatable, Sendable {
-    public let x, y: Double
-
-    public init(x: Double, y: Double) {
-        self.x = x
-        self.y = y
-    }
-}
-
-public struct MeasuredNode: Equatable, Sendable, Identifiable {
-    public let id, label: String
-    public let width, height: Double
-
-    public init(id: String, label: String, width: Double, height: Double) throws {
-        guard !id.isEmpty else { throw GraphIssue.invalidID(id) }
-        guard width.isFinite, height.isFinite, width > 0, height > 0 else {
-            throw GraphIssue.invalidGeometry
-        }
-        self.id = id
-        self.label = label
-        self.width = width
-        self.height = height
-    }
-}
-
-/// Initial subset for prepared polylines and indented trees.
-public struct GraphScene: Equatable, Sendable {
-    public struct Node: Equatable, Sendable, Identifiable {
+/// Placed and routed geometry, ready to draw. The same value feeds SwiftUI, PDF and SVG.
+///
+/// Coordinates are points with y down. They may be negative. ``bounds`` covers all content.
+/// A scene holds no colors, fonts or selection, so changing those never needs a layout.
+public struct GraphScene: Hashable, Sendable {
+    public struct Node: Hashable, Sendable, Identifiable, Codable {
         public let value: MeasuredNode
         public let origin: GraphPoint
-        public var id: String { value.id }
+        public var id: NodeID { value.id }
+        public var frame: GraphRect { .init(x: origin.x, y: origin.y, width: value.width, height: value.height) }
 
         public init(_ value: MeasuredNode, origin: GraphPoint) {
             self.value = value
@@ -47,59 +17,147 @@ public struct GraphScene: Equatable, Sendable {
         }
     }
 
-    public struct Edge: Equatable, Sendable, Identifiable {
-        public let id, source, target: String
-        public let points: [GraphPoint]
+    public struct Group: Hashable, Sendable, Identifiable, Codable {
+        public let id: GroupID
+        public let parent: GroupID?
+        public let frame: GraphRect
+        public let label: Label?
 
-        public init(id: String, source: String, target: String, points: [GraphPoint]) {
+        public init(id: GroupID, parent: GroupID? = nil, frame: GraphRect, label: Label? = nil) {
+            self.id = id
+            self.parent = parent
+            self.frame = frame
+            self.label = label
+        }
+    }
+
+    /// Text placed in a box of the measured size.
+    public struct Label: Hashable, Sendable, Codable {
+        public let text: String
+        public let frame: GraphRect
+
+        public init(_ text: String, frame: GraphRect) {
+            self.text = text
+            self.frame = frame
+        }
+
+        public init(_ label: MeasuredLabel, center: GraphPoint) {
+            self.init(label.text, frame: .init(center: center, width: label.width, height: label.height))
+        }
+    }
+
+    public struct Edge: Hashable, Sendable, Identifiable, Codable {
+        public let id: EdgeID
+        public let source, target: GraphEndpoint
+        public let arrows: GraphArrows
+        /// Empty for a constraint, or with a ``GraphDiagnostic/Code/missingRoute`` diagnostic.
+        public let sections: [GraphSection]
+        public let label: Label?
+        public let isConstraint: Bool
+
+        public init(id: EdgeID, source: GraphEndpoint, target: GraphEndpoint, arrows: GraphArrows = .none,
+                    sections: [GraphSection], label: Label? = nil, isConstraint: Bool = false) {
             self.id = id
             self.source = source
             self.target = target
-            self.points = points
+            self.arrows = arrows
+            self.sections = sections
+            self.label = label
+            self.isConstraint = isConstraint
+        }
+
+        /// A prepared polyline between two nodes.
+        public init(id: EdgeID, source: NodeID, target: NodeID, arrows: GraphArrows = .none, points: [GraphPoint]) {
+            self.init(id: id, source: .node(source), target: .node(target), arrows: arrows,
+                      sections: GraphSection(polyline: points).map { [$0] } ?? [])
         }
     }
 
+    /// In reading order: preorder for trees, input order for graphs.
     public let nodes: [Node]
+    /// Parents before children.
+    public let groups: [Group]
     public let edges: [Edge]
-    public let width, height: Double
+    public let diagnostics: [GraphDiagnostic]
+    /// The smallest box around all visible content, without stroke widths. Zero for an empty scene.
+    public let bounds: GraphRect
 
-    public init(nodes: [Node], edges: [Edge]) throws {
-        guard nodes.count <= 5_000, edges.count <= 10_000 else { throw GraphIssue.tooLarge }
-        var nodeIDs = Set<String>()
-        var edgeIDs = Set<String>()
-        var width = 0.0
-        var height = 0.0
-        func include(_ point: GraphPoint) throws {
-            guard point.x.isFinite, point.y.isFinite, point.x >= 0, point.y >= 0 else {
-                throw GraphIssue.invalidGeometry
-            }
-            width = max(width, point.x)
-            height = max(height, point.y)
+    public var width: Double { bounds.width }
+    public var height: Double { bounds.height }
+
+    /// Checks limits, identities, references and every coordinate.
+    ///
+    /// A visible edge without a route is an error unless `diagnostics` reports it as missing.
+    public init(nodes: [Node], groups: [Group] = [], edges: [Edge], diagnostics: [GraphDiagnostic] = []) throws {
+        try validateTopology(nodes: nodes.map(\.value), groups: groups.map { ($0.id, $0.parent) },
+                             edges: edges.map { ($0.id, $0.source, $0.target) })
+        var bounds: GraphRect?
+        func include(_ rect: GraphRect) throws {
+            guard rect.isValid else { throw GraphIssue.invalidGeometry }
+            if bounds == nil { bounds = rect } else { bounds!.formUnion(rect) }
         }
-        for node in nodes {
-            guard nodeIDs.insert(node.id).inserted else { throw GraphIssue.invalidID(node.id) }
-            try include(node.origin)
-            try include(.init(x: node.origin.x + node.value.width, y: node.origin.y + node.value.height))
+        for node in nodes { try include(node.frame) }
+        for group in groups {
+            try include(group.frame)
+            if let label = group.label { try include(label.frame) }
         }
-        var remaining = 100_000
+        let reported = Set(diagnostics.filter { $0.code == .missingRoute }.compactMap(\.element))
+        var remaining = GraphLimits.routePoints
         for edge in edges {
-            guard !edge.id.isEmpty, edgeIDs.insert(edge.id).inserted else { throw GraphIssue.invalidID(edge.id) }
-            guard nodeIDs.contains(edge.source) else { throw GraphIssue.missingNode(edge.source) }
-            guard nodeIDs.contains(edge.target) else { throw GraphIssue.missingNode(edge.target) }
-            guard edge.points.count >= 2 else { throw GraphIssue.invalidGeometry }
-            guard edge.points.count <= remaining else { throw GraphIssue.tooLarge }
-            remaining -= edge.points.count
-            for point in edge.points { try include(point) }
+            if edge.sections.isEmpty {
+                guard edge.isConstraint || reported.contains(GraphElementID.edge(edge.id).description) else {
+                    throw GraphIssue.invalidGeometry
+                }
+            }
+            for section in edge.sections {
+                guard !section.segments.isEmpty else { throw GraphIssue.invalidGeometry }
+                let points = section.allPoints
+                guard points.count <= remaining else { throw GraphIssue.tooLarge }
+                remaining -= points.count
+                for point in points {
+                    guard point.isValid else { throw GraphIssue.invalidGeometry }
+                    if !edge.isConstraint {
+                        if bounds == nil { bounds = .init(x: point.x, y: point.y, width: 0, height: 0) }
+                        bounds!.formUnion(point)
+                    }
+                }
+            }
+            if let label = edge.label, !edge.isConstraint { try include(label.frame) }
+        }
+        var ordered: [Group] = []
+        var children: [GroupID?: [Group]] = [:]
+        for group in groups { children[group.parent, default: []].append(group) }
+        var pending = Array((children[nil] ?? []).reversed())
+        while let group = pending.popLast() {
+            ordered.append(group)
+            pending.append(contentsOf: (children[group.id] ?? []).reversed())
         }
         self.nodes = nodes
+        self.groups = ordered
         self.edges = edges
-        self.width = width
-        self.height = height
+        self.diagnostics = diagnostics
+        self.bounds = bounds ?? .init(x: 0, y: 0, width: 0, height: 0)
     }
 }
 
-/// Each adapter specifies its admitted input and returns the same scene type.
-public protocol GraphLayoutProvider: Sendable {
-    associatedtype Input: Sendable
-    func layout(_ input: Input) throws -> GraphScene
+/// Prepared geometry round-trips through JSON. Decoding runs the same validation as the initializer.
+extension GraphScene: Codable {
+    private enum Key: String, CodingKey { case nodes, groups, edges, diagnostics }
+
+    public init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: Key.self)
+        try self.init(
+            nodes: values.decode([Node].self, forKey: .nodes),
+            groups: values.decodeIfPresent([Group].self, forKey: .groups) ?? [],
+            edges: values.decode([Edge].self, forKey: .edges),
+            diagnostics: values.decodeIfPresent([GraphDiagnostic].self, forKey: .diagnostics) ?? [])
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var values = encoder.container(keyedBy: Key.self)
+        try values.encode(nodes, forKey: .nodes)
+        try values.encode(groups, forKey: .groups)
+        try values.encode(edges, forKey: .edges)
+        try values.encode(diagnostics, forKey: .diagnostics)
+    }
 }
