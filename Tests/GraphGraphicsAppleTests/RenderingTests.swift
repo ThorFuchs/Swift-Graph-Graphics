@@ -53,7 +53,8 @@ import Testing
 }
 
 /// Mean absolute difference of two images per channel, from 0 to 1, on white.
-private func difference(_ a: CGImage, _ b: CGImage) throws -> Double {
+/// `ignored` holds pixel rectangles from the top left that count as equal.
+private func difference(_ a: CGImage, _ b: CGImage, ignoring ignored: [CGRect] = []) throws -> Double {
     func pixels(_ image: CGImage) throws -> [UInt8] {
         var bytes = [UInt8](repeating: 0, count: a.width * a.height * 4)
         let space = try #require(CGColorSpace(name: CGColorSpace.sRGB))
@@ -64,6 +65,8 @@ private func difference(_ a: CGImage, _ b: CGImage) throws -> Double {
             context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
             context.fill(box)
             context.draw(image, in: box)
+            // The context counts from the bottom left.
+            for rect in ignored { context.fill(CGRect(x: rect.minX, y: Double(a.height) - rect.maxY, width: rect.width, height: rect.height)) }
         }
         return bytes
     }
@@ -277,23 +280,31 @@ private func keep(_ name: String, _ image: CGImage) {
 #if VectorKit
     /// The SVG goes through a second engine, so a mistake in the export can't hide behind the native renderer.
     @Test func svgThroughVectorKitShowsTheSameDrawing() throws {
+        // Swift-VectorKit draws kanji with a thin face and combined emoji as boxes, see Documentation/Profiles.md.
+        let knownLimits: Set<String> = ["日本語テキスト", "👩‍👩‍👧 emoji"]
         for (name, scene) in try Samples.all() {
             let bitmap = try GraphRenderer(scene).image(scale: 2)
+            let canvas = GraphRenderer(scene).drawing.canvas
+            let limited = scene.nodes.filter { knownLimits.contains($0.value.label) }
+            // Only the text is ignored, the outline of the node still counts. The ink of the text is checked below.
+            let ignored = limited.map { node in
+                CGRect(x: (node.frame.x - canvas.x) * 2, y: (node.frame.y - canvas.y) * 2, width: node.frame.width * 2, height: node.frame.height * 2)
+                    .insetBy(dx: 6, dy: 6)
+            }
             let exporter = SVGExporter(title: name)
             let png = try exporter.png(scene, scale: 2)
             let source = try #require(CGImageSourceCreateWithData(png.data as CFData, nil))
             let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
             #expect(abs(image.width - bitmap.width) <= 1 && abs(image.height - bitmap.height) <= 1, "one SVG unit is one point")
-            let svgDifference = try difference(bitmap, image)
+            let svgDifference = try difference(bitmap, image, ignoring: ignored)
             let pdf = try exporter.pdf(scene)
-            let pdfDifference = try difference(bitmap, rasterize(pdf.data, scale: 2))
+            let pdfDifference = try difference(bitmap, rasterize(pdf.data, scale: 2), ignoring: ignored)
             print("image comparison \(name) @2x: SVG PNG \(svgDifference), SVG PDF \(pdfDifference)")
             #expect(svgDifference < 0.01 && pdfDifference < 0.01, "\(name)")
             let shares = try shares(image, of: scene, scale: 2)
             print("ink \(name) @2x SVG: \(shares.map { "\($0.part.name) \(($0.share * 100).rounded() / 100)" }.joined(separator: ", "))")
             for (part, share) in shares {
-                // Swift-VectorKit draws kanji with a thin face and combined emoji as boxes, see Documentation/Profiles.md.
-                let isKnownLimit = part.name == "label b" || part.name == "label b1"
+                let isKnownLimit = limited.contains { part.name == "label \($0.id)" }
                 #expect((isKnownLimit ? 0.15...4 : 0.6...1.4).contains(share), "\(name): \(part.name) has \(share) of its ink")
             }
             let text = try #require(PDFDocument(data: pdf.data)?.string)
