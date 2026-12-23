@@ -9,6 +9,9 @@ import VectorKit
 ///
 /// Swift-VectorKit draws without WebKit and with the system's fonts. `GraphRenderer` in
 /// GraphGraphicsPDF doesn't take the way through SVG and uses the font that measured the labels.
+///
+/// Prefer `GraphRenderer` for labels in Chinese or Japanese and for combined emoji: Swift-VectorKit 0.3
+/// draws the former with a thin face and can show boxes for the latter.
 extension SVGExporter {
     /// A one-page vector PDF with searchable text. One scene point is one PDF point.
     ///
@@ -37,7 +40,9 @@ extension SVGExporter {
         for character in Set(labels.joined()) where !character.isASCII {
             let text = String(character) as CFString
             let font = CTFontCreateForString(base, text, CFRange(location: 0, length: CFStringGetLength(text)))
-            families.insert(CTFontCopyFamilyName(font) as String)
+            let family = CTFontCopyFamilyName(font) as String
+            // PingFang keeps its outlines in a table that Swift-VectorKit 0.3 can't read: the text would be empty.
+            families.formUnion(family.hasPrefix("PingFang") ? ["Hiragino Sans", "Hiragino Sans GB"] : [family])
         }
         return families.subtracting(VectorFontSet.commonFamilies).sorted()
     }
