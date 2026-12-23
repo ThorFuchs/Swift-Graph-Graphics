@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="532" viewBox="-8 -8 612 532" role="img">
+<title>tidy-tree-compact</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="parent/start"><path d="M128,247C148,247 148,36 168,36" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/install"><path d="M292,36C312,36 312,14 332,14" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/first"><path d="M292,36C312,36 312,58 332,58" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/guides"><path d="M128,247C148,247 148,219 168,219" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/trees"><path d="M244,219C264,219 264,158 284,158" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/tidy"><path d="M352,158C372,158 372,114 392,114" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/radial"><path d="M352,158L392,158" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/mind"><path d="M352,158C372,158 372,202 392,202" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/graphs"><path d="M244,219C264,219 264,280 284,280" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/ports"><path d="M360,280C380,280 380,258 400,258" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/groups"><path d="M360,280C380,280 380,302 400,302" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/i18n"><path d="M128,247C148,247 148,358 168,358" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/ar"><path d="M276,358L316,358" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/ref"><path d="M128,247C148,247 148,458 168,458" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/api"><path d="M260,458C280,458 280,414 300,414" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/limits"><path d="M260,458L300,458" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/changes"><path d="M260,458C280,458 280,502 300,502" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="docs"><title>Documentation</title><rect x="0" y="229" width="128" height="36" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="start"><title>Getting started</title><rect x="168" y="22" width="124" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="install"><title>Installation</title><rect x="332" y="0" width="104" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="first"><title>First diagram</title><rect x="332" y="44" width="112" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="guides"><title>Guides</title><rect x="168" y="205" width="76" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="trees"><title>Trees</title><rect x="284" y="144" width="68" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="tidy"><title>Tidy</title><rect x="392" y="100" width="60" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="radial"><title>Radial</title><rect x="392" y="144" width="68" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="mind"><title>Mind maps</title><rect x="392" y="188" width="92" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="graphs"><title>Graphs</title><rect x="284" y="266" width="76" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ports"><title>Ports</title><rect x="400" y="244" width="64" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="groups"><title>Gruppen und Untergruppen</title><rect x="400" y="288" width="196" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="i18n"><title>多言語ラベル</title><rect x="168" y="344" width="108" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ar"><title>تسميات عربية</title><rect x="316" y="344" width="104" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ref"><title>Reference</title><rect x="168" y="444" width="92" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="api"><title>API</title><rect x="300" y="400" width="52" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="limits"><title>Limits</title><rect x="300" y="444" width="68" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="changes"><title>Änderungsprotokoll</title><rect x="300" y="488" width="148" height="28" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="docs" x="64" y="251.2" text-anchor="middle" fill="#1c1c1e">Documentation</text>
+<text class="node-label" data-id="start" x="230" y="40.2" text-anchor="middle" fill="#1c1c1e">Getting started</text>
+<text class="node-label" data-id="install" x="384" y="18.2" text-anchor="middle" fill="#1c1c1e">Installation</text>
+<text class="node-label" data-id="first" x="388" y="62.2" text-anchor="middle" fill="#1c1c1e">First diagram</text>
+<text class="node-label" data-id="guides" x="206" y="223.2" text-anchor="middle" fill="#1c1c1e">Guides</text>
+<text class="node-label" data-id="trees" x="318" y="162.2" text-anchor="middle" fill="#1c1c1e">Trees</text>
+<text class="node-label" data-id="tidy" x="422" y="118.2" text-anchor="middle" fill="#1c1c1e">Tidy</text>
+<text class="node-label" data-id="radial" x="426" y="162.2" text-anchor="middle" fill="#1c1c1e">Radial</text>
+<text class="node-label" data-id="mind" x="438" y="206.2" text-anchor="middle" fill="#1c1c1e">Mind maps</text>
+<text class="node-label" data-id="graphs" x="322" y="284.2" text-anchor="middle" fill="#1c1c1e">Graphs</text>
+<text class="node-label" data-id="ports" x="432" y="262.2" text-anchor="middle" fill="#1c1c1e">Ports</text>
+<text class="node-label" data-id="groups" x="498" y="306.2" text-anchor="middle" fill="#1c1c1e">Gruppen und Untergruppen</text>
+<text class="node-label" data-id="i18n" x="222" y="362.2" text-anchor="middle" fill="#1c1c1e">多言語ラベル</text>
+<text class="node-label" data-id="ar" x="368" y="362.2" text-anchor="middle" fill="#1c1c1e">تسميات عربية</text>
+<text class="node-label" data-id="ref" x="214" y="462.2" text-anchor="middle" fill="#1c1c1e">Reference</text>
+<text class="node-label" data-id="api" x="326" y="418.2" text-anchor="middle" fill="#1c1c1e">API</text>
+<text class="node-label" data-id="limits" x="334" y="462.2" text-anchor="middle" fill="#1c1c1e">Limits</text>
+<text class="node-label" data-id="changes" x="374" y="506.2" text-anchor="middle" fill="#1c1c1e">Änderungsprotokoll</text>
+</g>
+</svg>

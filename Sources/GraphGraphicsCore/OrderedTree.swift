@@ -112,6 +112,14 @@ struct OrderedTree {
     static let capabilities: Set<GraphFeature> = [.measuredSizes, .direction]
 }
 
+/// Where a tree layout starts the children of a node.
+public enum TreeLevels: String, Hashable, Sendable, Codable {
+    /// All nodes of one depth share a line, so depth can be compared across the tree.
+    case aligned
+    /// Directly after their own parent, which saves space when nodes on one level differ in thickness.
+    case compact
+}
+
 /// How a tree layout draws the way from a parent to a child.
 public enum TreeConnector: String, Hashable, Sendable, Codable {
     /// Right-angled steps.

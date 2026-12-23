@@ -6,6 +6,8 @@ import Testing
 @Suite struct TreeInputTests {
     static let layouts: [any GraphLayoutProvider<[TreeItem]>] = [
         IndentedTreeLayout(), TidyTreeLayout(), RadialTreeLayout(), MindMapLayout(),
+        TidyTreeLayout(levels: .compact), TidyTreeLayout(direction: .right, levels: .compact, connector: .elbow),
+        MindMapLayout(levels: .compact),
     ]
 
     @Test func everyLayoutRejectsWhatIsNotATree() throws {
@@ -132,13 +134,49 @@ extension GraphRect {
         }
     }
 
-    @Test(arguments: 1...8) func reversedSiblingsGiveTheMirrorImage(seed: UInt64) throws {
-        let items = try randomTree(120, seed: seed, reach: 20)
+    @Test(arguments: 1...8, [TreeLevels.aligned, .compact])
+    func reversedSiblingsGiveTheMirrorImage(seed: UInt64, levels: TreeLevels) throws {
+        let items = try randomTree(120, seed: seed, reach: 20), layout = TidyTreeLayout(levels: levels)
         // Item order defines sibling order, so reversing the items reverses every list of siblings.
-        let scene = try TidyTreeLayout().layout(items), mirror = try TidyTreeLayout().layout(items.reversed())
+        let scene = try layout.layout(items), mirror = try layout.layout(items.reversed())
         let a = centers(scene), b = centers(mirror)
         let width = scene.nodes.map(\.frame.maxX).max()!
         #expect(a.allSatisfy { abs(width - $0.value - b[$0.key]!) < 1e-6 })
+    }
+
+    /// Compares every pair of nodes, so it doesn't rely on contours.
+    @Test(arguments: 1...12, [TreeLevels.aligned, .compact])
+    func allNeighborsKeepOrderAndGaps(seed: UInt64, levels: TreeLevels) throws {
+        let items = try randomTree(130, seed: seed, reach: [4, 12, .max][Int(seed % 3)])
+        let layout = TidyTreeLayout(direction: .right, levels: levels)
+        // In preorder, so of two nodes on different branches the first one lies above.
+        let nodes = try layout.layout(items).nodes
+        let parents = Dictionary(uniqueKeysWithValues: items.map { ($0.node.id, $0.parent) })
+        let frames = Dictionary(uniqueKeysWithValues: nodes.map { ($0.id, $0.frame) })
+        for (index, a) in nodes.enumerated() {
+            if let parent = parents[a.id]!, levels == .compact {
+                #expect(abs(a.frame.x - frames[parent]!.maxX - layout.levelGap) < 1e-6, "\(a.id) follows its parent")
+            }
+            for b in nodes[(index + 1)...]
+            where a.frame.x < b.frame.maxX + layout.levelGap - 1e-6 && b.frame.x < a.frame.maxX + layout.levelGap - 1e-6 {
+                let gap = parents[a.id]! == parents[b.id]! ? layout.siblingGap : layout.subtreeGap
+                #expect(b.frame.y - a.frame.maxY >= gap - 1e-6, "\(a.id) and \(b.id)")
+            }
+        }
+    }
+
+    /// One wide node must not push the children of its siblings away.
+    @Test func compactLevelsFollowTheirOwnParent() throws {
+        let items: [TreeItem] = try [
+            .init(node("r", 50)), .init(node("wide", 400), parent: "r"), .init(node("slim", 60), parent: "r"),
+            .init(node("a", 80), parent: "wide"), .init(node("b", 80), parent: "slim"),
+        ]
+        func x(_ levels: TreeLevels) throws -> [NodeID: Double] {
+            let scene = try TidyTreeLayout(direction: .right, levels: levels).layout(items)
+            return Dictionary(uniqueKeysWithValues: scene.nodes.map { ($0.id, $0.origin.x) })
+        }
+        #expect(try x(.aligned) == ["r": 0, "wide": 90, "slim": 90, "a": 530, "b": 530])
+        #expect(try x(.compact) == ["r": 0, "wide": 90, "slim": 90, "a": 530, "b": 190])
     }
 
     @Test func multilingualLabelsKeepTheirMeasuredSize() throws {
@@ -176,6 +214,24 @@ extension GraphRect {
         #expect(ordered == ordered.sorted())
         // Scene nodes are in preorder, so each ring lists its nodes clockwise.
         #expect(angles.values.allSatisfy { $0 == $0.sorted() })
+    }
+
+    /// Many branches need a large first ring. The rings behind it keep their normal distance.
+    @Test func aFullRingDoesNotStretchTheOthers() throws {
+        var items = [TreeItem(try node("r"))]
+        for branch in 0..<100 { items.append(.init(try node("\(branch)"), parent: "r")) }
+        for depth in 0..<5 { items.append(.init(try node("d\(depth)"), parent: depth == 0 ? "0" : .init("d\(depth - 1)"))) }
+        let layout = RadialTreeLayout()
+        let scene = try layout.layout(items)
+        let center = scene.nodes[0].frame.center
+        let frames = Dictionary(uniqueKeysWithValues: scene.nodes.map { ($0.id, $0.frame.center) })
+        let radii = (["0"] + (0..<5).map { "d\($0)" }).map { id in
+            let p = frames[.init(id)]!
+            return ((p.x - center.x) * (p.x - center.x) + (p.y - center.y) * (p.y - center.y)).squareRoot()
+        }
+        let step = (100.0 * 100 + 20 * 20).squareRoot() + layout.nodeGap + layout.ringGap
+        #expect(radii[0] > 5 * step)
+        #expect(zip(radii, radii.dropFirst()).allSatisfy { abs($1 - $0 - step) < 1e-6 })
     }
 
     @Test func singletonChainAndRotations() throws {

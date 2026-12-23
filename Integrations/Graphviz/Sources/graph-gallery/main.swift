@@ -20,6 +20,7 @@ func images(in folder: URL) throws {
         ("prepared-directed-network", try read(GraphScene.self, "prepared-directed-network")),
         ("indented-tree", try IndentedTreeLayout().layout(tree)),
         ("tidy-tree", try TidyTreeLayout().layout(tree)),
+        ("tidy-tree-compact", try TidyTreeLayout(direction: .right, levels: .compact).layout(tree)),
         ("radial-node-tree", try RadialTreeLayout().layout(tree)),
         ("mindmap", try MindMapLayout().layout(tree)),
         ("control-flow", try GraphvizGraphLayout().layout(flow)),
