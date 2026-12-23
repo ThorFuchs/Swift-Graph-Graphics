@@ -93,6 +93,20 @@ jobs:
       - name: Test the integration
         working-directory: Swift-Graph-Graphics/Integrations/Graphviz
         run: swift test
+      - name: Test the integration on the iOS simulator
+        timeout-minutes: 15
+        working-directory: Swift-Graph-Graphics/Integrations/Graphviz
+        run: |
+          simulator=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for runtime, group in devices.items()
+                     if runtime.endswith("iOS-27-2") for d in group if d["name"] == "iPhone 17"))
+          ')
+          xcrun simctl bootstatus "$simulator" -b
+          xcodebuild test -scheme GraphGraphicsGraphviz-Package \
+            -destination "platform=iOS Simulator,id=$simulator" \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
       - name: Draw the examples and measure placement
         working-directory: Swift-Graph-Graphics/Integrations/Graphviz
         run: |
@@ -103,3 +117,16 @@ jobs:
         with:
           name: gallery
           path: ${{ runner.temp }}/gallery
+      - name: Test and measure the ElkSwift experiment
+        working-directory: Swift-Graph-Graphics/Experiments/ElkComparison
+        run: |
+          swift test
+          swift build -c release
+          mkdir -p "$RUNNER_TEMP/elk"
+          swift run -c release elk-comparison images "$RUNNER_TEMP/elk"
+          swift run -c release elk-comparison robust | tee "$RUNNER_TEMP/elk/robust.md"
+          swift run -c release elk-comparison | tee "$RUNNER_TEMP/elk/comparison.md"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: elk-comparison
+          path: ${{ runner.temp }}/elk

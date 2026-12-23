@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="152" viewBox="-8 -8 820 152" role="img">
+<title>prepared-directed-network</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="e1"><path d="M144,118L210,118" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e2"><path d="M364,106L430,106" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e3"><path d="M364,118L430,118" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e4"><path d="M440,130L374,130" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e5"><path d="M480,100C480,60 544,60 544,90" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e6"><path d="M584,118L650,118" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e1"><path d="M220,118L210,121.5L210,114.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e2"><path d="M440,106L430,109.5L430,102.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e3"><path d="M440,118L430,121.5L430,114.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e4"><path d="M364,130L374,126.5L374,133.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e5"><path d="M544,100L540.5,90L547.5,90Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e6"><path d="M660,118L650,121.5L650,114.5Z" fill="#6c6c70"/></g>
+<g class="node" data-id="entry"><title>Input</title><rect x="0" y="100" width="144" height="36" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="review"><title>Prüfung</title><rect x="220" y="100" width="144" height="36" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="draw"><title>Draw</title><rect x="440" y="100" width="144" height="36" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="save"><title>Save</title><rect x="660" y="100" width="144" height="36" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="idle"><title>Isolated</title><rect x="0" y="0" width="144" height="36" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="entry" x="72" y="122.2" text-anchor="middle" fill="#1c1c1e">Input</text>
+<text class="node-label" data-id="review" x="292" y="122.2" text-anchor="middle" fill="#1c1c1e">Prüfung</text>
+<text class="node-label" data-id="draw" x="512" y="122.2" text-anchor="middle" fill="#1c1c1e">Draw</text>
+<text class="node-label" data-id="save" x="732" y="122.2" text-anchor="middle" fill="#1c1c1e">Save</text>
+<text class="node-label" data-id="idle" x="72" y="22.2" text-anchor="middle" fill="#1c1c1e">Isolated</text>
+</g>
+</svg>

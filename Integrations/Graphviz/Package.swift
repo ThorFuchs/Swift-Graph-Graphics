@@ -20,6 +20,11 @@ let package = Package(
             .product(name: "GraphGraphicsCore", package: "Swift-Graph-Graphics"),
             .product(name: "GraphViz", package: "Swift-GraphViz"),
         ]),
+        .executableTarget(name: "graph-example", dependencies: [
+            "GraphGraphicsGraphviz",
+            .product(name: "GraphGraphicsPDF", package: "Swift-Graph-Graphics"),
+            .product(name: "GraphGraphicsSwiftUI", package: "Swift-Graph-Graphics"),
+        ]),
         .executableTarget(name: "graph-gallery", dependencies: ["GraphGraphicsGraphviz"]),
         .testTarget(name: "GraphGraphicsGraphvizTests", dependencies: ["GraphGraphicsGraphviz"]),
     ],

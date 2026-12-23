@@ -1,22 +1,36 @@
 # Swift-Graph-Graphics
 
-A Swift package for drawing graphs and ordered trees from measured data. Early development, Swift 6.4, macOS 15 and iOS 18.
+Draws graphs and ordered trees from measured data, natively in SwiftUI, PDF and SVG. Early development, Swift 6.4, macOS 15 and iOS 18. The core also runs on Linux.
 
-- **GraphGraphicsCore** validates prepared polylines and places ordered trees in indented rows. It has no package dependencies.
-- **GraphGraphicsSwiftUI** draws those connectors in a Canvas and uses SwiftUI text for the labels. The caller supplies node sizes in points including padding.
+![A control flow with groups, ports and labels](Documentation/images/control-flow-groups.svg)
+
+| Product | Contents |
+| --- | --- |
+| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map), SVG export, hit testing and keyboard navigation. No dependencies. |
+| **GraphGraphicsPDF** | Text measurement with Core Text, PDF and bitmaps |
+| **GraphGraphicsSwiftUI** | `GraphSceneView` and the interactive `GraphBrowser` with accessibility |
+| **GraphGraphicsVectorKit** | PDF and PNG from the exported SVG with [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit). Needs the package trait `VectorKit`. |
 
 ```swift
 import GraphGraphicsCore
+import GraphGraphicsPDF
 import GraphGraphicsSwiftUI
 
 func example() throws -> GraphSceneView {
-    let root = try MeasuredNode(id: "docs", label: "Documents", width: 160, height: 36)
-    let leaf = try MeasuredNode(id: "trees", label: "Trees", width: 120, height: 32)
-    let scene = try IndentedTreeLayout().layout([TreeItem(root), TreeItem(leaf, parent: root.id)])
+    let text = GraphText(font: GraphStyle.light.font)
+    let root = try text.node(id: "docs", label: "Documents")
+    let leaf = try text.node(id: "trees", label: "Trees")
+    let scene = try TidyTreeLayout().layout([TreeItem(root), TreeItem(leaf, parent: root.id)])
     return GraphSceneView(scene: scene)
 }
 ```
 
-Run `swift test` from the package root. The preview uses single-line labels and plain connectors. Directed markers, automatic text measurement, tidy and radial layouts, vector export, Graphviz and the ElkSwift experiment are [planned work](Documentation/Plan.md).
+The caller measures, a provider places, and one immutable `GraphScene` feeds every output. Selection, colors and zoom never start a layout. Problems such as a missing route are listed in `scene.diagnostics`.
 
-[Cross-repository implementation guide](Documentation/Codex.md) · [Graphviz geometry plan](https://github.com/ThorFuchs/Swift-GraphViz/blob/main/Documentation/LayoutPlan.md)
+Automatic layout of general graphs uses [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz). It is complete in [Integrations/Graphviz](Integrations/Graphviz), but waits for a Swift-GraphViz release before it becomes a product.
+
+- [Supported profiles, limits and examples](Documentation/Profiles.md)
+- [Comparison with ElkSwift](Documentation/ElkComparison.md)
+- [Plan and status](Documentation/Plan.md) · [Work in both repositories](Documentation/Codex.md)
+
+Run `swift test` from the package root.

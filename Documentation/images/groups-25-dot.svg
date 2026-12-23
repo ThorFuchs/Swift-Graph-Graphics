@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1079" height="817" viewBox="0 0 1079 817" role="img">
+<title>groups-25, dot</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="inner0"><title>Inner 0</title><rect x="578" y="8" width="188" height="309.5" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="inner1"><title>Inner 1</title><rect x="8" y="232" width="500" height="159" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="inner2"><title>Inner 2</title><rect x="141" y="399" width="541" height="156" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="inner3"><title>Inner 3</title><rect x="40" y="566.5" width="699" height="86" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="inner4"><title>Inner 4</title><rect x="747" y="563" width="324" height="246" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e0"><path d="M654.48,73.31C655.22,80.36 656.12,89.13 656.99,97.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e1"><path d="M650.56,146.29C646.14,154.63 640.76,164.75 635.82,174.07" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e2"><path d="M665.48,146.29C670.36,154.26 677.22,163.86 684.35,172.83" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e3"><path d="M681.15,146.29C687.97,154.01 695.23,163.26 701.41,171.99" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e4"><path d="M714.27,224.33C713.89,235.22 713.4,248.77 712.98,260.58" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e5"><path d="M597.1,69.38C497.76,89.52 286.27,140.21 130,232C117.7,239.22 105.77,249.26 95.775,258.84" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e6"><path d="M589.53,206.79C564.16,210.27 529.15,217.61 502,232C488.55,239.13 475.55,249.6 465.6,259.57" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e7"><path d="M589.52,210.39C570.32,214.61 546.02,221.39 526,232C512.28,239.27 499.03,250.02 487.35,260.17" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e8"><path d="M700.6,272.09C688.07,255.55 666.2,232.25 640,228C614.12,223.8 429.88,223.8 404,228C380.86,231.76 358.82,245.85 342.12,259.55" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e9"><path d="M603.74,146.49C534.25,168.04 412.08,203.77 305,224C273.36,229.98 261.76,217.52 233,232C220.35,238.37 209.21,249.16 200.52,259.58" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e10"><path d="M676.03,220.26C672,221.65 667.95,222.92 664,224C642.29,229.92 633.03,219.99 614,232C574.95,256.63 590.24,287.67 555,317.5C540.86,329.47 522.96,338.95 506.52,346.03" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e11"><path d="M214.19,309.38C220.31,312.42 226.74,315.29 233,317.5C293.21,338.8 366.21,350.81 412.87,356.85" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e12"><path d="M478.33,346.89C487.73,338.69 499.05,328.09 508,317.5C537.32,282.8 529.96,262.08 564,232C568.65,227.89 574,224.24 579.53,221.04" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e13"><path d="M676.07,216.91C669.16,220.79 662.69,225.73 658,232C615.48,288.81 614.3,376.82 617.1,422.58" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e14"><path d="M299.77,310.91C282.13,341.1 249.59,396.75 231,428.55" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e15"><path d="M423.85,310.35C415.12,320.91 406.37,334.23 400,347C387.57,371.91 377.46,402.03 373.07,423.7" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e16"><path d="M445.38,310.35C439.12,320.91 430.37,334.23 424,347C411.46,372.14 401.27,402.59 392.61,424.3" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e17"><path d="M275.46,468.94C281.38,470.34 287.3,471.72 293,473C366.3,489.51 452.1,506.86 502.02,516.76" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e18"><path d="M461.34,379.42C466.02,391.77 475.12,409.42 484.25,424.29" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="p14"><path d="M475.38,379.42C483.93,391.53 493.76,408.75 500.75,423.43" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e20"><path d="M570.28,471.11C541.44,481.86 509.22,496.19 501,509C489.96,526.2 487.27,539.85 501,555C513.15,568.4 565.1,556.55 582,563C600.25,569.97 618.04,582.4 632.01,593.87" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e21"><path d="M712.29,305.82C712.68,347.38 711.41,462.76 688,555C684.92,567.15 679.85,579.93 674.86,590.92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e22"><path d="M570.21,471.49C538.05,483.07 499.72,498.21 486,509C457.41,531.48 434.4,566.78 420.52,591.52" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e23"><path d="M345.31,472.46C310.61,493.6 251.6,530.03 202,563C184.69,574.51 165.66,587.86 150.4,598.75" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e24"><path d="M570.07,469.66C566.32,470.79 562.6,471.91 559,473C505.69,489.08 490.2,487.1 439,509C394.35,528.1 384.17,535.71 344,563C330.11,572.43 315.52,583.85 303.21,593.98" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e25"><path d="M168.47,309.19C138.85,357.16 71.607,483.59 135,555C144.95,566.21 188.18,557.19 202,563C218.7,570.01 234.67,582.16 247.22,593.45" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e26"><path d="M540.69,543.2C538.06,556.06 534.32,574.38 531.15,589.91" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e27"><path d="M445.2,470.47C449.19,471.33 453.15,472.18 457,473C658.24,515.64 722.13,481.5 911,563C927.41,570.08 943.79,580.92 957.42,591.25" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e28"><path d="M567.42,543.33C575.21,547.94 584.16,552.4 593,555C657.9,574.08 680.88,541.44 745,563C762.95,569.04 780.63,580.05 795.11,590.8" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e29"><path d="M273.29,468.98C279.91,470.45 286.59,471.83 293,473C422.51,496.61 465.99,457.16 587,509C616.61,521.68 613.12,542.96 643,555C685.18,571.99 702.09,547.95 745,563C762.74,569.22 780.27,580.15 794.7,590.78" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e30"><path d="M829,644.39C829,651.83 829,660.25 829,668.16" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e31"><path d="M859.4,718.416C874.87,727.781 893.89,739.301 910.66,749.46" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e32"><path d="M313.87,640.85C323.63,644.99 334.09,649.13 344,652.5C484.15,700.12 652.9,738.958 748.08,759.226" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e33"><path d="M827.52,718.416C826.93,725.679 826.24,734.239 825.58,742.454" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e0"><path d="M658.17,108.84L653.509,97.862L660.471,97.138Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e1"><path d="M630.49,184.12L632.728,172.43L638.912,175.71Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e2"><path d="M691.5,181.51L681.649,175.055L687.051,170.605Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e3"><path d="M707.83,181.51L698.508,173.947L704.312,170.033Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e4"><path d="M712.57,272.05L709.482,260.455L716.478,260.705Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e5"><path d="M87.865,266.72L93.305,256.36L98.245,261.32Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e6"><path d="M458.03,267.74L463.033,257.191L468.167,261.949Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e7"><path d="M478.74,267.74L485.039,257.541L489.661,262.799Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e8"><path d="M333.42,267.05L339.835,256.899L344.405,262.201Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e9"><path d="M193.54,268.52L197.761,257.426L203.279,261.734Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e10"><path d="M495.98,350.34L505.195,342.79L507.845,349.27Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e11"><path d="M424.15,358.26L412.436,360.323L413.304,353.377Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e12"><path d="M589.56,215.76L581.16,224.137L577.9,217.943Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e13"><path d="M617.92,433.78L613.609,422.836L620.591,422.324Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e14"><path d="M225.27,438.35L227.979,426.783L234.021,430.317Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e15"><path d="M371.25,434.78L369.616,423.133L376.524,424.267Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e16"><path d="M388.22,434.78L389.382,422.948L395.838,425.652Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e17"><path d="M513.01,518.94L501.339,520.193L502.701,513.327Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e18"><path d="M490.2,433.57L481.304,426.179L487.196,422.401Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="p14"><path d="M505.27,433.57L497.553,424.855L503.947,422.005Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e20"><path d="M640.61,601.21L629.738,596.532L634.282,591.208Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e21"><path d="M669.98,601.22L671.697,589.421L678.023,592.419Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e22"><path d="M415.14,601.41L417.445,589.848L423.595,593.192Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e23"><path d="M141.43,605.17L148.363,595.904L152.437,601.596Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e24"><path d="M294.69,601.09L300.967,591.293L305.453,596.667Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e25"><path d="M255.33,601.05L244.827,596.004L249.613,590.896Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e26"><path d="M528.86,601.1L527.721,589.208L534.579,590.612Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e27"><path d="M966.38,598.27L955.261,594.005L959.579,588.495Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e28"><path d="M804.13,597.77L792.97,593.569L797.25,588.031Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e29"><path d="M803.7,597.68L792.57,593.558L796.83,588.002Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e30"><path d="M829,679.6L825.5,668.16L832.5,668.16Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e31"><path d="M920.23,755.257L908.847,752.454L912.473,746.466Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e32"><path d="M759.31,761.605L747.355,762.65L748.805,755.802Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e33"><path d="M824.68,753.667L822.091,742.174L829.069,742.734Z" fill="#6c6c70"/></g>
+<g class="node" data-id="n0"><title>Step 0</title><rect x="597.5" y="43" width="111" height="30" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n1"><title>Step 1</title><rect x="590.5" y="109" width="139" height="37" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n2"><title>Step 2</title><rect x="590" y="184.5" width="62" height="37" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n3"><title>Step 3</title><rect x="676.5" y="182" width="77" height="42" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n4"><title>Step 4</title><rect x="670.5" y="272.5" width="83" height="33" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n5"><title>Step 5</title><rect x="20.5" y="267" width="97" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n6"><title>Step 6</title><rect x="404" y="268" width="92" height="42" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n7"><title>Step 7</title><rect x="244.5" y="267.5" width="135" height="43" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n8"><title>Step 8</title><rect x="142" y="269" width="78" height="40" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n9"><title>Step 9</title><rect x="424.5" y="347" width="71" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n10"><title>Step 10</title><rect x="570.5" y="434" width="99" height="39" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n11"><title>Step 11</title><rect x="153" y="438.5" width="128" height="30" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n12"><title>Step 12</title><rect x="305" y="435" width="140" height="37" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n13"><title>Step 13</title><rect x="513.5" y="509" width="61" height="34" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n14"><title>Step 14</title><rect x="469.5" y="434" width="77" height="39" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n15"><title>Step 15</title><rect x="593.5" y="601.5" width="133" height="39" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n16"><title>Step 16</title><rect x="356" y="601.5" width="100" height="39" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n17"><title>Step 17</title><rect x="52" y="605.5" width="138" height="31" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n18"><title>Step 18</title><rect x="214" y="601.5" width="118" height="39" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n19"><title>Step 19</title><rect x="480.5" y="601.5" width="89" height="39" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n20"><title>Step 20</title><rect x="923" y="598.5" width="136" height="45" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n21"><title>Step 21</title><rect x="759.5" y="598" width="139" height="46" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n22"><title>Step 22</title><rect x="797" y="680" width="64" height="38" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n23"><title>Step 23</title><rect x="911" y="755.5" width="82" height="40" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="n24"><title>Step 24</title><rect x="759.5" y="754" width="127" height="43" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="group-label" data-id="inner0" x="672" y="23.7" text-anchor="middle" fill="#1c1c1e">Inner 0</text>
+<text class="group-label" data-id="inner1" x="258" y="247.7" text-anchor="middle" fill="#1c1c1e">Inner 1</text>
+<text class="group-label" data-id="inner2" x="411.5" y="414.7" text-anchor="middle" fill="#1c1c1e">Inner 2</text>
+<text class="group-label" data-id="inner3" x="389.5" y="582.2" text-anchor="middle" fill="#1c1c1e">Inner 3</text>
+<text class="group-label" data-id="inner4" x="909" y="578.7" text-anchor="middle" fill="#1c1c1e">Inner 4</text>
+<text class="node-label" data-id="n0" x="653" y="62.2" text-anchor="middle" fill="#1c1c1e">Step 0</text>
+<text class="node-label" data-id="n1" x="660" y="131.7" text-anchor="middle" fill="#1c1c1e">Step 1</text>
+<text class="node-label" data-id="n2" x="621" y="207.2" text-anchor="middle" fill="#1c1c1e">Step 2</text>
+<text class="node-label" data-id="n3" x="715" y="207.2" text-anchor="middle" fill="#1c1c1e">Step 3</text>
+<text class="node-label" data-id="n4" x="712" y="293.2" text-anchor="middle" fill="#1c1c1e">Step 4</text>
+<text class="node-label" data-id="n5" x="69" y="293.2" text-anchor="middle" fill="#1c1c1e">Step 5</text>
+<text class="node-label" data-id="n6" x="450" y="293.2" text-anchor="middle" fill="#1c1c1e">Step 6</text>
+<text class="node-label" data-id="n7" x="312" y="293.2" text-anchor="middle" fill="#1c1c1e">Step 7</text>
+<text class="node-label" data-id="n8" x="181" y="293.2" text-anchor="middle" fill="#1c1c1e">Step 8</text>
+<text class="node-label" data-id="n9" x="460" y="367.2" text-anchor="middle" fill="#1c1c1e">Step 9</text>
+<text class="node-label" data-id="n10" x="620" y="457.7" text-anchor="middle" fill="#1c1c1e">Step 10</text>
+<text class="node-label" data-id="n11" x="217" y="457.7" text-anchor="middle" fill="#1c1c1e">Step 11</text>
+<text class="node-label" data-id="n12" x="375" y="457.7" text-anchor="middle" fill="#1c1c1e">Step 12</text>
+<text class="node-label" data-id="n13" x="544" y="530.2" text-anchor="middle" fill="#1c1c1e">Step 13</text>
+<text class="node-label" data-id="n14" x="508" y="457.7" text-anchor="middle" fill="#1c1c1e">Step 14</text>
+<text class="node-label" data-id="n15" x="660" y="625.2" text-anchor="middle" fill="#1c1c1e">Step 15</text>
+<text class="node-label" data-id="n16" x="406" y="625.2" text-anchor="middle" fill="#1c1c1e">Step 16</text>
+<text class="node-label" data-id="n17" x="121" y="625.2" text-anchor="middle" fill="#1c1c1e">Step 17</text>
+<text class="node-label" data-id="n18" x="273" y="625.2" text-anchor="middle" fill="#1c1c1e">Step 18</text>
+<text class="node-label" data-id="n19" x="525" y="625.2" text-anchor="middle" fill="#1c1c1e">Step 19</text>
+<text class="node-label" data-id="n20" x="991" y="625.2" text-anchor="middle" fill="#1c1c1e">Step 20</text>
+<text class="node-label" data-id="n21" x="829" y="625.2" text-anchor="middle" fill="#1c1c1e">Step 21</text>
+<text class="node-label" data-id="n22" x="829" y="703.2" text-anchor="middle" fill="#1c1c1e">Step 22</text>
+<text class="node-label" data-id="n23" x="952" y="779.7" text-anchor="middle" fill="#1c1c1e">Step 23</text>
+<text class="node-label" data-id="n24" x="823" y="779.7" text-anchor="middle" fill="#1c1c1e">Step 24</text>
+</g>
+</svg>
