@@ -9,6 +9,15 @@ let package = Package(
         .library(name: "GraphGraphicsCore", targets: ["GraphGraphicsCore"]),
         .library(name: "GraphGraphicsPDF", targets: ["GraphGraphicsPDF"]),
         .library(name: "GraphGraphicsSwiftUI", targets: ["GraphGraphicsSwiftUI"]),
+        .library(name: "GraphGraphicsVectorKit", targets: ["GraphGraphicsVectorKit"]),
+    ],
+    traits: [
+        .trait(name: "VectorKit", description: "PDF and PNG from the exported SVG with Swift-VectorKit, on Apple platforms."),
+        .default(enabledTraits: []),
+    ],
+    dependencies: [
+        // Resolved only with the trait. The other products have no dependencies.
+        .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
     ],
     targets: [
         // Portable: validation, tree layouts, interaction and SVG.
@@ -16,8 +25,13 @@ let package = Package(
         // Apple platforms: Core Text measurement, Core Graphics drawing and PDF. Empty elsewhere.
         .target(name: "GraphGraphicsPDF", dependencies: ["GraphGraphicsCore"]),
         .target(name: "GraphGraphicsSwiftUI", dependencies: ["GraphGraphicsCore", "GraphGraphicsPDF"]),
+        // Empty without the trait.
+        .target(name: "GraphGraphicsVectorKit", dependencies: [
+            "GraphGraphicsCore",
+            .product(name: "VectorKit", package: "Swift-VectorKit", condition: .when(traits: ["VectorKit"])),
+        ]),
         .testTarget(name: "GraphGraphicsTests", dependencies: ["GraphGraphicsCore"]),
-        .testTarget(name: "GraphGraphicsAppleTests", dependencies: ["GraphGraphicsCore", "GraphGraphicsPDF", "GraphGraphicsSwiftUI"]),
+        .testTarget(name: "GraphGraphicsAppleTests", dependencies: ["GraphGraphicsCore", "GraphGraphicsPDF", "GraphGraphicsSwiftUI", "GraphGraphicsVectorKit"]),
     ],
     swiftLanguageModes: [.v6]
 )

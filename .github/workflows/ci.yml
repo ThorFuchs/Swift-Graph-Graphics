@@ -41,6 +41,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/images"
           GRAPH_IMAGES="$RUNNER_TEMP/images" swift test
+      - name: Test the SVG export through Swift-VectorKit
+        run: GRAPH_IMAGES="$RUNNER_TEMP/images" swift test --traits VectorKit --scratch-path .build-vectorkit
       - name: Test macOS release build
         run: swift test -c release
       - name: Keep the rendered images

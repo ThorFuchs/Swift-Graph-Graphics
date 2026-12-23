@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 #if canImport(SwiftUI) && canImport(PDFKit)
+#if VectorKit
+import GraphGraphicsVectorKit
+#endif
 import CoreGraphics
 import Foundation
 import GraphGraphicsCore
@@ -72,8 +75,10 @@ private func rasterize(_ pdf: Data, scale: Double) throws -> CGImage {
     let provider = try #require(CGDataProvider(data: pdf as CFData))
     let page = try #require(CGPDFDocument(provider)?.page(at: 1))
     let box = page.getBoxRect(.mediaBox)
-    let context = try #require(CGContext(data: nil, width: Int((box.width * scale).rounded(.up)), height: Int((box.height * scale).rounded(.up)), bitsPerComponent: 8,
-                                         bytesPerRow: 0, space: try #require(CGColorSpace(name: CGColorSpace.sRGB)), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+    let space = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+    let width = Int((box.width * scale).rounded(.up)), height = Int((box.height * scale).rounded(.up))
+    let context = try #require(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                         space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
     // Fits the page to the pixel grid from the top, as the bitmap renderer does.
     context.translateBy(x: 0, y: Double(context.height) - box.height * scale)
     context.scaleBy(x: scale, y: scale)
@@ -116,6 +121,28 @@ private func keep(_ name: String, _ image: CGImage) {
             #expect(try difference(GraphRenderer(scene).image(scale: 1), empty) > 0.002)
         }
     }
+
+#if VectorKit
+    /// The SVG goes through a second engine, so a mistake in the export can't hide behind the native renderer.
+    @Test func svgThroughVectorKitShowsTheSameDrawing() throws {
+        for (name, scene) in try Samples.all() {
+            let bitmap = try GraphRenderer(scene).image(scale: 2)
+            let exporter = SVGExporter(title: name)
+            let png = try exporter.png(scene, scale: 2)
+            let source = try #require(CGImageSourceCreateWithData(png.data as CFData, nil))
+            let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+            #expect(abs(image.width - bitmap.width) <= 1 && abs(image.height - bitmap.height) <= 1, "one SVG unit is one point")
+            let svgDifference = try difference(bitmap, image)
+            let pdf = try exporter.pdf(scene)
+            let pdfDifference = try difference(bitmap, rasterize(pdf.data, scale: 2))
+            print("image comparison \(name) @2x: SVG PNG \(svgDifference), SVG PDF \(pdfDifference)")
+            #expect(svgDifference < 0.03 && pdfDifference < 0.03, "\(name)")
+            let text = try #require(PDFDocument(data: pdf.data)?.string)
+            #expect(text.contains(scene.nodes[0].value.label), "searchable text")
+            keep("\(name)-svg", image)
+        }
+    }
+#endif
 
     @Test func darkStyleAndSelectionKeepTheGeometry() throws {
         let scene = try Samples.network()
