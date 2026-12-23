@@ -142,6 +142,22 @@ private func keep(_ name: String, _ image: CGImage) {
             keep("\(name)-svg", image)
         }
     }
+
+    /// Characters without a font all become the same box, so two different words would look alike.
+    @Test func vectorKitHasGlyphsForEveryScript() throws {
+        func image(_ label: String) throws -> CGImage {
+            let node = try MeasuredNode(id: "a", label: label, width: 80, height: 28)
+            let png = try SVGExporter().png(GraphScene(nodes: [.init(node, origin: .init(x: 0, y: 0))], edges: []), scale: 2)
+            let source = try #require(CGImageSourceCreateWithData(png.data as CFData, nil))
+            return try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+        }
+        for (a, b) in [("日本", "図木"), ("한국", "나무"), ("شجرة", "رسم"), ("עץ", "גן"), ("Größe", "Grüße")] {
+            let first = try image(a), second = try image(b)
+            keep("script-\(a)", first)
+            #expect(try difference(first, second) > 0.001, "\(a) and \(b)")
+        }
+        keep("script-emoji", try image("🌳 🎯"))
+    }
 #endif
 
     @Test func darkStyleAndSelectionKeepTheGeometry() throws {
