@@ -20,7 +20,7 @@ public struct GraphSceneView: View {
         let canvas = renderer.drawing.canvas
         GraphCanvas(renderer: renderer, viewport: .init(offset: .init(x: -canvas.x, y: -canvas.y)), selection: [])
             .frame(width: canvas.width, height: canvas.height)
-            .graphAccessibility(interaction.accessibilityElements(words), viewport: .init(offset: .init(x: -canvas.x, y: -canvas.y)),
+            .graphAccessibility(interaction.accessibilityElements(words), words: words, viewport: .init(offset: .init(x: -canvas.x, y: -canvas.y)),
                                 selection: nil, select: nil, activate: nil)
     }
 }
@@ -47,7 +47,7 @@ struct GraphCanvas: View {
 
 extension View {
     /// Replaces the drawing by one accessible element per node, edge and group, in reading order.
-    func graphAccessibility(_ elements: [GraphAccessibilityElement], viewport: GraphViewport, selection: GraphElementID?,
+    func graphAccessibility(_ elements: [GraphAccessibilityElement], words: GraphVocabulary, viewport: GraphViewport, selection: GraphElementID?,
                             select: ((GraphElementID) -> Void)?, activate: ((GraphElementID) -> Void)?) -> some View {
         accessibilityRepresentation {
             ZStack(alignment: .topLeading) {
@@ -61,8 +61,8 @@ extension View {
                         .accessibilityAddTraits(element.id == selection ? .isSelected : [])
                         .accessibilitySortPriority(Double(elements.count - index))
                         .accessibilityActions {
-                            if let select { Button("Select") { select(element.id) } }
-                            if let activate { Button("Open") { activate(element.id) } }
+                            if let select { Button { select(element.id) } label: { Text(verbatim: words.select) } }
+                            if let activate { Button { activate(element.id) } label: { Text(verbatim: words.open) } }
                         }
                         .position(x: frame.center.x, y: frame.center.y)
                 }

@@ -70,9 +70,13 @@ public struct GraphvizGraphLayout: GraphLayoutProvider {
                 layout: GraphvizLayout(rawValue: engine.rawValue)!, maximumNodes: GraphLimits.nodes + GraphLimits.groups,
                 maximumEdges: GraphLimits.edges))
         } catch {
-            throw GraphIssue.provider(identity.name, message: "\(error)")
+            throw GraphIssue.provider(identity.name, message: plan.named("\(error)"))
         }
-        return try plan.scene(from: result, provider: identity.name)
+        let scene = try plan.scene(from: result, provider: identity.name)
+        guard input.direction != .down, engine != .dot else { return scene }
+        return try GraphScene(nodes: scene.nodes, groups: scene.groups, edges: scene.edges, diagnostics: scene.diagnostics + [
+            .init(.approximated, message: "\(engine.rawValue) has no direction, \(input.direction.rawValue) was ignored"),
+        ])
     }
 
     /// The generated DOT source, to reproduce a layout outside of the app.

@@ -6,9 +6,9 @@ Six profiles are ready for use. Each one is chosen explicitly; no provider repla
 | --- | --- | --- | --- | --- |
 | `prepared-directed-network` | `GraphScene`: IDs, references, finite geometry, limits | by the caller | by the caller | [JSON](../Examples/prepared-directed-network.json), [image](images/prepared-directed-network.svg) |
 | `indented-tree` | `[TreeItem]`: one root, one parent, no cycle | `IndentedTreeLayout` | right angles | [JSON](../Examples/tree.json), [image](images/indented-tree.svg) |
-| `tidy-tree` | same | `TidyTreeLayout`, four directions | curves, right angles or straight | same, [image](images/tidy-tree.svg) |
+| `tidy-tree` | same | `TidyTreeLayout`, four directions | curves or right angles | same, [image](images/tidy-tree.svg) |
 | `radial-node-tree` | same | `RadialTreeLayout` | radial | same, [image](images/radial-node-tree.svg) |
-| `mindmap` | same, plus a side for each branch | `MindMapLayout` | curves, right angles or straight | same, [image](images/mindmap.svg) |
+| `mindmap` | same, plus a side for each branch | `MindMapLayout` | curves or right angles | same, [image](images/mindmap.svg) |
 | `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)`, **not released** | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg) |
 
 All six end in a `GraphScene` and share one drawing:
@@ -24,7 +24,7 @@ For documents, prefer GraphGraphicsPDF: it draws with the font that measured the
 
 ## Graphviz engines
 
-The provider is in [Integrations/Graphviz](../Integrations/Graphviz) until Swift-GraphViz publishes a bridge with layout geometry.
+The provider is in [Integrations/Graphviz](../Integrations/Graphviz) until a version of Swift-GraphViz with layout geometry is published. The bridge itself is released, so no Rust is needed.
 
 | Engine | Groups and group endpoints | Ports, edge labels, loops, parallel edges | Direction, constraints |
 | --- | --- | --- | --- |
@@ -32,12 +32,15 @@ The provider is in [Integrations/Graphviz](../Integrations/Graphviz) until Swift
 | fdp | yes | yes | no |
 | neato, sfdp, twopi, circo | rejected | yes | no |
 
-- A feature marked "rejected" throws `GraphIssue.unsupported` with the first element that needs it. Constraints are rejected outside of dot. The direction of the input only matters to dot.
+- A feature marked "rejected" throws `GraphIssue.unsupported` with the first element that needs it. Constraints are rejected outside of dot. Only dot has a direction; the other engines report that they ignored it.
 - osage and patchwork aren't offered: osage ignores edges while placing, patchwork changes node sizes and draws no edges.
 - An edge between a group and its own content has no route in any engine. It stays in the scene with a `missingRoute` diagnostic.
-- fdp draws straight lines as soon as one edge ends at a group. circo can place a loop over a neighboring edge. dot may cross a group title with an edge.
+- Choose dot for control flow with groups. fdp draws only straight lines as soon as one edge ends at a group, and they may cross other nodes.
+- circo often places nodes of dense graphs on top of each other, as Graphviz itself does, and some routes then end beside their node. Both are listed in the diagnostics. Use it for cycles.
+- circo can place a loop over a neighboring edge. dot may cross a group title with an edge.
 - Graphviz never sees text. Labels in any language keep the size the caller measured.
-- A drawing is at most 16,384 points per side.
+- A layout is at most 100,000 points per side, because Graphviz writes coordinates with five digits. dot places a flowchart with 5,000 nodes in about half a second; fdp and twopi took about 8 seconds for 500.
+- A running layout can't be stopped, and other Graphviz calls wait for it.
 
 ## Not supported
 
@@ -56,12 +59,10 @@ Trees, prepared scenes and all exports can be adopted now without a dependency. 
 
 ## Run the examples
 
-Trees and SVG need only this package. For Graphviz, check out both repositories side by side and build the bridge once:
+Trees and SVG need only this package. For Graphviz, check out both repositories side by side:
 
 ```sh
-cd Swift-GraphViz
-Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
-cd ../Swift-Graph-Graphics/Integrations/Graphviz
+cd Swift-Graph-Graphics/Integrations/Graphviz
 swift test
 swift run graph-example                           # app with all profiles
 swift run graph-gallery images /tmp/gallery       # SVG, light and dark
@@ -84,7 +85,7 @@ A hundred times the nodes take about a hundred times as long or less, for every 
 
 ## Check with VoiceOver
 
-Tests cover the text, order and frames of the accessible elements. A person still has to hear them. In `graph-example`:
+Tests cover the text, order and frames of the accessible elements, and what keys, taps, drags and pinches do. A person still has to hear them. In `graph-example`:
 
 - [ ] VoiceOver reads nodes, edges and groups in reading order, each with its connections.
 - [ ] Constraints are never read.

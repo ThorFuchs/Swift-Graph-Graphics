@@ -17,6 +17,7 @@ public struct SVGExporter: Sendable {
     }
 
     public func svg(_ scene: GraphScene) -> String {
+        let style = style.usable
         let drawing = GraphDrawing(scene, style: style)
         let canvas = drawing.canvas
         var out = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"\(number(canvas.width))\" height=\"\(number(canvas.height))\" "
@@ -95,7 +96,7 @@ public struct SVGExporter: Sendable {
     }
 
     private func paint(_ attribute: String, _ color: GraphColor) -> String {
-        " \(attribute)=\"\(color.hex)\"" + (color.alpha < 1 ? " \(attribute)-opacity=\"\(number(color.alpha))\"" : "")
+        " \(attribute)=\"\(color.hex)\"" + (color.alpha < 1 ? " \(attribute)-opacity=\"\(number(color.alpha.isFinite ? min(max(color.alpha, 0), 1) : 0))\"" : "")
     }
 
     /// Escapes markup and drops characters XML 1.0 can't contain.

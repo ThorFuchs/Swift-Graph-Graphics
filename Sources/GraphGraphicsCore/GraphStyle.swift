@@ -21,7 +21,7 @@ public struct GraphColor: Hashable, Sendable, Codable {
 
     var hex: String {
         "#" + [red, green, blue].map { component in
-            let digits = String(Int((component * 255).rounded()), radix: 16)
+            let digits = String(component.isFinite ? Int((min(max(component, 0), 1) * 255).rounded()) : 0, radix: 16)
             return digits.count == 1 ? "0" + digits : digits
         }.joined()
     }
@@ -59,6 +59,23 @@ public struct GraphStyle: Hashable, Sendable, Codable {
     public var nodePadding = 8.0
     /// Space around the scene in exports.
     public var margin = 8.0
+
+    /// The style with usable metrics: a value that isn't finite becomes the default, others are limited to 0...1,000.
+    package var usable: GraphStyle {
+        var result = self
+        func limit(_ path: WritableKeyPath<GraphStyle, Double>, default value: Double, from minimum: Double = 0) {
+            let metric = result[keyPath: path]
+            result[keyPath: path] = metric.isFinite ? min(max(metric, minimum), 1_000) : value
+        }
+        limit(\.lineWidth, default: 1.25)
+        limit(\.cornerRadius, default: 6)
+        limit(\.markerLength, default: 9)
+        limit(\.markerWidth, default: 7)
+        limit(\.font.size, default: 12, from: 1)
+        limit(\.nodePadding, default: 8)
+        limit(\.margin, default: 8)
+        return result
+    }
 
     /// Every other color follows from these four.
     public init(ink: GraphColor, paper: GraphColor?, rule: GraphColor, accent: GraphColor) {

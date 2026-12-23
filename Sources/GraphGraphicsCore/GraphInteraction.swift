@@ -55,6 +55,9 @@ public struct GraphInteraction: Sendable {
     public let scene: GraphScene
     private let routes: [(edge: Int, bounds: GraphRect, points: [GraphPoint])]
     private let nodeIndices: [NodeID: Int]
+    private let groupFrames: [GroupID: GraphRect]
+    /// The box around all routes of an edge.
+    private let edgeBounds: [EdgeID: GraphRect]
 
     public init(_ scene: GraphScene) {
         self.scene = scene
@@ -68,6 +71,12 @@ public struct GraphInteraction: Sendable {
                 for point in points { bounds.formUnion(point) }
                 return (index, bounds, points)
             }
+        }
+        groupFrames = Dictionary(uniqueKeysWithValues: scene.groups.map { ($0.id, $0.frame) })
+        edgeBounds = Dictionary(routes.map { (scene.edges[$0.edge].id, $0.bounds) }) { first, second in
+            var union = first
+            union.formUnion(second)
+            return union
         }
     }
 
@@ -91,13 +100,8 @@ public struct GraphInteraction: Sendable {
     public func frame(of element: GraphElementID) -> GraphRect? {
         switch element {
         case .node(let id): nodeIndices[id].map { scene.nodes[$0].frame }
-        case .group(let id): scene.groups.first { $0.id == id }?.frame
-        case .edge(let id):
-            routes.filter { scene.edges[$0.edge].id == id }.map(\.bounds).reduce(nil) { (result: GraphRect?, bounds) in
-                var union = result ?? bounds
-                union.formUnion(bounds)
-                return union
-            }
+        case .group(let id): groupFrames[id]
+        case .edge(let id): edgeBounds[id]
         }
     }
 
@@ -151,20 +155,25 @@ public struct GraphAccessibilityElement: Hashable, Sendable, Identifiable {
     public let frame: GraphRect
 }
 
-/// Words for ``GraphInteraction/accessibilityElements(_:)``.
+/// Words for ``GraphInteraction/accessibilityElements(_:)`` and the actions of the view.
 public struct GraphVocabulary: Hashable, Sendable {
     public var connectsTo, inGroup, group, to, noRoute: String
+    /// The actions that select and activate an element.
+    public var select, open: String
 
-    public init(connectsTo: String, inGroup: String, group: String, to: String, noRoute: String) {
+    public init(connectsTo: String, inGroup: String, group: String, to: String, noRoute: String, select: String = "Select", open: String = "Open") {
         self.connectsTo = connectsTo
         self.inGroup = inGroup
         self.group = group
         self.to = to
         self.noRoute = noRoute
+        self.select = select
+        self.open = open
     }
 
     public static let english = GraphVocabulary(connectsTo: "Connects to", inGroup: "In group", group: "Group", to: "to", noRoute: "Not drawn")
-    public static let german = GraphVocabulary(connectsTo: "Verbunden mit", inGroup: "In Gruppe", group: "Gruppe", to: "nach", noRoute: "Nicht gezeichnet")
+    public static let german = GraphVocabulary(connectsTo: "Verbunden mit", inGroup: "In Gruppe", group: "Gruppe", to: "nach", noRoute: "Nicht gezeichnet",
+                                               select: "Auswählen", open: "Öffnen")
 }
 
 extension GraphInteraction {

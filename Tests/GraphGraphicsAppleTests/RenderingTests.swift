@@ -71,6 +71,97 @@ private func difference(_ a: CGImage, _ b: CGImage) throws -> Double {
     return Double(zip(x, y).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }) / Double(x.count) / 255
 }
 
+/// How dark each pixel is on white, from 0 to 1.
+private struct Ink {
+    let width, height: Int
+    private let values: [Float]
+
+    init(_ image: CGImage) throws {
+        let width = image.width, height = image.height
+        self.width = width
+        self.height = height
+        var bytes = [UInt8](repeating: 0, count: width * height)
+        try bytes.withUnsafeMutableBytes { buffer in
+            let context = try #require(CGContext(data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+                                                 space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
+            let box = CGRect(x: 0, y: 0, width: width, height: height)
+            context.setFillColor(gray: 1, alpha: 1)
+            context.fill(box)
+            context.draw(image, in: box)
+        }
+        values = bytes.map { 1 - Float($0) / 255 }
+    }
+
+    /// The ink inside a box in scene coordinates.
+    func amount(in frame: GraphRect, canvas: GraphRect, scale: Double) -> Double {
+        let left = max(0, Int(((frame.x - canvas.x) * scale).rounded(.down))), right = min(width, Int(((frame.maxX - canvas.x) * scale).rounded(.up)))
+        let top = max(0, Int(((frame.y - canvas.y) * scale).rounded(.down))), bottom = min(height, Int(((frame.maxY - canvas.y) * scale).rounded(.up)))
+        var sum = 0.0
+        for y in top..<max(top, bottom) { for x in left..<max(left, right) { sum += Double(values[y * width + x]) } }
+        return sum
+    }
+}
+
+/// A label or route of a scene, and the same scene without it.
+private struct Part {
+    let name: String
+    let frame: GraphRect
+    let without: GraphScene
+
+    /// Everything visible, one part at a time.
+    static func all(_ scene: GraphScene) throws -> [Part] {
+        func with(nodes: [GraphScene.Node]? = nil, groups: [GraphScene.Group]? = nil, edges: [GraphScene.Edge]? = nil) throws -> GraphScene {
+            let edges = edges ?? scene.edges
+            let missing = edges.filter { $0.sections.isEmpty }.map { GraphDiagnostic(.missingRoute, element: .edge($0.id), message: "removed") }
+            return try GraphScene(nodes: nodes ?? scene.nodes, groups: groups ?? scene.groups, edges: edges, diagnostics: missing)
+        }
+        func edge(_ edge: GraphScene.Edge, sections: [GraphSection], label: GraphScene.Label?) -> GraphScene.Edge {
+            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: sections, label: label)
+        }
+        var parts: [Part] = []
+        for (index, node) in scene.nodes.enumerated() where !node.value.label.isEmpty {
+            var nodes = scene.nodes
+            nodes[index] = .init(try .init(id: node.id, label: "", width: node.value.width, height: node.value.height, group: node.value.group), origin: node.origin)
+            parts.append(.init(name: "label \(node.id)", frame: node.frame, without: try with(nodes: nodes)))
+        }
+        for (index, group) in scene.groups.enumerated() {
+            guard let label = group.label else { continue }
+            var groups = scene.groups
+            groups[index] = .init(id: group.id, parent: group.parent, frame: group.frame)
+            parts.append(.init(name: "label \(group.id)", frame: label.frame, without: try with(groups: groups)))
+        }
+        let interaction = GraphInteraction(scene)
+        for (index, value) in scene.edges.enumerated() where !value.isConstraint {
+            var edges = scene.edges
+            if let label = value.label {
+                edges[index] = edge(value, sections: value.sections, label: nil)
+                parts.append(.init(name: "label \(value.id)", frame: label.frame, without: try with(edges: edges)))
+            }
+            edges[index] = edge(value, sections: [], label: value.label)
+            // Room for the pen, and for a line that is exactly horizontal.
+            let bounds = try #require(interaction.frame(of: .edge(value.id)))
+            parts.append(.init(name: "route \(value.id)", frame: bounds.insetBy(-4), without: try with(edges: edges)))
+        }
+        return parts
+    }
+}
+
+/// How much of the ink of every part `image` shows, compared with the reference: 1 is the same, 0 is missing.
+///
+/// A mean over the page misses small parts: all labels together are less than one percent of it.
+private func shares(_ image: CGImage, of scene: GraphScene, scale: Double) throws -> [(part: Part, share: Double)] {
+    let renderer = GraphRenderer(scene), canvas = renderer.drawing.canvas
+    let reference = try Ink(renderer.image(scale: scale)), candidate = try Ink(image)
+    return try Part.all(scene).map { part in
+        // The scene without this part keeps its canvas, because the nodes and groups decide it or the frames are the same.
+        let other = GraphRenderer(part.without)
+        let background = try Ink(other.image(scale: scale)).amount(in: part.frame, canvas: other.drawing.canvas, scale: scale)
+        let expected = reference.amount(in: part.frame, canvas: canvas, scale: scale) - background
+        #expect(expected > 0, "\(part.name) has ink")
+        return (part, (candidate.amount(in: part.frame, canvas: canvas, scale: scale) - background) / expected)
+    }
+}
+
 private func rasterize(_ pdf: Data, scale: Double) throws -> CGImage {
     let provider = try #require(CGDataProvider(data: pdf as CFData))
     let page = try #require(CGPDFDocument(provider)?.page(at: 1))
@@ -109,16 +200,59 @@ private func keep(_ name: String, _ image: CGImage) {
                 #expect(abs(canvas.width - bitmap.width) <= 1 && abs(canvas.height - bitmap.height) <= 1)
                 let pdfDifference = try difference(bitmap, document), canvasDifference = try difference(bitmap, canvas)
                 print("image comparison \(name) @\(Int(scale))x: PDF \(pdfDifference), Canvas \(canvasDifference)")
-                #expect(pdfDifference < 0.02, "\(name) PDF")
-                #expect(canvasDifference < 0.02, "\(name) Canvas")
+                #expect(pdfDifference < 0.005, "\(name) PDF")
+                #expect(canvasDifference < 0.005, "\(name) Canvas")
+                for (output, image) in [("PDF", document), ("Canvas", canvas)] {
+                    let shares = try shares(image, of: scene, scale: scale)
+                    print("ink \(name) @\(Int(scale))x \(output): \(shares.map { $0.share }.min() ?? 1) to \(shares.map { $0.share }.max() ?? 1)")
+                    for (part, share) in shares { #expect((0.75...1.25).contains(share), "\(name) \(output) @\(scale)x: \(part.name) has \(share) of its ink") }
+                }
                 if scale == 2 {
                     keep("\(name)-canvas", canvas)
                     keep("\(name)-pdf", document)
                 }
             }
-            // The comparison notices a missing drawing.
-            let empty = try GraphRenderer(GraphScene(nodes: scene.nodes.map { .init(try .init(id: $0.id, label: "", width: $0.value.width, height: $0.value.height), origin: $0.origin) }, edges: [])).image(scale: 1)
-            #expect(try difference(GraphRenderer(scene).image(scale: 1), empty) > 0.002)
+        }
+    }
+
+    /// The comparison above has to fail for every single label or line that is missing.
+    @Test func comparisonNoticesEveryMissingPart() throws {
+        for (name, scene) in try Samples.all() {
+            var checked = 0
+            for part in try Part.all(scene) {
+                let broken = GraphRenderer(part.without)
+                // Without an outer line the page is smaller, which the comparison of the sizes notices.
+                guard broken.drawing.canvas == GraphRenderer(scene).drawing.canvas else { continue }
+                for (other, share) in try shares(broken.image(scale: 2), of: scene, scale: 2) where other.name == part.name {
+                    #expect(abs(share) < 0.01, "\(name): \(part.name)")
+                    checked += 1
+                }
+            }
+            #expect(checked >= scene.nodes.count, "\(name)")
+        }
+    }
+
+    /// `GraphBrowser` fits the scene. In a window of the natural size that is the static drawing.
+    @Test func browserShowsTheSceneAndTheSelection() throws {
+        func image(_ view: some View, width: Double, height: Double) throws -> CGImage {
+            let renderer = ImageRenderer(content: view.frame(width: width, height: height))
+            renderer.scale = 2
+            return try #require(renderer.cgImage)
+        }
+        for (name, scene) in try Samples.all() {
+            let canvas = GraphRenderer(scene).drawing.canvas
+            let browser = try image(GraphBrowser(scene: scene, selection: .constant(nil)), width: canvas.width, height: canvas.height)
+            for (part, share) in try shares(browser, of: scene, scale: 2) { #expect((0.75...1.25).contains(share), "\(name): \(part.name) has \(share) of its ink") }
+            let selected = try image(GraphBrowser(scene: scene, selection: .constant(GraphElementID.node(scene.nodes[0].id))), width: canvas.width, height: canvas.height)
+            #expect(try difference(browser, selected) > 0, "\(name): the selection is visible")
+            // A smaller window shows all of it, smaller.
+            let small = try Ink(image(GraphBrowser(scene: scene, selection: .constant(nil)), width: canvas.width / 2, height: canvas.height / 2))
+            let window = GraphRect(x: 0, y: 0, width: canvas.width / 2, height: canvas.height / 2)
+            for node in scene.nodes {
+                let frame = GraphRect(x: (node.frame.x - canvas.x) / 2, y: (node.frame.y - canvas.y) / 2, width: node.frame.width / 2, height: node.frame.height / 2)
+                #expect(small.amount(in: frame, canvas: window, scale: 2) > 0, "\(name): \(node.id)")
+            }
+            keep("\(name)-browser", selected)
         }
     }
 
@@ -136,7 +270,14 @@ private func keep(_ name: String, _ image: CGImage) {
             let pdf = try exporter.pdf(scene)
             let pdfDifference = try difference(bitmap, rasterize(pdf.data, scale: 2))
             print("image comparison \(name) @2x: SVG PNG \(svgDifference), SVG PDF \(pdfDifference)")
-            #expect(svgDifference < 0.03 && pdfDifference < 0.03, "\(name)")
+            #expect(svgDifference < 0.01 && pdfDifference < 0.01, "\(name)")
+            let shares = try shares(image, of: scene, scale: 2)
+            print("ink \(name) @2x SVG: \(shares.map { "\($0.part.name) \(($0.share * 100).rounded() / 100)" }.joined(separator: ", "))")
+            for (part, share) in shares {
+                // Swift-VectorKit draws kanji with a thin face and combined emoji as boxes, see Documentation/Profiles.md.
+                let isKnownLimit = part.name == "label b" || part.name == "label b1"
+                #expect((isKnownLimit ? 0.15...4 : 0.6...1.4).contains(share), "\(name): \(part.name) has \(share) of its ink")
+            }
             let text = try #require(PDFDocument(data: pdf.data)?.string)
             #expect(text.contains(scene.nodes[0].value.label), "searchable text")
             keep("\(name)-svg", image)

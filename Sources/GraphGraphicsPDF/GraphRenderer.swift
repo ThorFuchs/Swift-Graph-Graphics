@@ -17,8 +17,8 @@ public struct GraphRenderer: Sendable {
 
     public init(_ scene: GraphScene, style: GraphStyle = .light) {
         drawing = GraphDrawing(scene, style: style)
-        self.style = style
-        text = GraphText(font: style.font)
+        self.style = style.usable
+        text = GraphText(font: self.style.font)
     }
 
     /// Draws in scene coordinates. The context's y axis must point down.

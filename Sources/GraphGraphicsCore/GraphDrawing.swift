@@ -28,6 +28,7 @@ public struct GraphDrawing: Sendable {
     public let canvas: GraphRect
 
     public init(_ scene: GraphScene, style: GraphStyle) {
+        let style = style.usable
         var routes: [Item] = [], markers: [Item] = [], labels: [Item] = []
         for group in scene.groups {
             if let label = group.label { labels.append(.init(element: .group(group.id), role: .group, shape: .text(label.text, label.frame, .center))) }

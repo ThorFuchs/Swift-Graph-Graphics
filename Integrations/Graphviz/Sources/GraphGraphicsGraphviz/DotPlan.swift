@@ -144,6 +144,8 @@ struct DotPlan {
 
     /// How far a cell's border may be from the exact port: rounding on both axes plus the corner.
     static let portTolerance = 2.5
+    /// How far from the border of its node or group a route may end, half the diagonal of a rounded point plus the pen.
+    static let borderTolerance = 3.0
 
     private static func portTable(_ node: MeasuredNode) throws -> String {
         let width = Int(node.width), height = Int(node.height)
@@ -213,6 +215,7 @@ extension DotPlan {
             guard let id = edge.id, routes.updateValue(edge, forKey: id) == nil else { throw broken("unknown edge \(edge.tail) -> \(edge.head)") }
         }
         let placed = Dictionary(uniqueKeysWithValues: nodes.map { ($0.id, $0) })
+        let placedFrames = Dictionary(uniqueKeysWithValues: nodes.map { (GraphElementID.node($0.id), $0.frame) } + groups.map { (.group($0.id), $0.frame) })
         var edges: [GraphScene.Edge] = []
         for (index, edge) in graph.edges.enumerated() {
             var sections: [GraphSection] = [], label: GraphScene.Label?
@@ -221,6 +224,12 @@ extension DotPlan {
                       route.isInvisible == edge.isConstraint else { throw broken("edge \(edge.id) changed") }
                 if !edge.isConstraint {
                     sections = route.sections.map(GraphSection.init)
+                    // circo leaves routes in the air when it can't separate two nodes.
+                    for (endpoint, atStart) in [(edge.source, true), (edge.target, false)] {
+                        guard let point = sections.tip(atStart: atStart), let frame = placedFrames[endpoint.element],
+                              frame.distanceToBorder(from: point) > Self.borderTolerance else { continue }
+                        diagnostics.append(.init(.approximated, element: .edge(edge.id), message: "The route misses the border of \(endpoint.element)"))
+                    }
                     for (endpoint, atStart) in [(edge.source, true), (edge.target, false)] {
                         guard !sections.isEmpty, case .node(let id, let port?) = endpoint, let node = placed[id],
                               let anchor = node.value.ports.first(where: { $0.id == port })?.anchor(in: node.frame) else { continue }
@@ -245,8 +254,21 @@ extension DotPlan {
 
         diagnostics += Self.overlaps(nodes)
         // Missing routes are reported above, with the caller's identifiers.
-        diagnostics += result.warnings.filter { !$0.contains("has no route in the layout") }.map { .init(.providerWarning, message: $0) }
+        diagnostics += result.warnings.filter { !$0.contains("has no route in the layout") }.map { .init(.providerWarning, message: named($0)) }
         return try GraphScene(nodes: nodes, groups: groups, edges: edges, diagnostics: diagnostics)
+    }
+
+    /// Replaces the generated names in a message of Graphviz by the caller's identifiers.
+    func named(_ message: String) -> String {
+        message.replacing(#/\b(n|e|cluster_)(\d+)\b/#) { match -> String in
+            guard let index = Int(match.2) else { return String(match.0) }
+            switch match.1 {
+            case "n" where graph.nodes.indices.contains(index): return graph.nodes[index].id.rawValue
+            case "e" where graph.edges.indices.contains(index): return graph.edges[index].id.rawValue
+            case "cluster_" where graph.groups.indices.contains(index): return graph.groups[index].id.rawValue
+            default: return String(match.0)
+            }
+        }
     }
 
     /// Overlapping nodes, found with a sweep from left to right.
@@ -279,7 +301,21 @@ extension GraphSection {
     }
 }
 
+extension GraphRect {
+    /// Zero on the border, positive on both sides of it.
+    func distanceToBorder(from point: GraphPoint) -> Double {
+        let dx = max(x - point.x, point.x - maxX), dy = max(y - point.y, point.y - maxY)
+        guard dx > 0 || dy > 0 else { return min(-dx, -dy) }
+        return (max(dx, 0) * max(dx, 0) + max(dy, 0) * max(dy, 0)).squareRoot()
+    }
+}
+
 extension [GraphSection] {
+    /// Where the route visibly starts or ends.
+    func tip(atStart: Bool) -> GraphPoint? {
+        atStart ? first.map { $0.startTip ?? $0.start } : last.map { $0.endTip ?? $0.end }
+    }
+
     /// Moves the first or last visible point onto `anchor` if it is closer than `tolerance`.
     mutating func attach(to anchor: GraphPoint, atStart: Bool, tolerance: Double) -> Bool {
         let index = atStart ? 0 : count - 1, section = self[index]
