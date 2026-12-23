@@ -92,12 +92,18 @@ private struct Ink {
         values = bytes.map { 1 - Float($0) / 255 }
     }
 
-    /// The ink inside a box in scene coordinates.
-    func amount(in frame: GraphRect, canvas: GraphRect, scale: Double) -> Double {
+    /// The ink inside a box in scene coordinates, without the pixels that `other` already draws on.
+    func amount(in frame: GraphRect, canvas: GraphRect, scale: Double, freeIn other: Ink? = nil) -> Double {
         let left = max(0, Int(((frame.x - canvas.x) * scale).rounded(.down))), right = min(width, Int(((frame.maxX - canvas.x) * scale).rounded(.up)))
         let top = max(0, Int(((frame.y - canvas.y) * scale).rounded(.down))), bottom = min(height, Int(((frame.maxY - canvas.y) * scale).rounded(.up)))
         var sum = 0.0
-        for y in top..<max(top, bottom) { for x in left..<max(left, right) { sum += Double(values[y * width + x]) } }
+        for y in top..<max(top, bottom) {
+            for x in left..<max(left, right) {
+                // Fills of nodes and groups are lighter than this, lines and their soft edges darker.
+                if let other, x < other.width, y < other.height, other.values[y * other.width + x] > 0.12 { continue }
+                sum += Double(values[y * width + x])
+            }
+        }
         return sum
     }
 }
@@ -149,16 +155,20 @@ private struct Part {
 /// How much of the ink of every part `image` shows, compared with the reference: 1 is the same, 0 is missing.
 ///
 /// A mean over the page misses small parts: all labels together are less than one percent of it.
+/// Only pixels that belong to the part alone count. Routes of an indented tree share a trunk, where
+/// one more line changes nothing but the soft edges.
 private func shares(_ image: CGImage, of scene: GraphScene, scale: Double) throws -> [(part: Part, share: Double)] {
     let renderer = GraphRenderer(scene), canvas = renderer.drawing.canvas
     let reference = try Ink(renderer.image(scale: scale)), candidate = try Ink(image)
     return try Part.all(scene).map { part in
-        // The scene without this part keeps its canvas, because the nodes and groups decide it or the frames are the same.
+        // Without an outer line the page can end earlier, but it starts at the same point.
         let other = GraphRenderer(part.without)
-        let background = try Ink(other.image(scale: scale)).amount(in: part.frame, canvas: other.drawing.canvas, scale: scale)
-        let expected = reference.amount(in: part.frame, canvas: canvas, scale: scale) - background
+        try #require(other.drawing.canvas.x == canvas.x && other.drawing.canvas.y == canvas.y, "\(part.name)")
+        let without = try Ink(other.image(scale: scale))
+        func own(_ ink: Ink) -> Double { ink.amount(in: part.frame, canvas: canvas, scale: scale, freeIn: without) }
+        let background = own(without), expected = own(reference) - background
         #expect(expected > 0, "\(part.name) has ink")
-        return (part, (candidate.amount(in: part.frame, canvas: canvas, scale: scale) - background) / expected)
+        return (part, (own(candidate) - background) / expected)
     }
 }
 
