@@ -22,12 +22,32 @@ import Testing
         }
     }
 
+    /// An element of the tree. SwiftUI's nodes answer the methods of `NSAccessibilityProtocol` but don't declare it,
+    /// so a cast to the protocol drops them.
+    @MainActor struct Element {
+        let object: NSObject
+
+        private func read(_ key: String, getter: String? = nil) -> Any? {
+            object.responds(to: NSSelectorFromString(getter ?? key)) ? object.value(forKey: key) : nil
+        }
+
+        var children: [Element] { (read("accessibilityChildren") as? [Any] ?? []).compactMap { $0 as? NSObject }.map(Element.init) }
+        var label: String { read("accessibilityLabel") as? String ?? "" }
+        /// SwiftUI gives the value of an element without a specific role as the description of its value.
+        var value: String { (read("accessibilityValue") ?? read("accessibilityValueDescription")) as? String ?? "" }
+        var actions: [NSAccessibilityCustomAction] { read("accessibilityCustomActions") as? [NSAccessibilityCustomAction] ?? [] }
+        var isSelected: Bool { read("accessibilitySelected", getter: "isAccessibilitySelected") as? Bool ?? false }
+        var frame: NSRect { read("accessibilityFrame") as? NSRect ?? .null }
+    }
+
     /// A window that is never shown.
     @MainActor final class Screen {
         let window: NSWindow
         let view: NSView
 
         init(_ content: some View, width: Double, height: Double) {
+            // SwiftUI builds the tree only for an assistive app. VoiceOver announces itself with this attribute.
+            NSApplication.shared.setValue(true, forKey: "accessibilityEnhancedUserInterface")
             view = NSHostingView(rootView: content)
             window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: width, height: height), styleMask: [.titled], backing: .buffered, defer: false)
             window.isReleasedWhenClosed = false
@@ -36,18 +56,18 @@ import Testing
         }
 
         /// The labelled elements, in the order they are read.
-        var elements: [any NSAccessibilityProtocol] {
+        var elements: [Element] {
             view.layoutSubtreeIfNeeded()
-            func visit(_ element: any NSAccessibilityProtocol) -> [any NSAccessibilityProtocol] {
-                let children = (element.accessibilityChildren() ?? []).compactMap { $0 as? any NSAccessibilityProtocol }
+            func visit(_ element: Element) -> [Element] {
+                let children = element.children
                 return children.isEmpty ? [element] : children.flatMap(visit)
             }
-            return visit(view).filter { !($0.accessibilityLabel() ?? "").isEmpty }
+            return visit(Element(object: view)).filter { !$0.label.isEmpty }
         }
 
         /// The frame from the upper left of the view.
-        func frame(_ element: any NSAccessibilityProtocol) -> CGRect {
-            let inWindow = window.convertFromScreen(element.accessibilityFrame())
+        func frame(_ element: Element) -> CGRect {
+            let inWindow = window.convertFromScreen(element.frame)
             return CGRect(x: inWindow.minX, y: view.bounds.height - inWindow.maxY, width: inWindow.width, height: inWindow.height)
         }
     }
@@ -74,25 +94,28 @@ import Testing
         let scene = try network(), screen = Screen(Host(scene: scene, model: Model()), width: 600, height: 400)
         let expected = GraphInteraction(scene).accessibilityElements(.german)
         let elements = screen.elements
-        #expect(elements.map { $0.accessibilityLabel() } == ["Eingabe", "日本語", "نص عربي", "Eingabe nach 日本語", "Gruppe Dienst"], "constraints are never read")
-        #expect(elements.map { ($0.accessibilityValue() as? String) ?? "" } == expected.map(\.value))
-        #expect(elements.first?.accessibilityValue() as? String == "In Gruppe Dienst. Verbunden mit 日本語")
-        for element in elements { #expect(element.accessibilityCustomActions()?.map(\.name) == ["Auswählen", "Öffnen"]) }
+        #expect(elements.map { $0.label } == ["Eingabe", "日本語", "نص عربي", "Eingabe nach 日本語", "Gruppe Dienst"], "constraints are never read")
+        #expect(elements.map { $0.value } == expected.map { $0.value })
+        #expect(elements.first?.value == "In Gruppe Dienst. Verbunden mit 日本語")
+        // SwiftUI lists the actions of every view from last to first, so their order isn't checked.
+        for element in elements { #expect(element.actions.map { $0.name }.sorted() == ["Auswählen", "Öffnen"]) }
     }
 
     @Test func actionsSelectAndOpen() async throws {
         let model = Model(), screen = Screen(Host(scene: try network(), model: model), width: 600, height: 400)
-        #expect(screen.elements.allSatisfy { !$0.isAccessibilitySelected() })
+        #expect(screen.elements.count == 5 && screen.elements.allSatisfy { !$0.isSelected })
         func action(_ name: String, of index: Int) throws -> NSAccessibilityCustomAction {
             let elements = screen.elements
             let element = try #require(elements.indices.contains(index) ? elements[index] : nil)
-            return try #require(element.accessibilityCustomActions()?.first { $0.name == name })
+            return try #require(element.actions.first { $0.name == name })
         }
-        _ = try #require(action("Auswählen", of: 1).handler)()
-        try await wait { screen.elements.map { $0.isAccessibilitySelected() } == [false, true, false, false, false] }
+        let select = try #require(action("Auswählen", of: 1).handler)
+        _ = select()
+        try await wait { screen.elements.map { $0.isSelected } == [false, true, false, false, false] }
         #expect(model.selection == .node("b"))
-        #expect(screen.elements.map { $0.isAccessibilitySelected() } == [false, true, false, false, false], "the selected element is announced as selected")
-        _ = try #require(action("Öffnen", of: 0).handler)()
+        #expect(screen.elements.map { $0.isSelected } == [false, true, false, false, false], "the selected element is announced as selected")
+        let open = try #require(action("Öffnen", of: 0).handler)
+        _ = open()
         #expect(model.opened == [.node("a")] && model.selection == .node("b"))
     }
 
