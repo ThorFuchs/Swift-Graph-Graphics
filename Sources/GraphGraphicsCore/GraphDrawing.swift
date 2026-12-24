@@ -2,14 +2,14 @@
 
 /// The drawing instructions of a scene, shared by SwiftUI, PDF and SVG.
 ///
-/// Order, back to front: group boxes (parents first), connections, arrowheads, node boxes, and
-/// labels of groups, edges and nodes. Constraints aren't drawn.
+/// Order, back to front: group boxes (parents first), connections, arrowheads, node boxes, symbols,
+/// and labels of groups, edges and nodes. Constraints aren't drawn.
 public struct GraphDrawing: Sendable {
     public enum Role: Hashable, Sendable { case group, edge, node }
 
     public enum Shape: Hashable, Sendable {
         case box(GraphRect)
-        /// Stroked. Ends where an arrowhead begins.
+        /// Stroked. An edge ends where an arrowhead begins. With the role `node` it is part of a symbol.
         case route(GraphSection)
         /// A filled triangle: tip, then both corners of its base.
         case marker(GraphPoint, GraphPoint, GraphPoint)
@@ -45,14 +45,25 @@ public struct GraphDrawing: Sendable {
             if let label = edge.label { labels.append(.init(element: id, role: .edge, shape: .text(label.text, label.frame, .center))) }
         }
         let boxes = scene.nodes.map { Item(element: .node($0.id), role: .node, shape: .box($0.frame)) }
-        for node in scene.nodes where !node.value.label.isEmpty {
-            let frame = style.nodeAlignment == .leading
-                ? GraphRect(x: node.frame.x + style.nodePadding, y: node.frame.y, width: max(0, node.frame.width - 2 * style.nodePadding), height: node.frame.height)
-                : node.frame
-            labels.append(.init(element: .node(node.id), role: .node, shape: .text(node.value.label, frame, style.nodeAlignment)))
+        var symbols: [Item] = []
+        for node in scene.nodes {
+            var frame = node.frame, alignment = style.nodeAlignment
+            if let symbol = node.value.symbol {
+                // Icon and label share the padding, and the label starts right after the icon.
+                let size = min(GraphSymbol.size, frame.height, frame.width)
+                let inset = node.value.label.isEmpty ? (frame.width - size) / 2 : min(style.nodePadding, max(0, frame.width - size) / 2)
+                let origin = GraphPoint(x: frame.x + inset, y: frame.center.y - size / 2)
+                symbols += symbol.strokes.map { .init(element: .node(node.id), role: .node, shape: .route($0.scaled(by: size, origin: origin))) }
+                let used = inset + size + GraphSymbol.spacing
+                frame = .init(x: frame.x + used, y: frame.y, width: max(0, frame.width - used - inset), height: frame.height)
+                alignment = .leading
+            } else if alignment == .leading {
+                frame = .init(x: frame.x + style.nodePadding, y: frame.y, width: max(0, frame.width - 2 * style.nodePadding), height: frame.height)
+            }
+            if !node.value.label.isEmpty { labels.append(.init(element: .node(node.id), role: .node, shape: .text(node.value.label, frame, alignment))) }
         }
         let groups = scene.groups.map { Item(element: .group($0.id), role: .group, shape: .box($0.frame)) }
-        items = groups + routes + markers + boxes + labels
+        items = groups + routes + markers + boxes + symbols + labels
         canvas = scene.bounds.insetBy(-max(style.margin, style.lineWidth, style.markerWidth / 2))
     }
 }
@@ -83,6 +94,17 @@ extension [GraphSection] {
 }
 
 extension GraphSection {
+    /// Points from a unit square, moved to a square with this side and origin.
+    func scaled(by size: Double, origin: GraphPoint) -> GraphSection {
+        func moved(_ p: GraphPoint) -> GraphPoint { .init(x: origin.x + p.x * size, y: origin.y + p.y * size) }
+        return .init(start: moved(start), segments: segments.map {
+            switch $0 {
+            case .line(let end): .line(to: moved(end))
+            case .cubic(let a, let b, let end): .cubic(moved(a), moved(b), to: moved(end))
+            }
+        })
+    }
+
     func reversed() -> GraphSection {
         var from = start
         var result: [GraphSegment] = []

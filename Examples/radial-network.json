@@ -1,0 +1,227 @@
+{
+  "root": "topic",
+  "graph": {
+    "name": "Around photosynthesis",
+    "units": "pt",
+    "nodes": [
+      {
+        "id": "topic",
+        "label": "Photosynthesis",
+        "width": 107,
+        "height": 29
+      },
+      {
+        "id": "light",
+        "label": "Light",
+        "width": 52,
+        "height": 29
+      },
+      {
+        "id": "water",
+        "label": "Water",
+        "width": 57,
+        "height": 29
+      },
+      {
+        "id": "co2",
+        "label": "CO₂",
+        "width": 48,
+        "height": 29
+      },
+      {
+        "id": "sugar",
+        "label": "Sugar",
+        "width": 58,
+        "height": 29
+      },
+      {
+        "id": "oxygen",
+        "label": "Oxygen",
+        "width": 67,
+        "height": 29
+      },
+      {
+        "id": "sun",
+        "label": "Sun",
+        "width": 47,
+        "height": 29
+      },
+      {
+        "id": "leaf",
+        "label": "Leaf",
+        "width": 49,
+        "height": 29
+      },
+      {
+        "id": "chl",
+        "label": "Chlorophyll",
+        "width": 86,
+        "height": 29
+      },
+      {
+        "id": "root",
+        "label": "Roots",
+        "width": 57,
+        "height": 29
+      },
+      {
+        "id": "rain",
+        "label": "Rain",
+        "width": 50,
+        "height": 29
+      },
+      {
+        "id": "air",
+        "label": "Air",
+        "width": 40,
+        "height": 29
+      },
+      {
+        "id": "stoma",
+        "label": "Stomata",
+        "width": 70,
+        "height": 29
+      },
+      {
+        "id": "cell",
+        "label": "Cell wall",
+        "width": 70,
+        "height": 29
+      },
+      {
+        "id": "starch",
+        "label": "Starch",
+        "width": 60,
+        "height": 29
+      },
+      {
+        "id": "breath",
+        "label": "Respiration",
+        "width": 86,
+        "height": 29
+      }
+    ],
+    "edges": [
+      {
+        "id": "topic-light",
+        "source": "topic",
+        "target": "light",
+        "arrows": "none"
+      },
+      {
+        "id": "topic-water",
+        "source": "topic",
+        "target": "water",
+        "arrows": "none"
+      },
+      {
+        "id": "topic-co2",
+        "source": "topic",
+        "target": "co2",
+        "arrows": "none"
+      },
+      {
+        "id": "topic-sugar",
+        "source": "topic",
+        "target": "sugar",
+        "arrows": "none"
+      },
+      {
+        "id": "topic-oxygen",
+        "source": "topic",
+        "target": "oxygen",
+        "arrows": "none"
+      },
+      {
+        "id": "topic-leaf",
+        "source": "topic",
+        "target": "leaf",
+        "arrows": "none"
+      },
+      {
+        "id": "light-sun",
+        "source": "light",
+        "target": "sun",
+        "arrows": "none"
+      },
+      {
+        "id": "light-chl",
+        "source": "light",
+        "target": "chl",
+        "arrows": "none"
+      },
+      {
+        "id": "leaf-chl",
+        "source": "leaf",
+        "target": "chl",
+        "arrows": "none"
+      },
+      {
+        "id": "leaf-stoma",
+        "source": "leaf",
+        "target": "stoma",
+        "arrows": "none"
+      },
+      {
+        "id": "water-root",
+        "source": "water",
+        "target": "root",
+        "arrows": "none"
+      },
+      {
+        "id": "water-rain",
+        "source": "water",
+        "target": "rain",
+        "arrows": "none"
+      },
+      {
+        "id": "co2-air",
+        "source": "co2",
+        "target": "air",
+        "arrows": "none"
+      },
+      {
+        "id": "co2-stoma",
+        "source": "co2",
+        "target": "stoma",
+        "arrows": "none"
+      },
+      {
+        "id": "sugar-starch",
+        "source": "sugar",
+        "target": "starch",
+        "arrows": "none"
+      },
+      {
+        "id": "sugar-cell",
+        "source": "sugar",
+        "target": "cell",
+        "arrows": "none"
+      },
+      {
+        "id": "oxygen-breath",
+        "source": "oxygen",
+        "target": "breath",
+        "arrows": "none"
+      },
+      {
+        "id": "sugar-breath",
+        "source": "sugar",
+        "target": "breath",
+        "arrows": "none"
+      },
+      {
+        "id": "breath-co2",
+        "source": "breath",
+        "target": "co2",
+        "arrows": "none"
+      },
+      {
+        "id": "oxygen-air",
+        "source": "oxygen",
+        "target": "air",
+        "arrows": "none"
+      }
+    ]
+  }
+}

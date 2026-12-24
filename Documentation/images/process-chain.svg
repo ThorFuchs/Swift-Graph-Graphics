@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="123.5" viewBox="-8 -8 576 123.5" role="img">
+<title>process-chain</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="order-check"><path d="M105,19L136,19" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="check-pick"><title>in stock</title><path d="M236,19L307.5,19" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="pick-pack"><path d="M400.5,19L485.5,19" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="pack-label"><path d="M520.5,33.5L520.5,69.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="label-ship"><title>2 copies</title><path d="M481,93L420,93" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ship-mail"><path d="M306,93L249,93" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="mail-done"><path d="M141,93L105.5,93" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order-check"><path d="M145,19L136,22.5L136,15.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="check-pick"><path d="M316.5,19L307.5,22.5L307.5,15.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="pick-pack"><path d="M494.5,19L485.5,22.5L485.5,15.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="pack-label"><path d="M520.5,78.5L517,69.5L524,69.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="label-ship"><path d="M411,93L420,89.5L420,96.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="ship-mail"><path d="M240,93L249,89.5L249,96.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="mail-done"><path d="M96.5,93L105.5,89.5L105.5,96.5Z" fill="#6c6c70"/></g>
+<g class="node" data-id="order"><title>Order received</title><rect x="0" y="4.5" width="105" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="check"><title>Check stock</title><rect x="145" y="4.5" width="91" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="pick"><title>Pick goods</title><rect x="316.5" y="4.5" width="84" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="pack"><title>Pack</title><rect x="494.5" y="4.5" width="52" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="label"><title>Print label</title><rect x="481" y="78.5" width="79" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ship"><title>Hand to carrier</title><rect x="306" y="78.5" width="105" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="mail"><title>Send tracking</title><rect x="141" y="78.5" width="99" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="done"><title>Close order</title><rect x="8.5" y="78.5" width="88" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="edge-label" data-id="check-pick" x="276.25" y="11.7" text-anchor="middle" fill="#1c1c1e">in stock</text>
+<text class="edge-label" data-id="label-ship" x="446" y="85.7" text-anchor="middle" fill="#1c1c1e">2 copies</text>
+<text class="node-label" data-id="order" x="52.5" y="23.2" text-anchor="middle" fill="#1c1c1e">Order received</text>
+<text class="node-label" data-id="check" x="190.5" y="23.2" text-anchor="middle" fill="#1c1c1e">Check stock</text>
+<text class="node-label" data-id="pick" x="358.5" y="23.2" text-anchor="middle" fill="#1c1c1e">Pick goods</text>
+<text class="node-label" data-id="pack" x="520.5" y="23.2" text-anchor="middle" fill="#1c1c1e">Pack</text>
+<text class="node-label" data-id="label" x="520.5" y="97.2" text-anchor="middle" fill="#1c1c1e">Print label</text>
+<text class="node-label" data-id="ship" x="358.5" y="97.2" text-anchor="middle" fill="#1c1c1e">Hand to carrier</text>
+<text class="node-label" data-id="mail" x="190.5" y="97.2" text-anchor="middle" fill="#1c1c1e">Send tracking</text>
+<text class="node-label" data-id="done" x="52.5" y="97.2" text-anchor="middle" fill="#1c1c1e">Close order</text>
+</g>
+</svg>

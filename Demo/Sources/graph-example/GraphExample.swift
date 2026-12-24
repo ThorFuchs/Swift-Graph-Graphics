@@ -15,7 +15,7 @@ import UniformTypeIdentifiers
 }
 
 enum Profile: String, CaseIterable, Identifiable {
-    case controlFlow = "Control flow (dot)", network = "Network (neato)"
+    case controlFlow = "Control flow (dot)", network = "Network (force)", topology = "Network topology"
     case indented = "Indented tree", tidy = "Tidy tree", radial = "Radial tree", mindMap = "Mind map"
     var id: Self { self }
 
@@ -35,10 +35,18 @@ enum Profile: String, CaseIterable, Identifiable {
                         .init(id: "write", source: .node("draw"), target: .node("save"))]))
         case .network:
             let names = ["Berlin", "Hamburg", "Köln", "München", "Leipzig"]
-            return try GraphvizGraphLayout(.neato).layout(MeasuredGraph(
+            return try ForceNetworkLayout().layout(MeasuredGraph(
                 nodes: names.map { try text.node(id: .init($0), label: $0) },
                 edges: [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0), (0, 3)].map {
                     .init(id: .init("\($0)-\($1)"), source: .node(.init(names[$0])), target: .node(.init(names[$1])), arrows: .none)
+                }))
+        case .topology:
+            let devices = [("net", "Internet", .cloud), ("wall", "Firewall", .firewall), ("switch", "Switch", .networkSwitch), ("nas", "Backup", .storage),
+                           ("pc", "Arbeitsplatz", .computer)] as [(String, String, GraphSymbol)]
+            return try ForceNetworkLayout().layout(MeasuredGraph(
+                nodes: devices.map { try text.node(id: .init($0.0), label: $0.1, symbol: $0.2) },
+                edges: [("net", "wall"), ("wall", "switch"), ("switch", "nas"), ("switch", "pc")].map {
+                    .init(id: .init($0.0 + $0.1), source: .node(.init($0.0)), target: .node(.init($0.1)), arrows: .none)
                 }))
         case .indented: return try IndentedTreeLayout().layout(Self.tree(text))
         case .tidy: return try TidyTreeLayout().layout(Self.tree(text))

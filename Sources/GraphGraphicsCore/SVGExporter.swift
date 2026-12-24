@@ -49,8 +49,10 @@ public struct SVGExporter: Sendable {
                     + "\(paint("fill", color))>\(escape(text))</text>\n"
                 continue
             }
-            out += "<g class=\"\(kind)\" data-id=\"\(escape(id))\">"
-            if let name = names[item.element], !name.isEmpty, !isMarker(item.shape) { out += "<title>\(escape(name))</title>" }
+            var part = kind
+            if item.role == .node, case .route = item.shape { part = "symbol" }
+            out += "<g class=\"\(part)\" data-id=\"\(escape(id))\">"
+            if let name = names[item.element], !name.isEmpty, !isMarker(item.shape), part != "symbol" { out += "<title>\(escape(name))</title>" }
             switch item.shape {
             case .box(let frame):
                 let fill = item.role == .group ? style.groupFill : style.nodeFill
@@ -59,7 +61,8 @@ public struct SVGExporter: Sendable {
                     + "height=\"\(number(frame.height))\" rx=\"\(number(min(style.cornerRadius, frame.width / 2, frame.height / 2)))\""
                     + "\(paint("fill", fill))\(paint("stroke", stroke)) stroke-width=\"\(number(style.lineWidth))\"/>"
             case .route(let section):
-                out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", style.edge)) stroke-width=\"\(number(style.lineWidth))\"/>"
+                out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", item.role == .node ? style.nodeLabel : style.edge)) "
+                    + "stroke-width=\"\(number(item.role == .node ? min(style.lineWidth, 1.1) : style.lineWidth))\"/>"
             case .marker(let a, let b, let c):
                 out += "<path d=\"M\(pair(a))L\(pair(b))L\(pair(c))Z\"\(paint("fill", style.edge))/>"
             case .text: break

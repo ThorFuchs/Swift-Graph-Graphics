@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Eight profiles without Graphviz, on every platform: `CircularNetworkLayout`, `ForceNetworkLayout`, `ClusteredNetworkLayout`, `RadialNetworkLayout`, `RankedNetworkLayout`, `ProcessChainLayout` and `WorkBreakdownLayout`, and network topologies with device icons.
+- `GraphSymbol`: an icon before the label of a node, in every output and in the accessible description.
+- `GraphIssue` has the new cases `unreachable`, `invalidRank` and `notAChain`. A `switch` over all cases needs them.
+
 ## 0.1.0
 
 The first version. It needs Swift 6.4, macOS 15 or iOS 18; the core also runs on Linux.

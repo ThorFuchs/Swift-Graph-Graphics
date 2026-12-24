@@ -1,0 +1,188 @@
+{
+  "name": "People who work together",
+  "units": "pt",
+  "nodes": [
+    {
+      "id": "ada",
+      "label": "Ada",
+      "width": 47,
+      "height": 29
+    },
+    {
+      "id": "ben",
+      "label": "Ben",
+      "width": 47,
+      "height": 29
+    },
+    {
+      "id": "chloé",
+      "label": "Chloé",
+      "width": 57,
+      "height": 29
+    },
+    {
+      "id": "deniz",
+      "label": "Deniz",
+      "width": 56,
+      "height": 29
+    },
+    {
+      "id": "emma",
+      "label": "Emma",
+      "width": 60,
+      "height": 29
+    },
+    {
+      "id": "farid",
+      "label": "Farid",
+      "width": 53,
+      "height": 29
+    },
+    {
+      "id": "greta",
+      "label": "Greta",
+      "width": 56,
+      "height": 29
+    },
+    {
+      "id": "hiro",
+      "label": "Hiro",
+      "width": 48,
+      "height": 29
+    },
+    {
+      "id": "ines",
+      "label": "Ines",
+      "width": 48,
+      "height": 29
+    },
+    {
+      "id": "jonas",
+      "label": "Jonas",
+      "width": 58,
+      "height": 29
+    },
+    {
+      "id": "kamila",
+      "label": "Kamila",
+      "width": 62,
+      "height": 29
+    },
+    {
+      "id": "luis",
+      "label": "Luis",
+      "width": 48,
+      "height": 29
+    }
+  ],
+  "edges": [
+    {
+      "id": "ada-ben",
+      "source": "ada",
+      "target": "ben",
+      "arrows": "none"
+    },
+    {
+      "id": "ada-deniz",
+      "source": "ada",
+      "target": "deniz",
+      "arrows": "none"
+    },
+    {
+      "id": "ada-greta",
+      "source": "ada",
+      "target": "greta",
+      "arrows": "none"
+    },
+    {
+      "id": "ben-chloé",
+      "source": "ben",
+      "target": "chloé",
+      "arrows": "none"
+    },
+    {
+      "id": "ben-farid",
+      "source": "ben",
+      "target": "farid",
+      "arrows": "none"
+    },
+    {
+      "id": "chloé-deniz",
+      "source": "chloé",
+      "target": "deniz",
+      "arrows": "none"
+    },
+    {
+      "id": "chloé-jonas",
+      "source": "chloé",
+      "target": "jonas",
+      "arrows": "none"
+    },
+    {
+      "id": "deniz-emma",
+      "source": "deniz",
+      "target": "emma",
+      "arrows": "none"
+    },
+    {
+      "id": "emma-farid",
+      "source": "emma",
+      "target": "farid",
+      "arrows": "none"
+    },
+    {
+      "id": "emma-ines",
+      "source": "emma",
+      "target": "ines",
+      "arrows": "none"
+    },
+    {
+      "id": "farid-greta",
+      "source": "farid",
+      "target": "greta",
+      "arrows": "none"
+    },
+    {
+      "id": "greta-hiro",
+      "source": "greta",
+      "target": "hiro",
+      "arrows": "none"
+    },
+    {
+      "id": "hiro-ines",
+      "source": "hiro",
+      "target": "ines",
+      "arrows": "none"
+    },
+    {
+      "id": "hiro-luis",
+      "source": "hiro",
+      "target": "luis",
+      "arrows": "none"
+    },
+    {
+      "id": "ines-jonas",
+      "source": "ines",
+      "target": "jonas",
+      "arrows": "none"
+    },
+    {
+      "id": "jonas-kamila",
+      "source": "jonas",
+      "target": "kamila",
+      "arrows": "none"
+    },
+    {
+      "id": "kamila-luis",
+      "source": "kamila",
+      "target": "luis",
+      "arrows": "none"
+    },
+    {
+      "id": "kamila-ben",
+      "source": "kamila",
+      "target": "ben",
+      "arrows": "none"
+    }
+  ]
+}

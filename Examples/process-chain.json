@@ -1,0 +1,102 @@
+{
+  "name": "Shipping an order",
+  "direction": "right",
+  "units": "pt",
+  "nodes": [
+    {
+      "id": "order",
+      "label": "Order received",
+      "width": 105,
+      "height": 29
+    },
+    {
+      "id": "check",
+      "label": "Check stock",
+      "width": 91,
+      "height": 29
+    },
+    {
+      "id": "pick",
+      "label": "Pick goods",
+      "width": 84,
+      "height": 29
+    },
+    {
+      "id": "pack",
+      "label": "Pack",
+      "width": 52,
+      "height": 29
+    },
+    {
+      "id": "label",
+      "label": "Print label",
+      "width": 79,
+      "height": 29
+    },
+    {
+      "id": "ship",
+      "label": "Hand to carrier",
+      "width": 105,
+      "height": 29
+    },
+    {
+      "id": "mail",
+      "label": "Send tracking",
+      "width": 99,
+      "height": 29
+    },
+    {
+      "id": "done",
+      "label": "Close order",
+      "width": 88,
+      "height": 29
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-check",
+      "source": "order",
+      "target": "check"
+    },
+    {
+      "id": "check-pick",
+      "source": "check",
+      "target": "pick",
+      "label": {
+        "text": "in stock",
+        "width": 42,
+        "height": 15
+      }
+    },
+    {
+      "id": "pick-pack",
+      "source": "pick",
+      "target": "pack"
+    },
+    {
+      "id": "pack-label",
+      "source": "pack",
+      "target": "label"
+    },
+    {
+      "id": "label-ship",
+      "source": "label",
+      "target": "ship",
+      "label": {
+        "text": "2 copies",
+        "width": 46,
+        "height": 15
+      }
+    },
+    {
+      "id": "ship-mail",
+      "source": "ship",
+      "target": "mail"
+    },
+    {
+      "id": "mail-done",
+      "source": "mail",
+      "target": "done"
+    }
+  ]
+}

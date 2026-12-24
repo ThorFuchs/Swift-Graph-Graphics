@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="614.988" height="618.595" viewBox="-8 -8 614.988 618.595" role="img">
+<title>radial-network</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="topic-light"><path d="M295.283,283.78L352.701,182.28" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="topic-water"><path d="M340.58,293.341L407.879,287.128" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="topic-co2"><path d="M294.096,312.78L345.365,418.746" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="topic-sugar"><path d="M271.652,312.78L193.253,386.46" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="topic-oxygen"><path d="M233.58,284.488L175.393,269.488" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="topic-leaf"><path d="M280.815,283.78L233.873,175.146" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="light-sun"><path d="M359.486,153.28L347.339,29" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="light-chl"><path d="M380.306,153.28L458.618,94.754" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="leaf-chl"><path d="M252.108,152.78L435.021,94.059" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="leaf-stoma"><path d="M251.56,175.146C353.166,244.644 443.329,407.317 444.684,527.181" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="water-root"><path d="M461.288,269.997L538.407,225.104" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="water-rain"><path d="M464.879,295.833L548.988,329.288" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="co2-air"><path d="M376.38,435.23L515.022,446.687" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="co2-stoma"><path d="M364.685,447.746L432.094,527.181" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sugar-starch"><path d="M173.559,415.46L139.651,530.725" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sugar-cell"><path d="M148.824,409.146L70,431.399" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="oxygen-breath"><path d="M153.892,275.352C209.999,347.564 270.322,484.965 284.513,573.595" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sugar-breath"><path d="M186.242,415.46L278.046,573.595" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="breath-co2"><path d="M292.636,573.595L346.208,447.746" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="oxygen-air"><path d="M158.374,275.352C243.418,345.812 407.308,423.821 515.022,444.986" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="topic"><title>Photosynthesis</title><rect x="233.58" y="283.78" width="107" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="light"><title>Light</title><rect x="334.903" y="153.28" width="52" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="water"><title>Water</title><rect x="407.879" y="269.997" width="57" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="co2"><title>CO₂</title><rect x="328.38" y="418.746" width="48" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="sugar"><title>Sugar</title><rect x="148.824" y="386.46" width="58" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="oxygen"><title>Oxygen</title><rect x="108.393" y="246.352" width="67" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="sun"><title>Sun</title><rect x="322.422" y="0" width="47" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="leaf"><title>Leaf</title><rect x="203.108" y="146.146" width="49" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="chl"><title>Chlorophyll</title><rect x="435.021" y="65.754" width="86" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="root"><title>Roots</title><rect x="534.816" y="196.104" width="57" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="rain"><title>Rain</title><rect x="548.988" y="324.732" width="50" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="air"><title>Air</title><rect x="515.022" y="433.84" width="40" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="stoma"><title>Stomata</title><rect x="409.398" y="527.181" width="70" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="cell"><title>Cell wall</title><rect x="0" y="426.779" width="70" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="starch"><title>Starch</title><rect x="105.386" y="530.725" width="60" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="breath"><title>Respiration</title><rect x="243.464" y="573.595" width="86" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="topic" x="287.08" y="302.48" text-anchor="middle" fill="#1c1c1e">Photosynthesis</text>
+<text class="node-label" data-id="light" x="360.903" y="171.98" text-anchor="middle" fill="#1c1c1e">Light</text>
+<text class="node-label" data-id="water" x="436.379" y="288.697" text-anchor="middle" fill="#1c1c1e">Water</text>
+<text class="node-label" data-id="co2" x="352.38" y="437.446" text-anchor="middle" fill="#1c1c1e">CO₂</text>
+<text class="node-label" data-id="sugar" x="177.824" y="405.16" text-anchor="middle" fill="#1c1c1e">Sugar</text>
+<text class="node-label" data-id="oxygen" x="141.893" y="265.052" text-anchor="middle" fill="#1c1c1e">Oxygen</text>
+<text class="node-label" data-id="sun" x="345.922" y="18.7" text-anchor="middle" fill="#1c1c1e">Sun</text>
+<text class="node-label" data-id="leaf" x="227.608" y="164.846" text-anchor="middle" fill="#1c1c1e">Leaf</text>
+<text class="node-label" data-id="chl" x="478.021" y="84.454" text-anchor="middle" fill="#1c1c1e">Chlorophyll</text>
+<text class="node-label" data-id="root" x="563.316" y="214.804" text-anchor="middle" fill="#1c1c1e">Roots</text>
+<text class="node-label" data-id="rain" x="573.988" y="343.432" text-anchor="middle" fill="#1c1c1e">Rain</text>
+<text class="node-label" data-id="air" x="535.022" y="452.54" text-anchor="middle" fill="#1c1c1e">Air</text>
+<text class="node-label" data-id="stoma" x="444.398" y="545.881" text-anchor="middle" fill="#1c1c1e">Stomata</text>
+<text class="node-label" data-id="cell" x="35" y="445.479" text-anchor="middle" fill="#1c1c1e">Cell wall</text>
+<text class="node-label" data-id="starch" x="135.386" y="549.425" text-anchor="middle" fill="#1c1c1e">Starch</text>
+<text class="node-label" data-id="breath" x="286.464" y="592.295" text-anchor="middle" fill="#1c1c1e">Respiration</text>
+</g>
+</svg>

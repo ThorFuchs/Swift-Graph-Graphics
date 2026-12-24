@@ -1,0 +1,240 @@
+{
+  "name": "Modules of an app",
+  "units": "pt",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App",
+      "width": 47,
+      "height": 29
+    },
+    {
+      "id": "ui",
+      "label": "Views",
+      "width": 57,
+      "height": 29
+    },
+    {
+      "id": "nav",
+      "label": "Navigation",
+      "width": 82,
+      "height": 29
+    },
+    {
+      "id": "theme",
+      "label": "Theme",
+      "width": 63,
+      "height": 29
+    },
+    {
+      "id": "core",
+      "label": "Core",
+      "width": 52,
+      "height": 29
+    },
+    {
+      "id": "model",
+      "label": "Model",
+      "width": 58,
+      "height": 29
+    },
+    {
+      "id": "store",
+      "label": "Store",
+      "width": 54,
+      "height": 29
+    },
+    {
+      "id": "sync",
+      "label": "Sync",
+      "width": 52,
+      "height": 29
+    },
+    {
+      "id": "net",
+      "label": "Network",
+      "width": 70,
+      "height": 29
+    },
+    {
+      "id": "auth",
+      "label": "Sign-in",
+      "width": 63,
+      "height": 29
+    },
+    {
+      "id": "json",
+      "label": "JSON",
+      "width": 58,
+      "height": 29
+    },
+    {
+      "id": "log",
+      "label": "Logging",
+      "width": 68,
+      "height": 29
+    },
+    {
+      "id": "test",
+      "label": "Tests",
+      "width": 54,
+      "height": 29
+    },
+    {
+      "id": "mock",
+      "label": "Mocks",
+      "width": 60,
+      "height": 29
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "width": 64,
+      "height": 29
+    },
+    {
+      "id": "index",
+      "label": "Index",
+      "width": 55,
+      "height": 29
+    },
+    {
+      "id": "text",
+      "label": "Text",
+      "width": 48,
+      "height": 29
+    }
+  ],
+  "edges": [
+    {
+      "id": "app-ui",
+      "source": "app",
+      "target": "ui"
+    },
+    {
+      "id": "app-nav",
+      "source": "app",
+      "target": "nav"
+    },
+    {
+      "id": "app-auth",
+      "source": "app",
+      "target": "auth"
+    },
+    {
+      "id": "ui-theme",
+      "source": "ui",
+      "target": "theme"
+    },
+    {
+      "id": "ui-text",
+      "source": "ui",
+      "target": "text"
+    },
+    {
+      "id": "nav-ui",
+      "source": "nav",
+      "target": "ui"
+    },
+    {
+      "id": "app-core",
+      "source": "app",
+      "target": "core"
+    },
+    {
+      "id": "core-model",
+      "source": "core",
+      "target": "model"
+    },
+    {
+      "id": "core-log",
+      "source": "core",
+      "target": "log"
+    },
+    {
+      "id": "model-store",
+      "source": "model",
+      "target": "store"
+    },
+    {
+      "id": "store-json",
+      "source": "store",
+      "target": "json"
+    },
+    {
+      "id": "store-sync",
+      "source": "store",
+      "target": "sync"
+    },
+    {
+      "id": "sync-net",
+      "source": "sync",
+      "target": "net"
+    },
+    {
+      "id": "sync-log",
+      "source": "sync",
+      "target": "log"
+    },
+    {
+      "id": "net-auth",
+      "source": "net",
+      "target": "auth"
+    },
+    {
+      "id": "net-json",
+      "source": "net",
+      "target": "json"
+    },
+    {
+      "id": "net-log",
+      "source": "net",
+      "target": "log"
+    },
+    {
+      "id": "test-mock",
+      "source": "test",
+      "target": "mock"
+    },
+    {
+      "id": "test-core",
+      "source": "test",
+      "target": "core"
+    },
+    {
+      "id": "mock-net",
+      "source": "mock",
+      "target": "net"
+    },
+    {
+      "id": "search-index",
+      "source": "search",
+      "target": "index"
+    },
+    {
+      "id": "search-text",
+      "source": "search",
+      "target": "text"
+    },
+    {
+      "id": "index-store",
+      "source": "index",
+      "target": "store"
+    },
+    {
+      "id": "ui-search",
+      "source": "ui",
+      "target": "search"
+    },
+    {
+      "id": "ui-model",
+      "source": "ui",
+      "target": "model"
+    },
+    {
+      "id": "sync-store",
+      "source": "sync",
+      "target": "store"
+    }
+  ]
+}

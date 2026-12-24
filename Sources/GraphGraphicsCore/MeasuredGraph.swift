@@ -50,9 +50,11 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
     public let ports: [GraphPort]
     /// The innermost group that contains the node.
     public let group: GroupID?
+    /// An icon before the label. The size has to include ``GraphSymbol/size`` and ``GraphSymbol/spacing``.
+    public let symbol: GraphSymbol?
 
     public init(id: NodeID, label: String, width: Double, height: Double,
-                ports: [GraphPort] = [], group: GroupID? = nil) throws {
+                ports: [GraphPort] = [], group: GroupID? = nil, symbol: GraphSymbol? = nil) throws {
         guard !id.rawValue.isEmpty else { throw GraphIssue.invalidID(id.rawValue) }
         guard GraphRect(x: 0, y: 0, width: width, height: height).isValid else { throw GraphIssue.invalidGeometry }
         var seen = Set<PortID>()
@@ -69,9 +71,10 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
         self.height = height
         self.ports = ports
         self.group = group
+        self.symbol = symbol
     }
 
-    private enum Key: String, CodingKey { case id, label, width, height, ports, group }
+    private enum Key: String, CodingKey { case id, label, width, height, ports, group, symbol }
 
     public init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: Key.self)
@@ -81,7 +84,8 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
             width: values.decode(Double.self, forKey: .width),
             height: values.decode(Double.self, forKey: .height),
             ports: values.decodeIfPresent([GraphPort].self, forKey: .ports) ?? [],
-            group: values.decodeIfPresent(GroupID.self, forKey: .group))
+            group: values.decodeIfPresent(GroupID.self, forKey: .group),
+            symbol: values.decodeIfPresent(GraphSymbol.self, forKey: .symbol))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -92,6 +96,7 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
         try values.encode(height, forKey: .height)
         if !ports.isEmpty { try values.encode(ports, forKey: .ports) }
         try values.encodeIfPresent(group, forKey: .group)
+        try values.encodeIfPresent(symbol, forKey: .symbol)
     }
 
     func port(_ id: PortID) -> GraphPort? { ports.first { $0.id == id } }

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400.455" height="372.475" viewBox="-8 -8 400.455 372.475" role="img">
+<title>circular-network</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="ada-ben"><path d="M216.245,20.359L246.119,27.806" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ada-deniz"><path d="M207.612,29L341.588,159.664" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ada-greta"><path d="M192.567,29L188.916,327.475" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ben-chloé"><path d="M285.285,48.165L315.305,75.948" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ben-farid"><path d="M269.739,48.165L271.893,307.061" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="chloé-deniz"><path d="M335.386,104.948L352.041,159.664" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="chloé-jonas"><path d="M302.472,98.961L58,171.981" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="deniz-emma"><path d="M352.757,188.664L338.196,245.762" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="emma-farid"><path d="M319.717,274.762L286.794,307.061" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="emma-ines"><path d="M304.498,260.439L75.97,261.79" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="farid-greta"><path d="M245.513,328.057L216.739,335.111" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="greta-hiro"><path d="M160.739,333.848L132.475,325.644" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="hiro-ines"><path d="M94.036,304.178L66.409,276.431" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="hiro-luis"><path d="M108.831,304.178L115.126,48.372" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ines-jonas"><path d="M47.873,247.431L33.097,195.143" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="jonas-kamila"><path d="M32.949,166.143L48.87,107.681" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="kamila-luis"><path d="M68.139,78.681L100.162,48.372" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="kamila-ben"><path d="M83.819,84.671L246.119,40.116" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="ada"><title>Ada</title><rect x="169.245" y="0" width="47" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ben"><title>Ben</title><rect x="246.119" y="19.165" width="47" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="chloé"><title>Chloé</title><rect x="302.472" y="75.948" width="57" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="deniz"><title>Deniz</title><rect x="328.455" y="159.664" width="56" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="emma"><title>Emma</title><rect x="304.498" y="245.762" width="60" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="farid"><title>Farid</title><rect x="245.513" y="307.061" width="53" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="greta"><title>Greta</title><rect x="160.739" y="327.475" width="56" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="hiro"><title>Hiro</title><rect x="84.475" y="304.178" width="48" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ines"><title>Ines</title><rect x="27.97" y="247.431" width="48" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="jonas"><title>Jonas</title><rect x="0" y="166.143" width="58" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="kamila"><title>Kamila</title><rect x="21.819" y="78.681" width="62" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="luis"><title>Luis</title><rect x="91.483" y="19.372" width="48" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="ada" x="192.745" y="18.7" text-anchor="middle" fill="#1c1c1e">Ada</text>
+<text class="node-label" data-id="ben" x="269.619" y="37.865" text-anchor="middle" fill="#1c1c1e">Ben</text>
+<text class="node-label" data-id="chloé" x="330.972" y="94.648" text-anchor="middle" fill="#1c1c1e">Chloé</text>
+<text class="node-label" data-id="deniz" x="356.455" y="178.364" text-anchor="middle" fill="#1c1c1e">Deniz</text>
+<text class="node-label" data-id="emma" x="334.498" y="264.462" text-anchor="middle" fill="#1c1c1e">Emma</text>
+<text class="node-label" data-id="farid" x="272.013" y="325.761" text-anchor="middle" fill="#1c1c1e">Farid</text>
+<text class="node-label" data-id="greta" x="188.739" y="346.175" text-anchor="middle" fill="#1c1c1e">Greta</text>
+<text class="node-label" data-id="hiro" x="108.475" y="322.878" text-anchor="middle" fill="#1c1c1e">Hiro</text>
+<text class="node-label" data-id="ines" x="51.97" y="266.131" text-anchor="middle" fill="#1c1c1e">Ines</text>
+<text class="node-label" data-id="jonas" x="29" y="184.843" text-anchor="middle" fill="#1c1c1e">Jonas</text>
+<text class="node-label" data-id="kamila" x="52.819" y="97.381" text-anchor="middle" fill="#1c1c1e">Kamila</text>
+<text class="node-label" data-id="luis" x="115.483" y="38.072" text-anchor="middle" fill="#1c1c1e">Luis</text>
+</g>
+</svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000.824" height="618.458" viewBox="-8 -8 1000.824 618.458" role="img">
+<title>network-topology</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="dmz"><title>Public zone</title><rect x="0" y="339.485" width="361" height="104.451" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="office"><title>Office 192.168.10.0/24</title><rect x="537.999" y="0" width="446.825" height="291.382" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="rack"><title>Server room</title><rect x="413.789" y="498.732" width="353" height="103.725" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="net-fw"><title>1 Gbit/s</title><path d="M330.153,175.635L364.184,272.857" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="fw-core"><path d="M414.846,304.857L442.223,314.578" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="fw-lb"><path d="M342.554,304.857L207.73,384.077" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="lb-w1"><path d="M117,397.166L101,396.433" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="lb-w2"><path d="M244,406.25L260,407.805" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="core-sw"><title>10 Gbit/s</title><path d="M497.902,314.578C532.559,266.595 598.749,207.051 653.005,174.18" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="core-sw2"><title>10 Gbit/s</title><path d="M494.112,346.578L577.962,543.09" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sw-ap"><path d="M731.281,156.469L748.823,155.843" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sw-pc"><path d="M672.072,142.18L622.208,71" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sw-prn"><path d="M673.727,174.18L632.405,243.382" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ap-tel"><path d="M867.823,150.991L883.824,150.257" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sw2-db"><path d="M632.789,556.854L648.789,556.108" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sw2-nas"><path d="M536.789,564.073L520.789,565.734" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="net"><title>Internet</title><rect x="279.053" y="143.635" width="91" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="fw"><title>Firewall</title><rect x="323.784" y="272.857" width="92" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="core"><title>Core router</title><rect x="431.785" y="314.578" width="111" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="lb"><title>Load balancer</title><rect x="117" y="384.077" width="127" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="w1"><title>Web 1</title><rect x="16" y="378.485" width="85" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="w2"><title>Web 2</title><rect x="260" y="395.936" width="85" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="sw"><title>Switch 1</title><rect x="635.281" y="142.18" width="96" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ap"><title>Access point</title><rect x="748.823" y="137.722" width="119" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="pc"><title>Workstation</title><rect x="553.999" y="39" width="114" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="prn"><title>Printer</title><rect x="579.851" y="243.382" width="86" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="tel"><title>Phone</title><rect x="883.824" y="132.306" width="85" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="sw2"><title>Switch 2</title><rect x="536.789" y="543.09" width="96" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="db"><title>Database</title><rect x="648.789" y="537.732" width="102" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="nas"><title>Backup</title><rect x="429.789" y="554.458" width="91" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="symbol" data-id="net"><path d="M291.553,165.035C287.413,165.035 287.053,159.095 291.013,158.735C291.013,152.795 298.933,152.075 300.013,157.475C305.413,157.115 305.773,165.035 300.733,165.035L291.553,165.035" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="fw"><path d="M332.684,282.377L348.884,282.377L348.884,295.337L332.684,295.337L332.684,282.377" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="fw"><path d="M332.684,286.697L348.884,286.697" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="fw"><path d="M332.684,291.017L348.884,291.017" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="fw"><path d="M340.784,282.377L340.784,286.697" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="fw"><path d="M336.824,286.697L336.824,291.017" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="fw"><path d="M344.744,286.697L344.744,291.017" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="fw"><path d="M340.784,291.017L340.784,295.337" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M456.885,330.578C456.885,335.051 453.258,338.678 448.785,338.678C444.311,338.678 440.685,335.051 440.685,330.578C440.685,326.104 444.311,322.478 448.785,322.478C453.258,322.478 456.885,326.104 456.885,330.578" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M443.385,330.578L447.345,330.578" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M445.905,328.958L447.525,330.578L445.905,332.198" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M454.185,330.578L450.225,330.578" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M451.665,328.958L450.045,330.578L451.665,332.198" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M448.785,329.138L448.785,325.178" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M447.165,326.618L448.785,324.998L450.405,326.618" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M448.785,332.018L448.785,335.978" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="core"><path d="M447.165,334.538L448.785,336.158L450.405,334.538" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="lb"><path d="M129.86,400.077C129.86,401.171 128.974,402.057 127.88,402.057C126.787,402.057 125.9,401.171 125.9,400.077C125.9,398.984 126.787,398.097 127.88,398.097C128.974,398.097 129.86,398.984 129.86,400.077" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="lb"><path d="M129.86,400.077L137.96,400.077" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="lb"><path d="M129.86,400.077L134,394.317L137.96,394.317" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="lb"><path d="M129.86,400.077L134,405.837L137.96,405.837" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="lb"><path d="M141.92,394.317C141.92,395.411 141.034,396.297 139.94,396.297C138.847,396.297 137.96,395.411 137.96,394.317C137.96,393.224 138.847,392.337 139.94,392.337C141.034,392.337 141.92,393.224 141.92,394.317" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="lb"><path d="M141.92,400.077C141.92,401.171 141.034,402.057 139.94,402.057C138.847,402.057 137.96,401.171 137.96,400.077C137.96,398.984 138.847,398.097 139.94,398.097C141.034,398.097 141.92,398.984 141.92,400.077" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="lb"><path d="M141.92,405.837C141.92,406.931 141.034,407.817 139.94,407.817C138.847,407.817 137.96,406.931 137.96,405.837C137.96,404.744 138.847,403.857 139.94,403.857C141.034,403.857 141.92,404.744 141.92,405.837" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M25.8,386.925L40.2,386.925L40.2,391.605L25.8,391.605L25.8,386.925" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M25.8,392.145L40.2,392.145L40.2,396.825L25.8,396.825L25.8,392.145" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M25.8,397.365L40.2,397.365L40.2,402.045L25.8,402.045L25.8,397.365" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M28.77,389.265C28.77,389.513 28.569,389.715 28.32,389.715C28.071,389.715 27.87,389.513 27.87,389.265C27.87,389.016 28.071,388.815 28.32,388.815C28.569,388.815 28.77,389.016 28.77,389.265" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M28.77,394.485C28.77,394.733 28.569,394.935 28.32,394.935C28.071,394.935 27.87,394.733 27.87,394.485C27.87,394.236 28.071,394.035 28.32,394.035C28.569,394.035 28.77,394.236 28.77,394.485" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M28.77,399.705C28.77,399.953 28.569,400.155 28.32,400.155C28.071,400.155 27.87,399.953 27.87,399.705C27.87,399.456 28.071,399.255 28.32,399.255C28.569,399.255 28.77,399.456 28.77,399.705" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M33,389.265L37.68,389.265" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M33,394.485L37.68,394.485" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w1"><path d="M33,399.705L37.68,399.705" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M269.8,404.376L284.2,404.376L284.2,409.056L269.8,409.056L269.8,404.376" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M269.8,409.596L284.2,409.596L284.2,414.276L269.8,414.276L269.8,409.596" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M269.8,414.816L284.2,414.816L284.2,419.496L269.8,419.496L269.8,414.816" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M272.77,406.716C272.77,406.965 272.569,407.166 272.32,407.166C272.072,407.166 271.87,406.965 271.87,406.716C271.87,406.468 272.072,406.266 272.32,406.266C272.569,406.266 272.77,406.468 272.77,406.716" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M272.77,411.936C272.77,412.185 272.569,412.386 272.32,412.386C272.072,412.386 271.87,412.185 271.87,411.936C271.87,411.688 272.072,411.486 272.32,411.486C272.569,411.486 272.77,411.688 272.77,411.936" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M272.77,417.156C272.77,417.405 272.569,417.606 272.32,417.606C272.072,417.606 271.87,417.405 271.87,417.156C271.87,416.908 272.072,416.706 272.32,416.706C272.569,416.706 272.77,416.908 272.77,417.156" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M277,406.716L281.68,406.716" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M277,411.936L281.68,411.936" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="w2"><path d="M277,417.156L281.68,417.156" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw"><path d="M644.181,152.78L660.381,152.78L660.381,163.58L644.181,163.58L644.181,152.78" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw"><path d="M646.881,156.38L657.681,156.38" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw"><path d="M655.881,154.58L657.681,156.38L655.881,158.18" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw"><path d="M657.681,160.34L646.881,160.34" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw"><path d="M648.681,158.54L646.881,160.34L648.681,162.14" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="ap"><path d="M766.723,158.762C766.723,159.259 766.32,159.662 765.823,159.662C765.326,159.662 764.923,159.259 764.923,158.762C764.923,158.265 765.326,157.862 765.823,157.862C766.32,157.862 766.723,158.265 766.723,158.762" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="ap"><path d="M762.641,155.58C764.392,153.452 767.255,153.452 769.005,155.58" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="ap"><path d="M760.35,153.289C763.361,149.628 768.286,149.628 771.296,153.289" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="ap"><path d="M758.059,150.998C762.33,145.805 769.317,145.805 773.587,150.998" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="pc"><path d="M563.439,48.52L578.559,48.52L578.559,58.24L563.439,58.24L563.439,48.52" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="pc"><path d="M570.999,58.24L570.999,61.48" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="pc"><path d="M567.039,61.48L574.959,61.48" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="prn"><path d="M592.351,256.862L592.351,252.182L601.351,252.182L601.351,256.862" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="prn"><path d="M592.351,263.342L589.291,263.342L589.291,256.862L604.411,256.862L604.411,263.342L601.351,263.342" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="prn"><path d="M592.351,260.462L601.351,260.462L601.351,266.582L592.351,266.582L592.351,260.462" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="tel"><path d="M896.684,140.386L904.964,140.386L904.964,156.226L896.684,156.226L896.684,140.386" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="tel"><path d="M899.384,154.066L902.264,154.066" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw2"><path d="M545.689,553.69L561.889,553.69L561.889,564.49L545.689,564.49L545.689,553.69" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw2"><path d="M548.389,557.29L559.189,557.29" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw2"><path d="M557.389,555.49L559.189,557.29L557.389,559.09" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw2"><path d="M559.189,561.25L548.389,561.25" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="sw2"><path d="M550.189,559.45L548.389,561.25L550.189,563.05" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="db"><path d="M672.629,548.332C672.629,549.625 669.567,550.672 665.789,550.672C662.012,550.672 658.949,549.625 658.949,548.332C658.949,547.04 662.012,545.992 665.789,545.992C669.567,545.992 672.629,547.04 672.629,548.332" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="db"><path d="M658.949,548.332L658.949,559.132" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="db"><path d="M672.629,548.332L672.629,559.132" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="db"><path d="M672.629,559.132C672.629,560.425 669.567,561.472 665.789,561.472C662.012,561.472 658.949,560.425 658.949,559.132" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="db"><path d="M672.629,553.732C672.629,555.025 669.567,556.072 665.789,556.072C662.012,556.072 658.949,555.025 658.949,553.732" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="nas"><path d="M439.229,566.858L454.349,566.858L454.349,574.058L439.229,574.058L439.229,566.858" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="nas"><path d="M441.389,570.458L448.229,570.458" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="nas"><path d="M452.279,570.458C452.279,570.706 452.078,570.908 451.829,570.908C451.581,570.908 451.379,570.706 451.379,570.458C451.379,570.209 451.581,570.008 451.829,570.008C452.078,570.008 452.279,570.209 452.279,570.458" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<text class="group-label" data-id="dmz" x="48" y="360.785" text-anchor="middle" fill="#1c1c1e">Public zone</text>
+<text class="group-label" data-id="office" x="615.499" y="21.3" text-anchor="middle" fill="#1c1c1e">Office 192.168.10.0/24</text>
+<text class="group-label" data-id="rack" x="463.789" y="520.032" text-anchor="middle" fill="#1c1c1e">Server room</text>
+<text class="edge-label" data-id="net-fw" x="321.901" y="237.29" text-anchor="middle" fill="#1c1c1e">1 Gbit/s</text>
+<text class="edge-label" data-id="core-sw" x="551.784" y="222.263" text-anchor="middle" fill="#1c1c1e">10 Gbit/s</text>
+<text class="edge-label" data-id="core-sw2" x="508.501" y="460.783" text-anchor="middle" fill="#1c1c1e">10 Gbit/s</text>
+<text class="node-label" data-id="net" x="312.053" y="163.835" text-anchor="start" fill="#1c1c1e">Internet</text>
+<text class="node-label" data-id="fw" x="356.784" y="293.057" text-anchor="start" fill="#1c1c1e">Firewall</text>
+<text class="node-label" data-id="core" x="464.785" y="334.778" text-anchor="start" fill="#1c1c1e">Core router</text>
+<text class="node-label" data-id="lb" x="150" y="404.277" text-anchor="start" fill="#1c1c1e">Load balancer</text>
+<text class="node-label" data-id="w1" x="49" y="398.685" text-anchor="start" fill="#1c1c1e">Web 1</text>
+<text class="node-label" data-id="w2" x="293" y="416.136" text-anchor="start" fill="#1c1c1e">Web 2</text>
+<text class="node-label" data-id="sw" x="668.281" y="162.38" text-anchor="start" fill="#1c1c1e">Switch 1</text>
+<text class="node-label" data-id="ap" x="781.823" y="157.922" text-anchor="start" fill="#1c1c1e">Access point</text>
+<text class="node-label" data-id="pc" x="586.999" y="59.2" text-anchor="start" fill="#1c1c1e">Workstation</text>
+<text class="node-label" data-id="prn" x="612.851" y="263.582" text-anchor="start" fill="#1c1c1e">Printer</text>
+<text class="node-label" data-id="tel" x="916.824" y="152.506" text-anchor="start" fill="#1c1c1e">Phone</text>
+<text class="node-label" data-id="sw2" x="569.789" y="563.29" text-anchor="start" fill="#1c1c1e">Switch 2</text>
+<text class="node-label" data-id="db" x="681.789" y="557.932" text-anchor="start" fill="#1c1c1e">Database</text>
+<text class="node-label" data-id="nas" x="462.789" y="574.658" text-anchor="start" fill="#1c1c1e">Backup</text>
+</g>
+</svg>
