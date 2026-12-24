@@ -39,7 +39,7 @@ let scene = try ClusteredNetworkLayout().layout(graph)   // a MeasuredGraph
 Control flows with ports, constraints and free ranks are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", .upToNextMinor(from: "0.1.0"), traits: ["Graphviz"])
+.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", .upToNextMinor(from: "0.2.0"), traits: ["Graphviz"])
 ```
 
 ```swift
