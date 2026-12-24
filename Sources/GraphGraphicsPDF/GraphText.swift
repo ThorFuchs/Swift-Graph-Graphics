@@ -40,10 +40,12 @@ public struct GraphText: Sendable {
 
     /// A node that fits its label with padding on every side.
     public func node(id: NodeID, label: String, horizontalPadding: Double = 12, verticalPadding: Double = 7,
-                     minimumWidth: Double = 0, ports: [GraphPort] = [], group: GroupID? = nil) throws -> MeasuredNode {
+                     minimumWidth: Double = 0, ports: [GraphPort] = [], group: GroupID? = nil, symbol: GraphSymbol? = nil) throws -> MeasuredNode {
         let size = measure(label)
-        return try MeasuredNode(id: id, label: label, width: max(minimumWidth, size.width + 2 * horizontalPadding),
-                                height: size.height + 2 * verticalPadding, ports: ports, group: group)
+        let icon = symbol == nil ? 0 : GraphSymbol.size + (label.isEmpty ? 0 : GraphSymbol.spacing)
+        let text = symbol != nil && label.isEmpty ? 0 : size.width
+        return try MeasuredNode(id: id, label: label, width: max(minimumWidth, text + icon + 2 * horizontalPadding),
+                                height: max(size.height, symbol == nil ? 0 : GraphSymbol.size) + 2 * verticalPadding, ports: ports, group: group, symbol: symbol)
     }
 
     /// Draws one line in a frame of a context whose y axis points down. Text that is wider than

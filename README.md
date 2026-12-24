@@ -6,7 +6,7 @@ Draws graphs and ordered trees from measured data, natively in SwiftUI, PDF and 
 
 | Product | Contents |
 | --- | --- |
-| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map), SVG export, hit testing and keyboard navigation. No dependencies. |
+| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map, work breakdown), network layouts (circular, force, clustered, radial, ranked, process chain), SVG export, hit testing and keyboard navigation. No dependencies. |
 | **GraphGraphicsPDF** | Text measurement with Core Text, PDF and bitmaps |
 | **GraphGraphicsSwiftUI** | `GraphSceneView` and the interactive `GraphBrowser` with accessibility |
 | **GraphGraphicsGraphviz** | Automatic layout of graphs with [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) 0.3 or later. Needs the package trait `Graphviz`. |
@@ -28,7 +28,15 @@ func example() throws -> GraphSceneView {
 
 The caller measures, a provider places, and one immutable `GraphScene` feeds every output. Selection, colors and zoom never start a layout. Problems such as a missing route are listed in `scene.diagnostics`.
 
-General graphs are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
+Networks are placed without any dependency:
+
+![An office network with device icons](Documentation/images/network-topology.svg)
+
+```swift
+let scene = try ClusteredNetworkLayout().layout(graph)   // a MeasuredGraph
+```
+
+Control flows with ports, constraints and free ranks are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
 
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", .upToNextMinor(from: "0.1.0"), traits: ["Graphviz"])

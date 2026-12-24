@@ -1,0 +1,177 @@
+{
+  "ranks": [
+    [
+      "req1",
+      "req2",
+      "req3"
+    ],
+    [
+      "ui",
+      "api",
+      "job"
+    ],
+    [
+      "auth",
+      "order",
+      "stock"
+    ],
+    [
+      "db",
+      "queue"
+    ]
+  ],
+  "graph": {
+    "name": "From requirement to storage",
+    "units": "pt",
+    "nodes": [
+      {
+        "id": "req1",
+        "label": "Sign in",
+        "width": 62,
+        "height": 29
+      },
+      {
+        "id": "req2",
+        "label": "Buy",
+        "width": 46,
+        "height": 29
+      },
+      {
+        "id": "req3",
+        "label": "Restock",
+        "width": 69,
+        "height": 29
+      },
+      {
+        "id": "ui",
+        "label": "Shop page",
+        "width": 84,
+        "height": 29
+      },
+      {
+        "id": "api",
+        "label": "Shop API",
+        "width": 76,
+        "height": 29
+      },
+      {
+        "id": "job",
+        "label": "Nightly job",
+        "width": 82,
+        "height": 29
+      },
+      {
+        "id": "auth",
+        "label": "Accounts",
+        "width": 75,
+        "height": 29
+      },
+      {
+        "id": "order",
+        "label": "Orders",
+        "width": 62,
+        "height": 29
+      },
+      {
+        "id": "stock",
+        "label": "Stock",
+        "width": 56,
+        "height": 29
+      },
+      {
+        "id": "db",
+        "label": "Database",
+        "width": 77,
+        "height": 29
+      },
+      {
+        "id": "queue",
+        "label": "Queue",
+        "width": 62,
+        "height": 29
+      }
+    ],
+    "edges": [
+      {
+        "id": "req1-ui",
+        "source": "req1",
+        "target": "ui"
+      },
+      {
+        "id": "req2-ui",
+        "source": "req2",
+        "target": "ui"
+      },
+      {
+        "id": "req3-job",
+        "source": "req3",
+        "target": "job"
+      },
+      {
+        "id": "ui-api",
+        "source": "ui",
+        "target": "api"
+      },
+      {
+        "id": "api-auth",
+        "source": "api",
+        "target": "auth"
+      },
+      {
+        "id": "api-order",
+        "source": "api",
+        "target": "order"
+      },
+      {
+        "id": "order-stock",
+        "source": "order",
+        "target": "stock"
+      },
+      {
+        "id": "job-stock",
+        "source": "job",
+        "target": "stock"
+      },
+      {
+        "id": "auth-db",
+        "source": "auth",
+        "target": "db"
+      },
+      {
+        "id": "order-db",
+        "source": "order",
+        "target": "db"
+      },
+      {
+        "id": "stock-db",
+        "source": "stock",
+        "target": "db"
+      },
+      {
+        "id": "order-queue",
+        "source": "order",
+        "target": "queue"
+      },
+      {
+        "id": "req3-db",
+        "source": "req3",
+        "target": "db"
+      },
+      {
+        "id": "ui-queue",
+        "source": "ui",
+        "target": "queue"
+      },
+      {
+        "id": "queue-order",
+        "source": "queue",
+        "target": "order",
+        "label": {
+          "text": "retry",
+          "width": 26,
+          "height": 15
+        }
+      }
+    ]
+  }
+}

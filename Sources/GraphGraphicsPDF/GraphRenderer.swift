@@ -40,7 +40,9 @@ public struct GraphRenderer: Sendable {
                 context.setStrokeColor((selected ? style.selection : group ? style.groupStroke : style.nodeStroke).cgColor)
                 context.drawPath(using: .fillStroke)
             case .route(let section):
-                context.setStrokeColor((selected ? style.selection : style.edge).cgColor)
+                let symbol = item.role == .node
+                if symbol { context.setLineWidth(min(style.lineWidth, 1.1)) }
+                context.setStrokeColor((symbol ? style.nodeLabel : selected ? style.selection : style.edge).cgColor)
                 context.addPath(section.cgPath)
                 context.strokePath()
             case .marker(let a, let b, let c):

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="541.763" height="357.868" viewBox="-8 -8 541.763 357.868" role="img">
+<title>force-network</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="app-ui"><path d="M212.049,76.705L161.654,113.783" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="app-nav"><path d="M208.58,47.705L186.31,33.773" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="app-auth"><path d="M255.257,59.108L291.247,54.364" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ui-theme"><path d="M111.526,119.117L62.3,88.313" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ui-text"><path d="M113.296,148.117L71.861,176.192" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="nav-ui"><path d="M152.97,29L138.778,110.251" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="app-core"><path d="M254.363,76.705L276.203,90.714" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="core-model"><path d="M293.342,124.573L253.569,168.791" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="core-log"><path d="M317.395,124.573L339.858,154.154" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="model-store"><path d="M239.965,204.482L263.803,267.814" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="store-json"><path d="M299.431,297.397L337.443,306.774" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="store-sync"><path d="M299.431,288.897C310.156,286.841 321.485,283.431 331.926,279.157" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sync-net"><path d="M378.081,246.516L419.673,206.681" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sync-log"><path d="M361.813,246.516L358.138,199.294" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="net-auth"><path d="M429.701,171.456L348.907,70.561" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="net-json"><path d="M439.383,200.456C433.461,230.323 415.475,268.163 395.287,294.572" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="net-log"><path d="M406.312,181.783L399.248,180.941" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="test-mock"><path d="M431.742,61.652L463.844,80.888" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="test-core"><path d="M384.231,61.652L337.338,90.82" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="mock-net"><path d="M486.576,114.513L455.315,163.854" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="search-index"><path d="M116.83,269.774L156.606,306.741" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="search-text"><path d="M87.049,240.774L63.482,216.675" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="index-store"><path d="M206.3,316.609L237.05,304.579" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ui-search"><path d="M130.708,148.117L107.605,232.096" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ui-model"><path d="M160.373,148.117L200.995,171.057" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="sync-store"><path d="M336.941,262.668C325.923,264.7 314.212,268.189 303.447,272.596" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="app-ui"><path d="M154.405,119.117L159.58,110.964L163.728,116.602Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="app-nav"><path d="M178.681,29L188.167,30.806L184.454,36.741Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="app-auth"><path d="M300.17,53.188L291.704,57.834L290.79,50.894Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="ui-theme"><path d="M54.671,83.539L64.157,85.346L60.444,91.28Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="ui-text"><path d="M64.41,181.24L69.897,173.294L73.824,179.09Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="nav-ui"><path d="M137.229,119.117L135.33,109.649L142.226,110.853Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="app-core"><path d="M283.778,95.573L274.313,93.66L278.093,87.768Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="core-model"><path d="M247.55,175.482L250.966,166.45L256.171,171.132Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="core-log"><path d="M345.301,161.321L337.07,156.27L342.645,152.037Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="model-store"><path d="M266.973,276.237L260.527,269.047L267.079,266.581Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="store-json"><path d="M346.181,308.929L336.605,310.172L338.282,303.375Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="store-sync"><path d="M340.156,275.516L333.341,282.358L330.51,275.956Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="sync-net"><path d="M426.172,200.456L422.093,209.209L417.252,204.154Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="sync-log"><path d="M357.44,190.321L361.628,199.023L354.649,199.566Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="net-auth"><path d="M343.281,63.536L351.639,68.373L346.175,72.749Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="net-json"><path d="M389.643,301.583L392.56,292.377L398.013,296.767Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="net-log"><path d="M390.312,179.875L399.663,177.465L398.834,184.416Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="test-mock"><path d="M471.564,85.513L462.045,83.89L465.642,77.885Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="test-core"><path d="M329.696,95.573L335.49,87.848L339.187,93.792Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="mock-net"><path d="M450.499,171.456L452.359,161.98L458.272,165.727Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="search-index"><path d="M163.198,312.868L154.223,309.305L158.989,304.177Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="search-text"><path d="M57.189,210.24L65.984,214.228L60.98,219.122Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="index-store"><path d="M245.431,301.3L238.325,307.838L235.775,301.32Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="ui-search"><path d="M105.218,240.774L104.231,231.168L110.98,233.024Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="ui-model"><path d="M208.831,175.482L199.273,174.105L202.716,168.009Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="sync-store"><path d="M295.216,276.237L302.031,269.395L304.862,275.797Z" fill="#6c6c70"/></g>
+<g class="node" data-id="app"><title>App</title><rect x="208.257" y="47.705" width="47" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ui"><title>Views</title><rect x="106.197" y="119.117" width="57" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="nav"><title>Navigation</title><rect x="114.503" y="0" width="82" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="theme"><title>Theme</title><rect x="0" y="54.539" width="63" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="core"><title>Core</title><rect x="280.384" y="95.573" width="52" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="model"><title>Model</title><rect x="205.508" y="175.482" width="58" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="store"><title>Store</title><rect x="245.431" y="276.237" width="54" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="sync"><title>Sync</title><rect x="336.941" y="246.516" width="52" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="net"><title>Network</title><rect x="406.312" y="171.456" width="70" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="auth"><title>Sign-in</title><rect x="300.17" y="34.536" width="63" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="json"><title>JSON</title><rect x="346.181" y="301.583" width="58" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="log"><title>Logging</title><rect x="322.312" y="161.321" width="68" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="test"><title>Tests</title><rect x="380.543" y="32.652" width="54" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="mock"><title>Mocks</title><rect x="465.763" y="85.513" width="60" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="search"><title>Search</title><rect x="69.229" y="240.774" width="64" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="index"><title>Index</title><rect x="151.3" y="312.868" width="55" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="text"><title>Text</title><rect x="19.009" y="181.24" width="48" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="app" x="231.757" y="66.405" text-anchor="middle" fill="#1c1c1e">App</text>
+<text class="node-label" data-id="ui" x="134.697" y="137.817" text-anchor="middle" fill="#1c1c1e">Views</text>
+<text class="node-label" data-id="nav" x="155.503" y="18.7" text-anchor="middle" fill="#1c1c1e">Navigation</text>
+<text class="node-label" data-id="theme" x="31.5" y="73.239" text-anchor="middle" fill="#1c1c1e">Theme</text>
+<text class="node-label" data-id="core" x="306.384" y="114.273" text-anchor="middle" fill="#1c1c1e">Core</text>
+<text class="node-label" data-id="model" x="234.508" y="194.182" text-anchor="middle" fill="#1c1c1e">Model</text>
+<text class="node-label" data-id="store" x="272.431" y="294.937" text-anchor="middle" fill="#1c1c1e">Store</text>
+<text class="node-label" data-id="sync" x="362.941" y="265.216" text-anchor="middle" fill="#1c1c1e">Sync</text>
+<text class="node-label" data-id="net" x="441.312" y="190.156" text-anchor="middle" fill="#1c1c1e">Network</text>
+<text class="node-label" data-id="auth" x="331.67" y="53.236" text-anchor="middle" fill="#1c1c1e">Sign-in</text>
+<text class="node-label" data-id="json" x="375.181" y="320.283" text-anchor="middle" fill="#1c1c1e">JSON</text>
+<text class="node-label" data-id="log" x="356.312" y="180.021" text-anchor="middle" fill="#1c1c1e">Logging</text>
+<text class="node-label" data-id="test" x="407.543" y="51.352" text-anchor="middle" fill="#1c1c1e">Tests</text>
+<text class="node-label" data-id="mock" x="495.763" y="104.213" text-anchor="middle" fill="#1c1c1e">Mocks</text>
+<text class="node-label" data-id="search" x="101.229" y="259.474" text-anchor="middle" fill="#1c1c1e">Search</text>
+<text class="node-label" data-id="index" x="178.8" y="331.568" text-anchor="middle" fill="#1c1c1e">Index</text>
+<text class="node-label" data-id="text" x="43.009" y="199.94" text-anchor="middle" fill="#1c1c1e">Text</text>
+</g>
+</svg>

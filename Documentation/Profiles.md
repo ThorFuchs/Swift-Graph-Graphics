@@ -1,6 +1,6 @@
 # Supported profiles
 
-Six profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
+Fourteen profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
 
 | Profile | Input and its checks | Placement | Routing | Example |
 | --- | --- | --- | --- | --- |
@@ -9,9 +9,17 @@ Six profiles are ready for use. Each one is chosen explicitly; no provider repla
 | `tidy-tree` | same | `TidyTreeLayout`, four directions, aligned or compact levels | curves or right angles | same, [image](images/tidy-tree.svg), [compact](images/tidy-tree-compact.svg) |
 | `radial-node-tree` | same | `RadialTreeLayout` | radial | same, [image](images/radial-node-tree.svg) |
 | `mindmap` | same, plus a side for each branch | `MindMapLayout`, aligned or compact levels | curves or right angles | same, [image](images/mindmap.svg) |
+| `work-breakdown` | same | `WorkBreakdownLayout`, one column for each main part | right angles | [JSON](../Examples/work-breakdown.json), [image](images/work-breakdown.svg) |
+| `circular-network` | `MeasuredGraph` | `CircularNetworkLayout`, input order on a circle | around boxes | [JSON](../Examples/circular-network.json), [image](images/circular-network.svg) |
+| `force-network` | `MeasuredGraph` | `ForceNetworkLayout`, distance follows the edges | around boxes | [JSON](../Examples/force-network.json), [image](images/force-network.svg) |
+| `clustered-network` | `MeasuredGraph` with groups | `ClusteredNetworkLayout` | around boxes | [JSON](../Examples/clustered-network.json), [image](images/clustered-network.svg) |
+| `network-topology` | same, with a `symbol` for each device | `ClusteredNetworkLayout` | around boxes | [JSON](../Examples/network-topology.json), [image](images/network-topology.svg) |
+| `radial-network` | `RootedGraph`: every node reaches the root | `RadialNetworkLayout`, a ring for each distance | around boxes | [JSON](../Examples/radial-network.json), [image](images/radial-network.svg) |
+| `rank-constrained-network` | `RankedGraph`: every node on one rank | `RankedNetworkLayout`, four directions | between the nodes of each rank | [JSON](../Examples/rank-constrained-network.json), [image](images/rank-constrained-network.svg) |
+| `process-chain` | `MeasuredGraph`: one start, no branch, no cycle | `ProcessChainLayout`, in one line or in rows | straight | [JSON](../Examples/process-chain.json), [image](images/process-chain.svg) |
 | `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)` with the trait `Graphviz` | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg) |
 
-All six end in a `GraphScene` and share one drawing:
+All of them end in a `GraphScene` and share one drawing:
 
 | Output | Product | Platforms |
 | --- | --- | --- |
@@ -31,6 +39,24 @@ For documents, prefer GraphGraphicsPDF: it draws with the font that measured the
 - Against the exact minimum breadth from a linear program with the same order, gaps and centering, the median tree is optimal in both modes; the 90th percentile is 5 % (aligned) and 2 % (compact) above it, the worst case 22 % and 18 %. The program may draw equal subtrees differently, the layout doesn't. Trees built against the algorithm can be much wider than the minimum.
 - The order of siblings is part of the input and never changes to save space.
 - `RadialTreeLayout` moves all rings outward by the same distance when a ring is full, so the distance between rings stays the same.
+
+## Networks
+
+These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on every platform.
+
+- They have no random numbers. Equal input gives an equal drawing.
+- Boxes never overlap. A line that has a box in its way bows around it. If no bow is free, the edge stays and is reported as `approximated`.
+- Parallel edges, both directions between two nodes and loops have lines of their own. Labels stand beside their line, away from boxes.
+- `ForceNetworkLayout` and `ClusteredNetworkLayout` use stress majorization ([Gansner, Koren and North 2004](https://doi.org/10.1007/978-3-540-31843-9_25)). Position on the page means nothing beyond "a short way apart".
+- `ClusteredNetworkLayout` places every group for itself, so a node stands where its own group needs it. Edges may end at a group.
+- `RankedNetworkLayout` never guesses a rank. It changes the order inside a rank to save crossings, or keeps it with `order: .input`. Only this layout and the process chain use the direction of the graph.
+- `RadialNetworkLayout` counts edges without their direction. A node that can't reach the root is an error.
+- Ports and constraints are rejected. Use dot for them.
+- A network has at most 1,000 nodes, because the work grows with the square of their number. The process chain and the work breakdown take 5,000. The force layout takes 0.1 s for 200 nodes and 3 s for 1,000, measured like the [placement times](#placement-times). A ranked network with many edges across many ranks can reach its limit of 20,000 passing places earlier; both throw `GraphIssue.tooLarge`.
+
+`GraphSymbol` puts a small icon before the label of a node: cloud, router, switch, firewall, access point, load balancer, server, database, storage, computer, phone or printer. `GraphText.node(…, symbol:)` makes room for it. VoiceOver reads the kind of device, with names from `GraphVocabulary`.
+
+`WorkBreakdownLayout.codes(for:)` returns the codes 1, 1.1, 1.1.1 and so on. Put them into the labels before measuring.
 
 ## Graphviz engines
 
@@ -65,7 +91,7 @@ Matrix, icicle and sunburst charts, circle packing, treemaps, swimlanes, sequenc
 5. For static output, no view is needed: `SVGExporter(style:).svg(scene)` on every platform, `GraphRenderer(scene, style:).pdf()` on Apple platforms.
 6. Take colors from Swift-Styles with `GraphStyle(tokens:)`. A new color never needs a new layout.
 
-Trees, prepared scenes and all exports need no dependency. Control flow needs the product `GraphGraphicsGraphviz` and the trait `Graphviz`. Depend on it with `.upToNextMinor(from: "0.1.0")`; the API can change with a minor version before 1.0.
+Trees, networks, prepared scenes and all exports need no dependency. Control flow needs the product `GraphGraphicsGraphviz` and the trait `Graphviz`. Depend on it with `.upToNextMinor(from: "0.1.0")`; the API can change with a minor version before 1.0.
 
 ## Run the examples
 

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380.153" height="288" viewBox="-8 -8 380.153 288" role="img">
+<title>rank-constrained-network</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="req1-ui"><path d="M31,29C31,51.644 55.272,54.567 61.538,72.12" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="req2-ui"><path d="M109,29C109,51.644 84.728,54.567 78.462,72.12" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="req3-job"><path d="M322.653,29C322.653,51.639 299.655,54.566 293.709,72.108" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ui-api"><path d="M112,95.5L127,95.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="api-auth"><path d="M181,110C181,132.648 206.325,135.568 212.854,153.129" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="api-order"><path d="M167,110C167,132.69 132.633,135.579 123.883,153.227" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order-stock"><path d="M139.009,162C178.775,135.015 237.147,133.432 279.096,157.25" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="job-stock"><path d="M292.319,110C292.319,132.599 301.05,135.555 303.334,153.016" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="auth-db"><path d="M214.375,191C214.375,213.691 248.955,216.579 257.756,234.229" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order-db"><path d="M135.875,191C135.875,214.001 221.887,216.654 241.727,234.962" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="stock-db"><path d="M303.875,191C303.875,213.638 281.056,216.565 275.155,234.106" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order-queue"><path d="M107.875,191C107.875,213.597 101.077,216.555 99.297,234.01" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="req3-db"><path d="M336.653,29C336.653,55 348.319,55 348.319,81L348.319,110C348.319,136 346.875,136 346.875,162L346.875,191C346.875,213.749 301.629,216.594 290.315,234.366" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ui-queue"><path d="M70,110C70,136 75.875,136 75.875,162L75.875,191C75.875,213.597 82.673,216.555 84.453,234.01" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="queue-order"><title>retry</title><path d="M112.875,243C112.875,220.403 119.673,217.445 121.453,199.99" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="req1-ui"><path d="M63,81L58.085,72.688L64.992,71.551Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="req2-ui"><path d="M77,81L75.008,71.551L81.915,72.688Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="req3-job"><path d="M292.319,81L290.251,71.568L297.167,72.648Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="ui-api"><path d="M136,95.5L127,99L127,92Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="api-auth"><path d="M214.375,162L209.404,153.721L216.304,152.538Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="api-order"><path d="M121.875,162L120.471,152.446L127.295,154.008Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="order-stock"><path d="M286.741,162L277.249,160.223L280.943,154.277Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="job-stock"><path d="M303.875,162L299.84,153.227L306.827,152.806Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="auth-db"><path d="M259.775,243L254.345,235.014L261.167,233.444Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="order-db"><path d="M245.775,243L238.601,236.536L244.853,233.388Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="stock-db"><path d="M273.775,243L271.696,233.57L278.613,234.643Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="order-queue"><path d="M98.875,243L95.801,233.846L102.793,234.174Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="req3-db"><path d="M287.775,243L286.958,233.378L293.673,235.354Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="ui-queue"><path d="M84.875,243L80.957,234.174L87.949,233.846Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="queue-order"><path d="M121.875,191L124.949,200.154L117.957,199.826Z" fill="#6c6c70"/></g>
+<g class="node" data-id="req1"><title>Sign in</title><rect x="0" y="0" width="62" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="req2"><title>Buy</title><rect x="86" y="0" width="46" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="req3"><title>Restock</title><rect x="295.153" y="0" width="69" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ui"><title>Shop page</title><rect x="28" y="81" width="84" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="api"><title>Shop API</title><rect x="136" y="81" width="76" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="job"><title>Nightly job</title><rect x="251.319" y="81" width="82" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="auth"><title>Accounts</title><rect x="176.875" y="162" width="75" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="order"><title>Orders</title><rect x="90.875" y="162" width="62" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="stock"><title>Stock</title><rect x="275.875" y="162" width="56" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="db"><title>Database</title><rect x="228.275" y="243" width="77" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="queue"><title>Queue</title><rect x="67.875" y="243" width="62" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="edge-label" data-id="queue-order" x="135.084" y="227.32" text-anchor="middle" fill="#1c1c1e">retry</text>
+<text class="node-label" data-id="req1" x="31" y="18.7" text-anchor="middle" fill="#1c1c1e">Sign in</text>
+<text class="node-label" data-id="req2" x="109" y="18.7" text-anchor="middle" fill="#1c1c1e">Buy</text>
+<text class="node-label" data-id="req3" x="329.653" y="18.7" text-anchor="middle" fill="#1c1c1e">Restock</text>
+<text class="node-label" data-id="ui" x="70" y="99.7" text-anchor="middle" fill="#1c1c1e">Shop page</text>
+<text class="node-label" data-id="api" x="174" y="99.7" text-anchor="middle" fill="#1c1c1e">Shop API</text>
+<text class="node-label" data-id="job" x="292.319" y="99.7" text-anchor="middle" fill="#1c1c1e">Nightly job</text>
+<text class="node-label" data-id="auth" x="214.375" y="180.7" text-anchor="middle" fill="#1c1c1e">Accounts</text>
+<text class="node-label" data-id="order" x="121.875" y="180.7" text-anchor="middle" fill="#1c1c1e">Orders</text>
+<text class="node-label" data-id="stock" x="303.875" y="180.7" text-anchor="middle" fill="#1c1c1e">Stock</text>
+<text class="node-label" data-id="db" x="266.775" y="261.7" text-anchor="middle" fill="#1c1c1e">Database</text>
+<text class="node-label" data-id="queue" x="98.875" y="261.7" text-anchor="middle" fill="#1c1c1e">Queue</text>
+</g>
+</svg>

@@ -26,6 +26,14 @@ public enum GraphIssue: Error, Equatable, Sendable {
     /// A side was chosen for a node that is not a child of the root.
     case notABranch(NodeID)
 
+    // Networks
+    /// The node has no way to the root of a radial network.
+    case unreachable(NodeID)
+    /// The node has no rank, or two.
+    case invalidRank(NodeID)
+    /// The steps don't form one line: this node branches, joins, or lies apart.
+    case notAChain(NodeID)
+
     // Providers
     /// The provider can't honor a feature of the input.
     case unsupported(GraphFeature, provider: String, element: GraphElementID?)

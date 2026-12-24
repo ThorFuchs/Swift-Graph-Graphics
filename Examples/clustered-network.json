@@ -1,0 +1,185 @@
+{
+  "name": "Services by area",
+  "units": "pt",
+  "groups": [
+    {
+      "id": "front",
+      "label": {
+        "text": "Clients",
+        "width": 38,
+        "height": 15
+      }
+    },
+    {
+      "id": "api",
+      "label": {
+        "text": "Services",
+        "width": 48,
+        "height": 15
+      }
+    },
+    {
+      "id": "data",
+      "label": {
+        "text": "Data",
+        "width": 27,
+        "height": 15
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Web",
+      "width": 50,
+      "height": 29,
+      "group": "front"
+    },
+    {
+      "id": "ios",
+      "label": "iPhone",
+      "width": 63,
+      "height": 29,
+      "group": "front"
+    },
+    {
+      "id": "mac",
+      "label": "Mac",
+      "width": 48,
+      "height": 29,
+      "group": "front"
+    },
+    {
+      "id": "gate",
+      "label": "Gateway",
+      "width": 73,
+      "height": 29,
+      "group": "api"
+    },
+    {
+      "id": "users",
+      "label": "Users",
+      "width": 57,
+      "height": 29,
+      "group": "api"
+    },
+    {
+      "id": "orders",
+      "label": "Orders",
+      "width": 62,
+      "height": 29,
+      "group": "api"
+    },
+    {
+      "id": "mail",
+      "label": "Mail",
+      "width": 48,
+      "height": 29,
+      "group": "api"
+    },
+    {
+      "id": "pg",
+      "label": "Postgres",
+      "width": 73,
+      "height": 29,
+      "group": "data"
+    },
+    {
+      "id": "cache",
+      "label": "Cache",
+      "width": 60,
+      "height": 29,
+      "group": "data"
+    },
+    {
+      "id": "files",
+      "label": "Files",
+      "width": 51,
+      "height": 29,
+      "group": "data"
+    },
+    {
+      "id": "pay",
+      "label": "Payment provider",
+      "width": 120,
+      "height": 29
+    }
+  ],
+  "edges": [
+    {
+      "id": "web-gate",
+      "source": "web",
+      "target": "gate"
+    },
+    {
+      "id": "ios-gate",
+      "source": "ios",
+      "target": "gate"
+    },
+    {
+      "id": "mac-gate",
+      "source": "mac",
+      "target": "gate"
+    },
+    {
+      "id": "gate-users",
+      "source": "gate",
+      "target": "users"
+    },
+    {
+      "id": "gate-orders",
+      "source": "gate",
+      "target": "orders"
+    },
+    {
+      "id": "orders-users",
+      "source": "orders",
+      "target": "users"
+    },
+    {
+      "id": "orders-mail",
+      "source": "orders",
+      "target": "mail"
+    },
+    {
+      "id": "users-pg",
+      "source": "users",
+      "target": "pg"
+    },
+    {
+      "id": "orders-pg",
+      "source": "orders",
+      "target": "pg"
+    },
+    {
+      "id": "orders-cache",
+      "source": "orders",
+      "target": "cache"
+    },
+    {
+      "id": "mail-files",
+      "source": "mail",
+      "target": "files"
+    },
+    {
+      "id": "orders-pay",
+      "source": "orders",
+      "target": "pay",
+      "label": {
+        "text": "charge",
+        "width": 38,
+        "height": 15
+      }
+    },
+    {
+      "id": "pg-cache",
+      "source": "pg",
+      "target": "cache",
+      "label": {
+        "text": "refresh",
+        "width": 39,
+        "height": 15
+      }
+    }
+  ]
+}

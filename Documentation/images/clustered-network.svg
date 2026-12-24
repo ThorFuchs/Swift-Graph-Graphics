@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720.417" height="485.075" viewBox="-8 -8 720.417 485.075" role="img">
+<title>clustered-network</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="front"><title>Clients</title><rect x="511.417" y="0" width="193" height="161" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="api"><title>Services</title><rect x="225.177" y="142.198" width="270.24" height="178.464" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="data"><title>Data</title><rect x="0" y="31.815" width="209.177" height="165.029" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="web-gate"><path d="M528.064,145L475.003,176.594" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="ios-gate"><path d="M625.417,140.097L488.026,181.955" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="mac-gate"><path d="M540.353,68L459.44,174.043" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="gate-users"><path d="M441.831,210.198L437.6,266.687" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="gate-orders"><path d="M415.312,210.198L392.256,222.309" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="orders-users"><path d="M380.027,255.494L404.852,270.913" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="orders-mail"><path d="M325.683,239.254L298.163,237.709" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="users-pg"><path d="M407.341,297.693C319.678,313.01 213.328,264.91 167.871,188.69" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="orders-pg"><path d="M335.361,226.494C299.219,204.751 246.538,184 201.958,173.437" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="orders-cache"><path d="M325.683,254.819C238.159,284.466 121.764,253.585 61.821,183.784" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="mail-files"><path d="M255.786,221.358L181.96,107.369" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="orders-pay"><title>charge</title><path d="M358.512,255.494L380.677,431.146" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="pg-cache"><title>refresh</title><path d="M120.177,165.015L84.994,163.734" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="web-gate"><path d="M467.27,181.198L473.212,173.586L476.793,179.601Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="ios-gate"><path d="M479.417,184.578L487.006,178.607L489.046,185.303Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="mac-gate"><path d="M453.981,181.198L456.658,171.92L462.223,176.166Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="gate-users"><path d="M436.928,275.662L434.11,266.426L441.09,266.948Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="gate-orders"><path d="M384.288,226.494L390.628,219.21L393.883,225.407Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="orders-users"><path d="M412.497,275.662L403.005,273.886L406.698,267.94Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="orders-mail"><path d="M289.177,237.205L298.359,234.215L297.967,241.204Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="users-pg"><path d="M163.462,180.844L170.922,186.975L164.82,190.404Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="orders-pg"><path d="M193.177,171.467L202.725,170.022L201.192,176.852Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="orders-cache"><path d="M56.126,176.815L64.531,181.569L59.111,185.999Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="mail-files"><path d="M177.068,99.815L184.898,105.466L179.022,109.271Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="orders-pay"><path d="M381.804,440.075L377.205,431.584L384.15,430.708Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="pg-cache"><path d="M76,163.407L85.121,160.237L84.867,167.232Z" fill="#6c6c70"/></g>
+<g class="node" data-id="web"><title>Web</title><rect x="527.417" y="116" width="50" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ios"><title>iPhone</title><rect x="625.417" y="116" width="63" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="mac"><title>Mac</title><rect x="527.417" y="39" width="48" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="gate"><title>Gateway</title><rect x="406.417" y="181.198" width="73" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="users"><title>Users</title><rect x="407.341" y="275.662" width="57" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="orders"><title>Orders</title><rect x="325.683" y="226.494" width="62" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="mail"><title>Mail</title><rect x="241.177" y="221.358" width="48" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="pg"><title>Postgres</title><rect x="120.177" y="151.844" width="73" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="cache"><title>Cache</title><rect x="16" y="147.815" width="60" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="files"><title>Files</title><rect x="142.177" y="70.815" width="51" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="pay"><title>Payment provider</title><rect x="323.634" y="440.075" width="120" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="group-label" data-id="front" x="546.417" y="21.3" text-anchor="middle" fill="#1c1c1e">Clients</text>
+<text class="group-label" data-id="api" x="265.177" y="163.498" text-anchor="middle" fill="#1c1c1e">Services</text>
+<text class="group-label" data-id="data" x="29.5" y="53.115" text-anchor="middle" fill="#1c1c1e">Data</text>
+<text class="edge-label" data-id="orders-pay" x="346.556" y="354.963" text-anchor="middle" fill="#1c1c1e">charge</text>
+<text class="edge-label" data-id="pg-cache" x="98.532" y="156.215" text-anchor="middle" fill="#1c1c1e">refresh</text>
+<text class="node-label" data-id="web" x="552.417" y="134.7" text-anchor="middle" fill="#1c1c1e">Web</text>
+<text class="node-label" data-id="ios" x="656.917" y="134.7" text-anchor="middle" fill="#1c1c1e">iPhone</text>
+<text class="node-label" data-id="mac" x="551.417" y="57.7" text-anchor="middle" fill="#1c1c1e">Mac</text>
+<text class="node-label" data-id="gate" x="442.917" y="199.898" text-anchor="middle" fill="#1c1c1e">Gateway</text>
+<text class="node-label" data-id="users" x="435.841" y="294.362" text-anchor="middle" fill="#1c1c1e">Users</text>
+<text class="node-label" data-id="orders" x="356.683" y="245.194" text-anchor="middle" fill="#1c1c1e">Orders</text>
+<text class="node-label" data-id="mail" x="265.177" y="240.058" text-anchor="middle" fill="#1c1c1e">Mail</text>
+<text class="node-label" data-id="pg" x="156.677" y="170.544" text-anchor="middle" fill="#1c1c1e">Postgres</text>
+<text class="node-label" data-id="cache" x="46" y="166.515" text-anchor="middle" fill="#1c1c1e">Cache</text>
+<text class="node-label" data-id="files" x="167.677" y="89.515" text-anchor="middle" fill="#1c1c1e">Files</text>
+<text class="node-label" data-id="pay" x="383.634" y="458.775" text-anchor="middle" fill="#1c1c1e">Payment provider</text>
+</g>
+</svg>

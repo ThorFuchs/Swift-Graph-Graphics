@@ -23,6 +23,14 @@ func images(in folder: URL) throws {
         ("tidy-tree-compact", try TidyTreeLayout(direction: .right, levels: .compact).layout(tree)),
         ("radial-node-tree", try RadialTreeLayout().layout(tree)),
         ("mindmap", try MindMapLayout().layout(tree)),
+        ("work-breakdown", try WorkBreakdownLayout().layout(read([TreeItem].self, "work-breakdown"))),
+        ("circular-network", try CircularNetworkLayout().layout(read(MeasuredGraph.self, "circular-network"))),
+        ("force-network", try ForceNetworkLayout().layout(read(MeasuredGraph.self, "force-network"))),
+        ("clustered-network", try ClusteredNetworkLayout().layout(read(MeasuredGraph.self, "clustered-network"))),
+        ("network-topology", try ClusteredNetworkLayout().layout(read(MeasuredGraph.self, "network-topology"))),
+        ("radial-network", try RadialNetworkLayout().layout(read(RootedGraph.self, "radial-network"))),
+        ("rank-constrained-network", try RankedNetworkLayout().layout(read(RankedGraph.self, "rank-constrained-network"))),
+        ("process-chain", try ProcessChainLayout(stepsPerRow: 4).layout(read(MeasuredGraph.self, "process-chain"))),
         ("control-flow", try GraphvizGraphLayout().layout(flow)),
         ("control-flow-groups", try GraphvizGraphLayout().layout(grouped)),
     ]
@@ -70,6 +78,21 @@ func measure() throws {
         try time("mindmap", count) { _ = try MindMapLayout().layout(items) }
         let scene = try TidyTreeLayout().layout(items)
         time("svg export", count) { _ = SVGExporter().svg(scene) }
+    }
+    for count in [50, 200, 1_000] {
+        let nodes = try tree(count).map(\.node)
+        let edges = (1..<count).flatMap { index in
+            [MeasuredEdge(id: .init("a\(index)"), source: .node(nodes[index / 3].id), target: .node(nodes[index].id))]
+                + (index % 3 == 0 ? [MeasuredEdge(id: .init("b\(index)"), source: .node(nodes[index].id), target: .node(nodes[index * 7 % count].id))] : [])
+        }
+        let network = try MeasuredGraph(nodes: nodes, edges: edges)
+        try time("force", count, samples: 5) { _ = try ForceNetworkLayout().layout(network) }
+        try time("circular", count, samples: 5) { _ = try CircularNetworkLayout().layout(network) }
+        // Long edges need a place on every rank they pass, so the largest network has too many of them.
+        guard count < 1_000 else { continue }
+        try time("ranked", count, samples: 5) {
+            _ = try RankedNetworkLayout().layout(.init(network, ranks: (0...count / 12).map { row in nodes[(row * 12)..<min(count, row * 12 + 12)].map(\.id) }))
+        }
     }
     let flow = try read(MeasuredGraph.self, "control-flow"), grouped = try read(MeasuredGraph.self, "grouped-control-flow")
     try time("dot control-flow", flow.nodes.count) { _ = try GraphvizGraphLayout().layout(flow) }

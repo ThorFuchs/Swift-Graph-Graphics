@@ -1,0 +1,236 @@
+{
+  "name": "Office network",
+  "units": "pt",
+  "groups": [
+    {
+      "id": "dmz",
+      "label": {
+        "text": "Public zone",
+        "width": 64,
+        "height": 15
+      }
+    },
+    {
+      "id": "office",
+      "label": {
+        "text": "Office 192.168.10.0/24",
+        "width": 123,
+        "height": 15
+      }
+    },
+    {
+      "id": "rack",
+      "label": {
+        "text": "Server room",
+        "width": 68,
+        "height": 15
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "net",
+      "label": "Internet",
+      "width": 91,
+      "height": 32,
+      "symbol": "cloud"
+    },
+    {
+      "id": "fw",
+      "label": "Firewall",
+      "width": 92,
+      "height": 32,
+      "symbol": "firewall"
+    },
+    {
+      "id": "core",
+      "label": "Core router",
+      "width": 111,
+      "height": 32,
+      "symbol": "router"
+    },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "width": 127,
+      "height": 32,
+      "group": "dmz",
+      "symbol": "loadBalancer"
+    },
+    {
+      "id": "w1",
+      "label": "Web 1",
+      "width": 85,
+      "height": 32,
+      "group": "dmz",
+      "symbol": "server"
+    },
+    {
+      "id": "w2",
+      "label": "Web 2",
+      "width": 85,
+      "height": 32,
+      "group": "dmz",
+      "symbol": "server"
+    },
+    {
+      "id": "sw",
+      "label": "Switch 1",
+      "width": 96,
+      "height": 32,
+      "group": "office",
+      "symbol": "switch"
+    },
+    {
+      "id": "ap",
+      "label": "Access point",
+      "width": 119,
+      "height": 32,
+      "group": "office",
+      "symbol": "accessPoint"
+    },
+    {
+      "id": "pc",
+      "label": "Workstation",
+      "width": 114,
+      "height": 32,
+      "group": "office",
+      "symbol": "computer"
+    },
+    {
+      "id": "prn",
+      "label": "Printer",
+      "width": 86,
+      "height": 32,
+      "group": "office",
+      "symbol": "printer"
+    },
+    {
+      "id": "tel",
+      "label": "Phone",
+      "width": 85,
+      "height": 32,
+      "group": "office",
+      "symbol": "phone"
+    },
+    {
+      "id": "sw2",
+      "label": "Switch 2",
+      "width": 96,
+      "height": 32,
+      "group": "rack",
+      "symbol": "switch"
+    },
+    {
+      "id": "db",
+      "label": "Database",
+      "width": 102,
+      "height": 32,
+      "group": "rack",
+      "symbol": "database"
+    },
+    {
+      "id": "nas",
+      "label": "Backup",
+      "width": 91,
+      "height": 32,
+      "group": "rack",
+      "symbol": "storage"
+    }
+  ],
+  "edges": [
+    {
+      "id": "net-fw",
+      "source": "net",
+      "target": "fw",
+      "arrows": "none",
+      "label": {
+        "text": "1 Gbit/s",
+        "width": 43,
+        "height": 15
+      }
+    },
+    {
+      "id": "fw-core",
+      "source": "fw",
+      "target": "core",
+      "arrows": "none"
+    },
+    {
+      "id": "fw-lb",
+      "source": "fw",
+      "target": "lb",
+      "arrows": "none"
+    },
+    {
+      "id": "lb-w1",
+      "source": "lb",
+      "target": "w1",
+      "arrows": "none"
+    },
+    {
+      "id": "lb-w2",
+      "source": "lb",
+      "target": "w2",
+      "arrows": "none"
+    },
+    {
+      "id": "core-sw",
+      "source": "core",
+      "target": "sw",
+      "arrows": "none",
+      "label": {
+        "text": "10 Gbit/s",
+        "width": 50,
+        "height": 15
+      }
+    },
+    {
+      "id": "core-sw2",
+      "source": "core",
+      "target": "sw2",
+      "arrows": "none",
+      "label": {
+        "text": "10 Gbit/s",
+        "width": 50,
+        "height": 15
+      }
+    },
+    {
+      "id": "sw-ap",
+      "source": "sw",
+      "target": "ap",
+      "arrows": "none"
+    },
+    {
+      "id": "sw-pc",
+      "source": "sw",
+      "target": "pc",
+      "arrows": "none"
+    },
+    {
+      "id": "sw-prn",
+      "source": "sw",
+      "target": "prn",
+      "arrows": "none"
+    },
+    {
+      "id": "ap-tel",
+      "source": "ap",
+      "target": "tel",
+      "arrows": "none"
+    },
+    {
+      "id": "sw2-db",
+      "source": "sw2",
+      "target": "db",
+      "arrows": "none"
+    },
+    {
+      "id": "sw2-nas",
+      "source": "sw2",
+      "target": "nas",
+      "arrows": "none"
+    }
+  ]
+}
