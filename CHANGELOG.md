@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Eight profiles without Graphviz, on every platform: `CircularNetworkLayout`, `ForceNetworkLayout`, `ClusteredNetworkLayout`, `RadialNetworkLayout`, `RankedNetworkLayout`, `ProcessChainLayout` and `WorkBreakdownLayout`, and network topologies with device icons.
 - `GraphSymbol`: an icon before the label of a node, in every output and in the accessible description.
 - `GraphStyle.nodeBorderWidth`: nodes with their own border width, or none. A selected node always has a border.
 - `GraphIssue` has the new cases `unreachable`, `invalidRank` and `notAChain`. A `switch` over all cases needs them.
+
+Existing drawings do not change. [Profiles and limits](https://github.com/ThorFuchs/Swift-Graph-Graphics/blob/0.2.0/Documentation/Profiles.md). Before 1.0 a minor version may change the API, so depend on it with `.upToNextMinor(from: "0.2.0")`.
 
 ## 0.1.0
 

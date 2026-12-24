@@ -91,7 +91,7 @@ Matrix, icicle and sunburst charts, circle packing, treemaps, swimlanes, sequenc
 5. For static output, no view is needed: `SVGExporter(style:).svg(scene)` on every platform, `GraphRenderer(scene, style:).pdf()` on Apple platforms.
 6. Take colors from Swift-Styles with `GraphStyle(tokens:)`. A new color never needs a new layout. A profile with node boxes, such as `diagram-rounded-v1`, sets `cornerRadius`, `nodeBorderWidth` and `nodeFill` from `DiagramShape.node`.
 
-Trees, networks, prepared scenes and all exports need no dependency. Control flow needs the product `GraphGraphicsGraphviz` and the trait `Graphviz`. Depend on it with `.upToNextMinor(from: "0.1.0")`; the API can change with a minor version before 1.0.
+Trees, networks, prepared scenes and all exports need no dependency. Control flow needs the product `GraphGraphicsGraphviz` and the trait `Graphviz`. Depend on it with `.upToNextMinor(from: "0.2.0")`; the API can change with a minor version before 1.0.
 
 ## Run the examples
 
