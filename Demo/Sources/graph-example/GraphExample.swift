@@ -9,6 +9,14 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 @main struct GraphExample: App {
+    #if os(macOS)
+    init() {
+        // Started with `swift run` there is no app bundle. Without this, keys and VoiceOver don't reach the window.
+        NSApplication.shared.setActivationPolicy(.regular)
+        NSApplication.shared.activate()
+    }
+    #endif
+
     var body: some Scene {
         WindowGroup("Graphs") { ExampleView() }
     }
