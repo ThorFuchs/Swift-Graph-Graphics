@@ -17,8 +17,7 @@ Keep semantic input and measured text separate from placement. Providers return 
 What remains:
 
 1. A person checks VoiceOver.
-2. Publish a version of this package.
-3. Let Swift Diagram Engine adopt the profiles in its own pull request.
+2. Let Swift Diagram Engine adopt the profiles in its own pull request.
 
 ## Geometry contract
 

@@ -2,7 +2,7 @@
 
 Use sibling checkouts of [Swift-Graph-Graphics](https://github.com/ThorFuchs/Swift-Graph-Graphics) and [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz). Inspect branches, open reviews and local edits first, and preserve unrelated work. Read [the graphics plan](Plan.md), [the bridge plan](https://github.com/ThorFuchs/Swift-GraphViz/blob/main/Documentation/LayoutPlan.md) and the linked issues.
 
-All work packages are implemented; [the plan](Plan.md) lists what is left. Publication and downstream applications need separate approval.
+All work packages are implemented; [the plan](Plan.md) lists what is left. A change to `VERSION` on `main` publishes a release, so it needs separate approval, as do downstream applications.
 
 ## Rules
 

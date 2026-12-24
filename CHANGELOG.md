@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.1.0
+
+The first version. It needs Swift 6.4, macOS 15 or iOS 18; the core also runs on Linux.
+
+- `GraphGraphicsCore`: checked graphs and trees, the layouts `IndentedTreeLayout`, `TidyTreeLayout`, `RadialTreeLayout` and `MindMapLayout`, SVG export, hit testing and keyboard navigation, without dependencies.
+- `GraphGraphicsPDF`: text measurement with Core Text, PDF and bitmaps.
+- `GraphGraphicsSwiftUI`: `GraphSceneView` and the interactive `GraphBrowser` with accessibility.
+- `GraphGraphicsGraphviz`: automatic layout of graphs with Swift-GraphViz 0.3, behind the trait `Graphviz`.
+- `GraphGraphicsVectorKit`: PDF and PNG from the exported SVG, behind the trait `VectorKit`.
+
+Known limits:
+
+- Through the trait `VectorKit`, Chinese and Japanese labels get a very thin face, and combined emoji can become boxes. `GraphGraphicsPDF` doesn't have this problem.
+- No person has checked the accessibility with VoiceOver yet.
+
+[Profiles and limits](https://github.com/ThorFuchs/Swift-Graph-Graphics/blob/0.1.0/Documentation/Profiles.md). Before 1.0 a minor version may change the API, so depend on it with `.upToNextMinor(from: "0.1.0")`.

@@ -31,7 +31,7 @@ The caller measures, a provider places, and one immutable `GraphScene` feeds eve
 General graphs are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", branch: "main", traits: ["Graphviz"])
+.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", .upToNextMinor(from: "0.1.0"), traits: ["Graphviz"])
 ```
 
 ```swift
