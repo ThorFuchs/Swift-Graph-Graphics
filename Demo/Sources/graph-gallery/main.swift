@@ -6,7 +6,7 @@ import Foundation
 import GraphGraphicsCore
 import GraphGraphicsGraphviz
 
-let examples = (0..<5).reduce(URL(fileURLWithPath: #filePath)) { url, _ in url.deletingLastPathComponent() }.appendingPathComponent("Examples")
+let examples = (0..<4).reduce(URL(fileURLWithPath: #filePath)) { url, _ in url.deletingLastPathComponent() }.appendingPathComponent("Examples")
 
 func read<Value: Decodable>(_ type: Value.Type, _ name: String) throws -> Value {
     try JSONDecoder().decode(type, from: Data(contentsOf: examples.appendingPathComponent(name + ".json")))

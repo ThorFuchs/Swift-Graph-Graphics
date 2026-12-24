@@ -25,6 +25,10 @@ jobs:
           persist-credentials: false
       - run: swift test
       - run: swift test -c release
+      - name: Use the package in an empty one, without dependencies
+        run: |
+          git config --global --add safe.directory '*'
+          Scripts/check-consumer.sh
 
   apple:
     name: macOS and iOS simulator
@@ -72,37 +76,18 @@ jobs:
     timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
-      BRANCH: ${{ github.head_ref || github.ref_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          path: Swift-Graph-Graphics
-      - name: Check out Swift-GraphViz as a sibling
-        # The branch of the same name if there is one, otherwise main.
+      - name: Test the integration with the published Swift-GraphViz
         run: |
-          git clone --depth 1 --branch "$BRANCH" https://github.com/ThorFuchs/Swift-GraphViz.git \
-            || git clone --depth 1 https://github.com/ThorFuchs/Swift-GraphViz.git
-          git -C Swift-GraphViz log -1 --format='Swift-GraphViz %H'
-      - name: Test the integration
-        working-directory: Swift-Graph-Graphics/Integrations/Graphviz
-        run: swift test
-      - name: Test the integration on the iOS simulator
-        timeout-minutes: 15
-        working-directory: Swift-Graph-Graphics/Integrations/Graphviz
-        run: |
-          simulator=$(xcrun simctl list devices available --json | python3 -c '
-          import json, sys
-          devices = json.load(sys.stdin)["devices"]
-          print(next(d["udid"] for runtime, group in devices.items()
-                     if runtime.endswith("iOS-27-2") for d in group if d["name"] == "iPhone 17"))
-          ')
-          xcrun simctl bootstatus "$simulator" -b
-          xcodebuild test -scheme GraphGraphicsGraphviz-Package \
-            -destination "platform=iOS Simulator,id=$simulator" \
-            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+          swift test --traits Graphviz --filter GraphGraphicsGraphvizTests
+          grep -A 7 '"swift-graphviz"' Package.resolved
+      - name: Use the package in an empty one, with the trait
+        run: Scripts/check-consumer.sh graphviz
       - name: Draw the examples and measure placement
-        working-directory: Swift-Graph-Graphics/Integrations/Graphviz
+        working-directory: Demo
         run: |
           swift build -c release
           swift run -c release graph-gallery images "$RUNNER_TEMP/gallery"
@@ -111,3 +96,20 @@ jobs:
         with:
           name: gallery
           path: ${{ runner.temp }}/gallery
+      - name: Test the integration on the iOS simulator
+        timeout-minutes: 15
+        run: |
+          # xcodebuild has no option for traits, so the trait becomes the default in this checkout.
+          sed -i '' 's/enabledTraits: \[\]/enabledTraits: ["Graphviz"]/' Package.swift
+          grep -q 'enabledTraits: \["Graphviz"\]' Package.swift
+          simulator=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for runtime, group in devices.items()
+                     if runtime.endswith("iOS-27-2") for d in group if d["name"] == "iPhone 17"))
+          ')
+          xcrun simctl bootstatus "$simulator" -b
+          xcodebuild test -scheme Swift-Graph-Graphics-Package \
+            -destination "platform=iOS Simulator,id=$simulator" \
+            -only-testing:GraphGraphicsGraphvizTests \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO

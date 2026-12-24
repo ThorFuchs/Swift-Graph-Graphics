@@ -61,3 +61,6 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# The demo always takes the newest matching Swift-GraphViz.
+Package.resolved

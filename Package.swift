@@ -10,14 +10,17 @@ let package = Package(
         .library(name: "GraphGraphicsPDF", targets: ["GraphGraphicsPDF"]),
         .library(name: "GraphGraphicsSwiftUI", targets: ["GraphGraphicsSwiftUI"]),
         .library(name: "GraphGraphicsVectorKit", targets: ["GraphGraphicsVectorKit"]),
+        .library(name: "GraphGraphicsGraphviz", targets: ["GraphGraphicsGraphviz"]),
     ],
     traits: [
         .trait(name: "VectorKit", description: "PDF and PNG from the exported SVG with Swift-VectorKit, on Apple platforms."),
+        .trait(name: "Graphviz", description: "Automatic layout of graphs with Swift-GraphViz, on Apple platforms."),
         .default(enabledTraits: []),
     ],
     dependencies: [
-        // Resolved only with the trait. The other products have no dependencies.
+        // Each is resolved only with its trait. The other products have no dependencies.
         .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.3.0"),
     ],
     targets: [
         // Portable: validation, tree layouts, interaction and SVG.
@@ -30,8 +33,14 @@ let package = Package(
             "GraphGraphicsCore",
             .product(name: "VectorKit", package: "Swift-VectorKit", condition: .when(traits: ["VectorKit"])),
         ]),
+        // Empty without the trait.
+        .target(name: "GraphGraphicsGraphviz", dependencies: [
+            "GraphGraphicsCore",
+            .product(name: "GraphViz", package: "Swift-GraphViz", condition: .when(traits: ["Graphviz"])),
+        ]),
         .testTarget(name: "GraphGraphicsTests", dependencies: ["GraphGraphicsCore"]),
         .testTarget(name: "GraphGraphicsAppleTests", dependencies: ["GraphGraphicsCore", "GraphGraphicsPDF", "GraphGraphicsSwiftUI", "GraphGraphicsVectorKit"]),
+        .testTarget(name: "GraphGraphicsGraphvizTests", dependencies: ["GraphGraphicsGraphviz"]),
     ],
     swiftLanguageModes: [.v6]
 )
