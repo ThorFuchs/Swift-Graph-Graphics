@@ -74,6 +74,26 @@ import Testing
         func parser(_ parser: XMLParser, foundCharacters string: String) { if inText { texts[texts.count - 1] += string } }
     }
 
+    @Test func nodesCanHaveTheirOwnBorder() throws {
+        let scene = try GraphScene(nodes: [.init(.init(id: "a", label: "A", width: 90, height: 20), origin: .init(x: 0, y: 0))], edges: [])
+        var style = GraphStyle.light
+        let before = SVGExporter(style: style).svg(scene)
+        #expect(before.contains("stroke-width=\"1.25\""))
+        style.nodeBorderWidth = 3
+        #expect(SVGExporter(style: style).svg(scene) == before.replacingOccurrences(of: "stroke-width=\"1.25\"", with: "stroke-width=\"3\""))
+        style.nodeBorderWidth = 0
+        #expect(!SVGExporter(style: style).svg(scene).contains("stroke="))
+        #expect(style.borderWidth(.node, selected: true) == 2.5 && style.borderWidth(.group) == 1.25)
+        for value in [Double.nan, .infinity] {
+            style.nodeBorderWidth = value
+            #expect(SVGExporter(style: style).svg(scene) == before)
+        }
+        // A style stored by an older version has no such value.
+        let stored = String(decoding: try JSONEncoder().encode(GraphStyle.light), as: UTF8.self)
+        #expect(!stored.contains("nodeBorderWidth"))
+        #expect(try JSONDecoder().decode(GraphStyle.self, from: Data(stored.utf8)) == .light)
+    }
+
     private func read(_ svg: String) throws -> Reader {
         let reader = Reader(), parser = XMLParser(data: Data(svg.utf8))
         parser.delegate = reader

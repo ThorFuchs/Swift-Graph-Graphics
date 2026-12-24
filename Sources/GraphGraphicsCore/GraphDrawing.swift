@@ -64,7 +64,7 @@ public struct GraphDrawing: Sendable {
         }
         let groups = scene.groups.map { Item(element: .group($0.id), role: .group, shape: .box($0.frame)) }
         items = groups + routes + markers + boxes + symbols + labels
-        canvas = scene.bounds.insetBy(-max(style.margin, style.lineWidth, style.markerWidth / 2))
+        canvas = scene.bounds.insetBy(-max(style.margin, style.lineWidth, style.borderWidth(.node), style.markerWidth / 2))
     }
 }
 

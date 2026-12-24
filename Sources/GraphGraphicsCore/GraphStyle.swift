@@ -49,6 +49,8 @@ public struct GraphStyle: Hashable, Sendable, Codable {
     public var groupFill, groupStroke, groupLabel: GraphColor
     public var edge, edgeLabel, selection: GraphColor
     public var lineWidth = 1.25
+    /// The border of node boxes, or `nil` for ``lineWidth``. With 0 only a selected node has a border.
+    public var nodeBorderWidth: Double?
     public var cornerRadius = 6.0
     /// Used where the provider gave no arrow tip.
     public var markerLength = 9.0
@@ -68,6 +70,7 @@ public struct GraphStyle: Hashable, Sendable, Codable {
             result[keyPath: path] = metric.isFinite ? min(max(metric, minimum), 1_000) : value
         }
         limit(\.lineWidth, default: 1.25)
+        if let width = nodeBorderWidth { result.nodeBorderWidth = width.isFinite ? min(max(width, 0), 1_000) : nil }
         limit(\.cornerRadius, default: 6)
         limit(\.markerLength, default: 9)
         limit(\.markerWidth, default: 7)
@@ -75,6 +78,12 @@ public struct GraphStyle: Hashable, Sendable, Codable {
         limit(\.nodePadding, default: 8)
         limit(\.margin, default: 8)
         return result
+    }
+
+    /// The width of a box border in a usable style. A selected box always has a visible border.
+    package func borderWidth(_ role: GraphDrawing.Role, selected: Bool = false) -> Double {
+        let width = role == .node ? nodeBorderWidth ?? lineWidth : lineWidth
+        return selected ? 2 * max(width, lineWidth) : width
     }
 
     /// Every other color follows from these four.

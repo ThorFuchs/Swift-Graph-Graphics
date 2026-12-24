@@ -38,7 +38,10 @@ public struct GraphRenderer: Sendable {
                 context.addPath(CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil))
                 context.setFillColor((group ? style.groupFill : style.nodeFill).cgColor)
                 context.setStrokeColor((selected ? style.selection : group ? style.groupStroke : style.nodeStroke).cgColor)
-                context.drawPath(using: .fillStroke)
+                // Core Graphics draws a hairline for the width 0.
+                let width = style.borderWidth(item.role, selected: selected)
+                context.setLineWidth(width)
+                context.drawPath(using: width > 0 ? .fillStroke : .fill)
             case .route(let section):
                 let symbol = item.role == .node
                 if symbol { context.setLineWidth(min(style.lineWidth, 1.1)) }
