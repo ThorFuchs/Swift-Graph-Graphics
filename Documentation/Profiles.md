@@ -118,11 +118,12 @@ A hundred times the nodes take about a hundred times as long or less, for every 
 
 ## Check with VoiceOver
 
-Tests cover the text, order and frames of the accessible elements, and what keys, taps, drags and pinches do. A person still has to hear them. In `graph-example`:
+On macOS, tests read the live view through the accessibility tree that VoiceOver uses. They cover order, labels, connections, the actions "Select" and "Open", the selected state, frames after a change of size, and that constraints are left out. What keys, taps, drags and pinches do is tested without a window.
 
-- [ ] VoiceOver reads nodes, edges and groups in reading order, each with its connections.
-- [ ] Constraints are never read.
-- [ ] "Select" moves the outline and keeps the focus; the selected element is announced as selected.
-- [ ] Arrow keys, `n`, `p`, Return and Escape work with VoiceOver off; Tab leaves the graph.
-- [ ] After zooming and panning, the focus ring sits on the element.
-- [ ] Arabic, Japanese and German labels are pronounced and drawn completely.
+A person still has to hear and feel it, in about five minutes. Run `swift run graph-example` in `Demo` and turn VoiceOver on with Command-F5:
+
+- [ ] Control-Option-Right Arrow goes through nodes, edges and groups, and each is read with its connections.
+- [ ] Control-Option-Command-Space opens the actions. "Select" moves the outline, keeps the focus and is announced.
+- [ ] After zooming and dragging, the focus ring sits on the element.
+- [ ] In "Tidy tree", the Arabic, Japanese and German labels are pronounced and drawn completely.
+- [ ] With VoiceOver off, arrow keys, `n`, `p` and Escape work, and Tab leaves the graph.

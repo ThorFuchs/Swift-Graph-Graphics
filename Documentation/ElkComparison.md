@@ -66,7 +66,7 @@ Twenty random graphs per line, each in its own process. "Defects" means that a r
 - **Moved after edit** adds one node with one edge and reports how far the other nodes move, apart from a common shift.
 - **Peak MB** is the growth of the resident memory during the first layout.
 - **Repeatable** compares all runs in one process and the exact geometry of two processes. ElkSwift gives a different result per process for the plain graph with 500 nodes. That rules out caching or comparing its geometry between launches.
-- dot refuses the largest graphs with groups: Swift-GraphViz limits a drawing to 16,384 points per side. ElkSwift draws them 35,366 points high.
+- dot refused the largest graphs with groups, because Swift-GraphViz limited a layout to 16,384 points per side. Since 0.3.0 the limit is 100,000. ElkSwift draws them 35,366 points high.
 
 Linux x86_64 in a container with 4 cores, Swift 6.4.2, release build, 2026-12-23. Two runs to warm up, then 30 samples (10 for 500 nodes). Other work ran on the machine at times, so treat differences below 30% as noise. It was not measured on Apple silicon.
 
