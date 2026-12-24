@@ -19,7 +19,7 @@ let package = Package(
     ],
     dependencies: [
         // Each is resolved only with its trait. The other products have no dependencies.
-        .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
+        .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.3.0"),
     ],
     targets: [

@@ -28,7 +28,7 @@ All of them end in a `GraphScene` and share one drawing:
 | PDF, bitmap | GraphGraphicsPDF | macOS 15, iOS 18 |
 | PDF and PNG from the SVG | GraphGraphicsVectorKit with the trait `VectorKit` | macOS 15, iOS 18 |
 
-For documents, prefer GraphGraphicsPDF: it draws with the font that measured the labels. Through Swift-VectorKit 0.3, Chinese and Japanese labels get a thin face, and combined emoji such as families can become boxes.
+For documents, prefer GraphGraphicsPDF: it draws with the font that measured the labels.
 
 ## Tree layouts
 
