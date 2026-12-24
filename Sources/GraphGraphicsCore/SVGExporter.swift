@@ -57,9 +57,11 @@ public struct SVGExporter: Sendable {
             case .box(let frame):
                 let fill = item.role == .group ? style.groupFill : style.nodeFill
                 let stroke = item.role == .group ? style.groupStroke : style.nodeStroke
+                let width = style.borderWidth(item.role)
                 out += "<rect x=\"\(number(frame.x))\" y=\"\(number(frame.y))\" width=\"\(number(frame.width))\" "
                     + "height=\"\(number(frame.height))\" rx=\"\(number(min(style.cornerRadius, frame.width / 2, frame.height / 2)))\""
-                    + "\(paint("fill", fill))\(paint("stroke", stroke)) stroke-width=\"\(number(style.lineWidth))\"/>"
+                    + "\(paint("fill", fill))"
+                    + (width > 0 ? "\(paint("stroke", stroke)) stroke-width=\"\(number(width))\"/>" : "/>")
             case .route(let section):
                 out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", item.role == .node ? style.nodeLabel : style.edge)) "
                     + "stroke-width=\"\(number(item.role == .node ? min(style.lineWidth, 1.1) : style.lineWidth))\"/>"

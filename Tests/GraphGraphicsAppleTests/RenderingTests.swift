@@ -209,6 +209,21 @@ private func keep(_ name: String, _ image: CGImage) {
 }
 
 @MainActor @Suite struct RenderingTests {
+    /// A width of 0 means no border, not a hairline. The selection stays visible.
+    @Test func borderlessNodesShowTheirSelection() throws {
+        let scene = try GraphScene(nodes: [.init(.init(id: "a", label: "", width: 60, height: 30), origin: .init(x: 0, y: 0))], edges: [])
+        var style = GraphStyle.light
+        (style.nodeFill, style.nodeStroke, style.selection) = (.init(hex: 0xFFFFFF), .init(hex: 0), .init(hex: 0))
+        func ink(_ selection: Set<GraphElementID> = []) throws -> Double {
+            let renderer = GraphRenderer(scene, style: style), canvas = renderer.drawing.canvas
+            return try Ink(renderer.image(scale: 2, selection: selection)).amount(in: canvas, canvas: canvas, scale: 2)
+        }
+        #expect(try ink() > 100)
+        style.nodeBorderWidth = 0
+        #expect(try ink() < 1)
+        #expect(try ink([.node("a")]) > 100)
+    }
+
     @Test func canvasBitmapAndPDFShowTheSameDrawing() throws {
         for (name, scene) in try Samples.all() {
             for scale in [1.0, 2.0, 3.0] {
