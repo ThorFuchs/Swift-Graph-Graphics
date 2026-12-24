@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The trait `VectorKit` needs Swift-VectorKit 0.4. Chinese and Japanese labels keep their weight, and combined emoji are drawn instead of boxes.
+
 ## 0.2.0
 
 - Eight profiles without Graphviz, on every platform: `CircularNetworkLayout`, `ForceNetworkLayout`, `ClusteredNetworkLayout`, `RadialNetworkLayout`, `RankedNetworkLayout`, `ProcessChainLayout` and `WorkBreakdownLayout`, and network topologies with device icons.
