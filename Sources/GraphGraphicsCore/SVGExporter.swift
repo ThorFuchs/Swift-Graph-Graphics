@@ -10,10 +10,13 @@
 public struct SVGExporter: Sendable {
     public var style: GraphStyle
     public var title: String?
+    /// What the ids of gradients and patterns start with, so that several drawings can share one page. Nothing else has an id.
+    public var idPrefix: String
 
-    public init(style: GraphStyle = .light, title: String? = nil) {
+    public init(style: GraphStyle = .light, title: String? = nil, idPrefix: String = "") {
         self.style = style
         self.title = title
+        self.idPrefix = idPrefix
     }
 
     public func svg(_ scene: GraphScene) -> String {
@@ -26,6 +29,11 @@ public struct SVGExporter: Sendable {
         if let background = style.background {
             out += "<rect x=\"\(number(canvas.x))\" y=\"\(number(canvas.y))\" width=\"\(number(canvas.width))\" "
                 + "height=\"\(number(canvas.height))\"\(paint("fill", background))/>\n"
+        }
+        let nodeFill = style.nodePattern.map { _ in " fill=\"url(#\(escape(idPrefix))node-fill)\"" } ?? paint("fill", style.nodeFill)
+        let groupFill = style.groupPattern.map { _ in " fill=\"url(#\(escape(idPrefix))group-fill)\"" } ?? paint("fill", style.groupFill)
+        if style.nodePattern != nil || style.groupPattern != nil {
+            out += "<defs>" + (style.nodePattern.map { definition($0, id: "node-fill") } ?? "") + (style.groupPattern.map { definition($0, id: "group-fill") } ?? "") + "</defs>\n"
         }
         out += "<g font-family=\"\(escape(style.font.name.map { "'\($0.replacing("'", with: ""))', " } ?? ""))system-ui, sans-serif\" "
             + "font-size=\"\(number(style.font.size))\" stroke-linejoin=\"round\">\n"
@@ -57,15 +65,15 @@ public struct SVGExporter: Sendable {
             switch item.shape {
             case .outline(let section):
                 let width = style.borderWidth(item.role)
-                out += "<path d=\"\(path(section))Z\"\(paint("fill", style.nodeFill))"
+                out += "<path d=\"\(path(section))Z\"\(nodeFill)"
                     + (width > 0 ? "\(paint("stroke", style.nodeStroke)) stroke-width=\"\(number(width))\"/>" : "/>")
             case .box(let frame):
-                let fill = item.role == .group ? style.groupFill : style.nodeFill
+                let fill = item.role == .group ? groupFill : nodeFill
                 let stroke = item.role == .group ? style.groupStroke : style.nodeStroke
                 let width = style.borderWidth(item.role)
                 out += "<rect x=\"\(number(frame.x))\" y=\"\(number(frame.y))\" width=\"\(number(frame.width))\" "
                     + "height=\"\(number(frame.height))\" rx=\"\(number(min(style.cornerRadius, frame.width / 2, frame.height / 2)))\""
-                    + "\(paint("fill", fill))"
+                    + fill
                     + (width > 0 ? "\(paint("stroke", stroke)) stroke-width=\"\(number(width))\"/>" : "/>")
             case .route(let section):
                 out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", item.role == .node ? style.nodeLabel : style.edge)) "
@@ -77,6 +85,30 @@ public struct SVGExporter: Sendable {
             out += "</g>\n"
         }
         return out + "</g>\n</svg>\n"
+    }
+
+    private func definition(_ fill: GraphFill, id: String) -> String {
+        let id = escape(idPrefix + id)
+        switch fill {
+        case .gradient(let angle, let stops):
+            let (a, b) = GraphFill.ends(angle: angle)
+            return "<linearGradient id=\"\(id)\" x1=\"\(number(a.x))\" y1=\"\(number(a.y))\" x2=\"\(number(b.x))\" y2=\"\(number(b.y))\">"
+                + stops.map { "<stop offset=\"\(number($0.offset))\" stop-color=\"\($0.color.hex)\"" + ($0.color.alpha < 1 ? " stop-opacity=\"\(number($0.color.alpha))\"/>" : "/>") }.joined()
+                + "</linearGradient>"
+        case .tile(let tile):
+            let size = "width=\"\(number(tile.width))\" height=\"\(number(tile.height))\""
+            return "<pattern id=\"\(id)\" patternUnits=\"userSpaceOnUse\" \(size)><rect \(size)\(paint("fill", tile.background))/>"
+                + tile.shapes.map { shape in
+                    switch shape.outline {
+                    case .rectangle(let x, let y, let width, let height):
+                        "<rect x=\"\(number(x))\" y=\"\(number(y))\" width=\"\(number(width))\" height=\"\(number(height))\"\(paint("fill", shape.color))/>"
+                    case .ellipse(let x, let y, let rx, let ry):
+                        "<ellipse cx=\"\(number(x))\" cy=\"\(number(y))\" rx=\"\(number(rx))\" ry=\"\(number(ry))\"\(paint("fill", shape.color))/>"
+                    case .polygon(let v):
+                        "<polygon points=\"\(stride(from: 0, to: v.count - 1, by: 2).map { "\(number(v[$0])),\(number(v[$0 + 1]))" }.joined(separator: " "))\" fill-rule=\"evenodd\"\(paint("fill", shape.color))/>"
+                    }
+                }.joined() + "</pattern>"
+        }
     }
 
     private func isMarker(_ shape: GraphDrawing.Shape) -> Bool {

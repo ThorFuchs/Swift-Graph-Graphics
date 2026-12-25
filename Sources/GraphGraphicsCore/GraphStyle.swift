@@ -48,6 +48,12 @@ public struct GraphStyle: Hashable, Sendable, Codable {
     public var nodeFill, nodeStroke, nodeLabel: GraphColor
     public var groupFill, groupStroke, groupLabel: GraphColor
     public var edge, edgeLabel, selection: GraphColor
+    /// A gradient or pattern in place of ``nodeFill``. The plain color stays where a word on the fill would have less
+    /// contrast than 4.5 to 1 and less than on the plain color.
+    public var nodePattern: GraphFill?
+    /// A gradient or pattern in place of ``groupFill``, for groups, lanes and bands. The rule of ``nodePattern``
+    /// applies to all words, because nodes and connections lie on a group.
+    public var groupPattern: GraphFill?
     public var lineWidth = 1.25
     /// The border of node boxes, or `nil` for ``lineWidth``. With 0 only a selected node has a border.
     public var nodeBorderWidth: Double?
@@ -85,6 +91,8 @@ public struct GraphStyle: Hashable, Sendable, Codable {
         limit(\.font.size, default: 12, from: 1)
         limit(\.nodePadding, default: 8)
         limit(\.margin, default: 8)
+        result.nodePattern = readable(nodePattern, plain: nodeFill, words: [nodeLabel, nodeDetail].compactMap(\.self))
+        result.groupPattern = readable(groupPattern, plain: groupFill, words: [groupLabel, edgeLabel, nodeLabel, nodeDetail].compactMap(\.self))
         return result
     }
 
