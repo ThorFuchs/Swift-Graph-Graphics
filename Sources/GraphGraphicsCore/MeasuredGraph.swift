@@ -54,9 +54,11 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
     public let symbol: GraphSymbol?
     /// The outline inside the measured box. See ``GraphNodeShape/size(for:height:padding:)``.
     public let shape: GraphNodeShape
+    /// How many of the last lines of the label are quiet, such as an owner or an address below a name.
+    public let detailLines: Int
 
     public init(id: NodeID, label: String, width: Double, height: Double,
-                ports: [GraphPort] = [], group: GroupID? = nil, symbol: GraphSymbol? = nil, shape: GraphNodeShape = .box) throws {
+                ports: [GraphPort] = [], group: GroupID? = nil, symbol: GraphSymbol? = nil, shape: GraphNodeShape = .box, detailLines: Int = 0) throws {
         guard !id.rawValue.isEmpty else { throw GraphIssue.invalidID(id.rawValue) }
         guard GraphRect(x: 0, y: 0, width: width, height: height).isValid else { throw GraphIssue.invalidGeometry }
         var seen = Set<PortID>()
@@ -75,9 +77,10 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
         self.group = group
         self.symbol = symbol
         self.shape = shape
+        self.detailLines = max(0, detailLines)
     }
 
-    private enum Key: String, CodingKey { case id, label, width, height, ports, group, symbol, shape }
+    private enum Key: String, CodingKey { case id, label, width, height, ports, group, symbol, shape, detailLines }
 
     public init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: Key.self)
@@ -89,7 +92,8 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
             ports: values.decodeIfPresent([GraphPort].self, forKey: .ports) ?? [],
             group: values.decodeIfPresent(GroupID.self, forKey: .group),
             symbol: values.decodeIfPresent(GraphSymbol.self, forKey: .symbol),
-            shape: values.decodeIfPresent(GraphNodeShape.self, forKey: .shape) ?? .box)
+            shape: values.decodeIfPresent(GraphNodeShape.self, forKey: .shape) ?? .box,
+            detailLines: values.decodeIfPresent(Int.self, forKey: .detailLines) ?? 0)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -102,6 +106,7 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
         try values.encodeIfPresent(group, forKey: .group)
         try values.encodeIfPresent(symbol, forKey: .symbol)
         if shape != .box { try values.encode(shape, forKey: .shape) }
+        if detailLines > 0 { try values.encode(detailLines, forKey: .detailLines) }
     }
 
     func port(_ id: PortID) -> GraphPort? { ports.first { $0.id == id } }

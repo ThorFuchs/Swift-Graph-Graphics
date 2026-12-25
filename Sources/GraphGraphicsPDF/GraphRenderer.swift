@@ -64,7 +64,8 @@ public struct GraphRenderer: Sendable {
                 context.closePath()
                 context.fillPath()
             case .text(let string, let frame, let alignment):
-                let color = item.role == .node ? style.nodeLabel : item.role == .edge ? style.edgeLabel : style.groupLabel
+                let color = item.role == .node ? (item.isDetail ? style.nodeDetail ?? style.nodeLabel : style.nodeLabel)
+                    : item.role == .edge ? style.edgeLabel : style.groupLabel
                 text.draw(string, in: frame, alignment: alignment, color: color.cgColor, context: context)
             }
         }

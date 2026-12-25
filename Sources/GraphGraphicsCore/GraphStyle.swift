@@ -51,7 +51,13 @@ public struct GraphStyle: Hashable, Sendable, Codable {
     public var lineWidth = 1.25
     /// The border of node boxes, or `nil` for ``lineWidth``. With 0 only a selected node has a border.
     public var nodeBorderWidth: Double?
+    /// The border of groups, lanes and bands, or `nil` for ``lineWidth``. With 0 only their fill shows.
+    public var groupBorderWidth: Double?
+    /// The color of the quiet lines of a label, see ``MeasuredNode/detailLines``, or `nil` for ``nodeLabel``.
+    public var nodeDetail: GraphColor?
     public var cornerRadius = 6.0
+    /// Rounds the corners of connections, or `nil` for sharp ones.
+    public var lineRadius: Double?
     /// Used where the provider gave no arrow tip.
     public var markerLength = 9.0
     public var markerWidth = 7.0
@@ -71,6 +77,8 @@ public struct GraphStyle: Hashable, Sendable, Codable {
         }
         limit(\.lineWidth, default: 1.25)
         if let width = nodeBorderWidth { result.nodeBorderWidth = width.isFinite ? min(max(width, 0), 1_000) : nil }
+        if let width = groupBorderWidth { result.groupBorderWidth = width.isFinite ? min(max(width, 0), 1_000) : nil }
+        if let radius = lineRadius { result.lineRadius = radius.isFinite ? min(max(radius, 0), 1_000) : nil }
         limit(\.cornerRadius, default: 6)
         limit(\.markerLength, default: 9)
         limit(\.markerWidth, default: 7)
@@ -82,7 +90,7 @@ public struct GraphStyle: Hashable, Sendable, Codable {
 
     /// The width of a box border in a usable style. A selected box always has a visible border.
     package func borderWidth(_ role: GraphDrawing.Role, selected: Bool = false) -> Double {
-        let width = role == .node ? nodeBorderWidth ?? lineWidth : lineWidth
+        let width = role == .node ? nodeBorderWidth ?? lineWidth : role == .group ? groupBorderWidth ?? lineWidth : lineWidth
         return selected ? 2 * max(width, lineWidth) : width
     }
 
