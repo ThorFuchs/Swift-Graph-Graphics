@@ -1,6 +1,6 @@
 # Supported profiles
 
-Fourteen profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
+Sixteen profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
 
 | Profile | Input and its checks | Placement | Routing | Example |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ Fourteen profiles are ready for use. Each one is chosen explicitly; no provider 
 | `network-topology` | same, with a `symbol` for each device | `ClusteredNetworkLayout` | around boxes | [JSON](../Examples/network-topology.json), [image](images/network-topology.svg) |
 | `radial-network` | `RootedGraph`: every node reaches the root | `RadialNetworkLayout`, a ring for each distance | around boxes | [JSON](../Examples/radial-network.json), [image](images/radial-network.svg) |
 | `rank-constrained-network` | `RankedGraph`: every node on one rank | `RankedNetworkLayout`, four directions | between the nodes of each rank | [JSON](../Examples/rank-constrained-network.json), [image](images/rank-constrained-network.svg) |
+| `shaped-control-flow` | same, with a `shape` for each step | same | same | [JSON](../Examples/shaped-control-flow.json), [image](images/shaped-control-flow.svg) |
 | `process-chain` | `MeasuredGraph`: one start, no branch, no cycle | `ProcessChainLayout`, in one line or in rows | straight | [JSON](../Examples/process-chain.json), [image](images/process-chain.svg) |
 | `swimlane-process` | `MeasuredGraph`: every node in a group, no groups in groups | `SwimlaneLayout`, a lane for each group, four directions | right angles around the steps | [JSON](../Examples/swimlane.json), [image](images/swimlane.svg) |
 | `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)` with the trait `Graphviz` | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg) |
@@ -62,7 +63,8 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - Lines have right angles, cross no step and never lie on each other. Parallel lines keep a distance, and lines that go straight ahead are placed first.
 - Ways back, loops and parallel edges are allowed. A label stands beside the start of its line, because that is where a decision is read.
 - Ways are chosen one after the other, by bends, crossings and length. That is no minimum for the whole drawing.
-- Only this layout honors `GraphNodeShape`: box, capsule (start or end), diamond (decision) and parallelogram (data). `GraphNodeShape.size(for:height:padding:)` and `GraphText.node(…, shape:)` give the size that a label needs. Other network layouts throw `GraphIssue.unsupported(.nodeShapes, …)`, because their lines would end beside the outline.
+
+`GraphNodeShape` gives a step the usual outline of a flowchart: box, capsule (start or end), diamond (decision) or parallelogram (data). `GraphNodeShape.size(for:height:padding:)` and `GraphText.node(…, shape:)` give the size that a label needs. Lines end at the outline in every layout of this section. Tree layouts and Graphviz throw `GraphIssue.unsupported(.nodeShapes, …)`, because their lines would end beside it.
 
 `WorkBreakdownLayout.codes(for:)` returns the codes 1, 1.1, 1.1.1 and so on. Put them into the labels before measuring.
 
@@ -99,7 +101,7 @@ Matrix, icicle and sunburst charts, circle packing, treemaps, sequence diagrams,
 5. For static output, no view is needed: `SVGExporter(style:).svg(scene)` on every platform, `GraphRenderer(scene, style:).pdf()` on Apple platforms.
 6. Take colors from Swift-Styles with `GraphStyle(tokens:)`. A new color never needs a new layout. A profile with node boxes, such as `diagram-rounded-v1`, sets `cornerRadius`, `nodeBorderWidth` and `nodeFill` from `DiagramShape.node`.
 
-Trees, networks, prepared scenes and all exports need no dependency. Control flow needs the product `GraphGraphicsGraphviz` and the trait `Graphviz`. Depend on it with `.upToNextMinor(from: "0.2.0")`; the API can change with a minor version before 1.0.
+Trees, networks, prepared scenes and all exports need no dependency. Control flow needs the product `GraphGraphicsGraphviz` and the trait `Graphviz`. Depend on it with `from: "0.3.0"`; the API can change with a minor version before 1.0.
 
 ## Run the examples
 

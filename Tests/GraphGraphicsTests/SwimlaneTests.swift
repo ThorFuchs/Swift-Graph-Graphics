@@ -146,8 +146,8 @@ import Testing
 
     @Test func otherLayoutsRefuseShapesTheyWouldMiss() throws {
         let shaped = try MeasuredNode(id: "a", label: "a", width: 60, height: 40, shape: .diamond)
-        #expect(throws: GraphIssue.unsupported(.nodeShapes, provider: CircularNetworkLayout().identity.name, element: .node("a"))) {
-            try CircularNetworkLayout().layout(MeasuredGraph(nodes: [shaped]))
+        #expect(throws: GraphIssue.unsupported(.nodeShapes, provider: "tree", element: .node("a"))) {
+            try TidyTreeLayout().layout([TreeItem(shaped)])
         }
         #expect(try JSONDecoder().decode(MeasuredNode.self, from: JSONEncoder().encode(shaped)) == shaped)
     }

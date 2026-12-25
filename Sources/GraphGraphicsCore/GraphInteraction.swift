@@ -83,7 +83,7 @@ public struct GraphInteraction: Sendable {
     /// The topmost element at a scene point: a node, an edge label, the nearest route within
     /// `tolerance`, then the innermost group. Divide a tolerance in view points by the viewport's scale.
     public func element(at point: GraphPoint, tolerance: Double = 6) -> GraphElementID? {
-        if let node = scene.nodes.last(where: { $0.frame.contains(point) }) { return .node(node.id) }
+        if let node = scene.nodes.last(where: { $0.outline.contains(point) }) { return .node(node.id) }
         if let edge = scene.edges.last(where: { !$0.isConstraint && $0.label?.frame.contains(point) == true }) { return .edge(edge.id) }
         var best: (edge: Int, distance: Double)?
         for route in routes where route.bounds.insetBy(-tolerance).contains(point) {
