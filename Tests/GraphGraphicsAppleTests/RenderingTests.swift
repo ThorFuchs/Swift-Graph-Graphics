@@ -144,7 +144,7 @@ private struct Part {
         var parts: [Part] = []
         for (index, node) in scene.nodes.enumerated() where !node.value.label.isEmpty {
             var nodes = scene.nodes
-            nodes[index] = .init(try .init(id: node.id, label: "", width: node.value.width, height: node.value.height, group: node.value.group), origin: node.origin)
+            nodes[index] = .init(try .init(id: node.id, label: "", width: node.value.width, height: node.value.height, group: node.value.group, shape: node.value.shape), origin: node.origin)
             parts.append(.init(name: "label \(node.id)", frame: node.frame, without: try with(nodes: nodes)))
         }
         for (index, group) in scene.groups.enumerated() {
