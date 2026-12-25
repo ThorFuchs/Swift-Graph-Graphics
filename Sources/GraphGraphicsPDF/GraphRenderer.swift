@@ -35,23 +35,20 @@ public struct GraphRenderer: Sendable {
                 let rect = CGRect(x: frame.x, y: frame.y, width: frame.width, height: frame.height)
                 let radius = min(style.cornerRadius, frame.width / 2, frame.height / 2)
                 let group = item.role == .group
-                context.addPath(CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil))
-                context.setFillColor((group ? style.groupFill : style.nodeFill).cgColor)
+                let path = CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
                 context.setStrokeColor((selected ? style.selection : group ? style.groupStroke : style.nodeStroke).cgColor)
                 // Core Graphics draws a hairline for the width 0.
                 let width = style.borderWidth(item.role, selected: selected)
                 context.setLineWidth(width)
-                context.drawPath(using: width > 0 ? .fillStroke : .fill)
+                draw(path, fill: group ? style.groupFill : style.nodeFill, pattern: group ? style.groupPattern : style.nodePattern, stroked: width > 0, in: context)
             case .outline(let section):
                 let path = CGMutablePath()
                 path.addPath(section.cgPath)
                 path.closeSubpath()
-                context.addPath(path)
-                context.setFillColor(style.nodeFill.cgColor)
                 context.setStrokeColor((selected ? style.selection : style.nodeStroke).cgColor)
                 let width = style.borderWidth(item.role, selected: selected)
                 context.setLineWidth(width)
-                context.drawPath(using: width > 0 ? .fillStroke : .fill)
+                draw(path, fill: style.nodeFill, pattern: style.nodePattern, stroked: width > 0, in: context)
             case .route(let section):
                 let symbol = item.role == .node
                 if symbol { context.setLineWidth(min(style.lineWidth, 1.1)) }
@@ -69,6 +66,58 @@ public struct GraphRenderer: Sendable {
                 text.draw(string, in: frame, alignment: alignment, color: color.cgColor, context: context)
             }
         }
+    }
+
+    private func draw(_ path: CGPath, fill: GraphColor, pattern: GraphFill?, stroked: Bool, in context: CGContext) {
+        guard let pattern else {
+            context.addPath(path)
+            context.setFillColor(fill.cgColor)
+            context.drawPath(using: stroked ? .fillStroke : .fill)
+            return
+        }
+        let box = path.boundingBoxOfPath
+        context.saveGState()
+        context.addPath(path)
+        context.clip()
+        switch pattern {
+        case .gradient(let angle, let stops):
+            let (a, b) = GraphFill.ends(angle: angle)
+            if let space = CGColorSpace(name: CGColorSpace.sRGB),
+               let gradient = CGGradient(colorsSpace: space, colors: stops.map(\.color.cgColor) as CFArray, locations: stops.map { CGFloat($0.offset) }) {
+                // In a box of 1 × 1, as SVG does.
+                context.translateBy(x: box.minX, y: box.minY)
+                context.scaleBy(x: box.width, y: box.height)
+                context.drawLinearGradient(gradient, start: CGPoint(x: a.x, y: a.y), end: CGPoint(x: b.x, y: b.y), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+            }
+        case .tile(let tile):
+            // Paths instead of a pattern of Core Graphics, which would ignore the zoom and offset of a canvas.
+            context.setFillColor(tile.background.cgColor)
+            context.fill(box.insetBy(dx: -1, dy: -1))
+            let columns = Int((box.minX / tile.width).rounded(.down))...Int((box.maxX / tile.width).rounded(.down))
+            let rows = Int((box.minY / tile.height).rounded(.down))...Int((box.maxY / tile.height).rounded(.down))
+            // One path for all copies of a shape, so that neighbors meet without a seam.
+            for shape in tile.shapes {
+                context.beginPath()
+                for row in rows {
+                    for column in columns {
+                        let dx = Double(column) * tile.width, dy = Double(row) * tile.height
+                        switch shape.outline {
+                        case .rectangle(let x, let y, let width, let height): context.addRect(CGRect(x: x + dx, y: y + dy, width: width, height: height))
+                        case .ellipse(let x, let y, let rx, let ry): context.addEllipse(in: CGRect(x: x + dx - rx, y: y + dy - ry, width: 2 * rx, height: 2 * ry))
+                        case .polygon(let v):
+                            context.addLines(between: stride(from: 0, to: v.count - 1, by: 2).map { CGPoint(x: v[$0] + dx, y: v[$0 + 1] + dy) })
+                            context.closePath()
+                        }
+                    }
+                }
+                context.setFillColor(shape.color.cgColor)
+                context.fillPath(using: .evenOdd)
+            }
+        }
+        context.restoreGState()
+        guard stroked else { return }
+        context.addPath(path)
+        context.strokePath()
     }
 
     /// The scene as a one-page vector PDF with real text. Core Graphics embeds the glyphs it used.

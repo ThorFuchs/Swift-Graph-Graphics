@@ -6,6 +6,7 @@
 - `GraphStyle` has `lineRadius` for rounded corners of connections, `groupBorderWidth` for groups, lanes and bands without a border, and `nodeDetail`, the color of quiet lines.
 - `MeasuredNode.detailLines`: the last lines of a label are quiet, such as an owner or an address below a name.
 - `RadialTreeLayout(connector: .curve)` draws one swing from a parent to each child instead of an arc between two rings.
+- `GraphStyle.nodePattern` and `groupPattern` fill nodes and groups with a gradient or a pattern (`GraphFill`, `GraphTile`) in SVG, PDF and SwiftUI. The plain color stays where a word on the fill would be harder to read. `SVGExporter.idPrefix` keeps the ids of several drawings in one page apart.
 
 Drawings that use none of this do not change.
 

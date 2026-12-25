@@ -234,6 +234,32 @@ private func keep(_ name: String, _ image: CGImage) {
         #expect(try ink([.node("a")]) > 100)
     }
 
+    /// The left upper quarter of each cell is dark, and the gradient of a group gets darker downwards, in bitmap and PDF.
+    @Test func nodesHaveTheirPattern() throws {
+        let scene = try GraphScene(nodes: [.init(.init(id: "a", label: "", width: 80, height: 64), origin: .init(x: 0, y: 0))], edges: [])
+        var style = GraphStyle.light
+        (style.nodeBorderWidth, style.cornerRadius, style.margin, style.lineWidth, style.markerWidth, style.background) = (0, 0, 0, 0, 0, .init(hex: 0xFFFFFF))
+        func colors(_ fill: GraphFill, at points: [(Int, Int)]) throws -> [[Int]] {
+            style.nodePattern = fill
+            let renderer = GraphRenderer(scene, style: style)
+            return try [renderer.image(scale: 1), rasterize(renderer.pdf(), scale: 1)].map { image in
+                let context = try #require(CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: image.width * 4,
+                                                     space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+                context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+                let bytes = try #require(context.data).assumingMemoryBound(to: UInt8.self)
+                return points.map { Int(bytes[($0.1 * image.width + $0.0) * 4]) }
+            }
+        }
+        let pale = GraphColor(hex: 0xFFFFFF), quiet = GraphColor(hex: 0xC0E0FF)
+        let tile = GraphFill.tile(.init(width: 16, height: 16, background: pale, shapes: [.init(.rectangle(x: 0, y: 0, width: 8, height: 8), color: quiet)]))
+        for drawn in try colors(tile, at: [(4, 4), (12, 4), (4, 12), (36, 36)]) {
+            #expect(zip(drawn, [0xC0, 0xFF, 0xFF, 0xC0]).allSatisfy { abs($0 - $1) <= 8 }, "\(drawn)")
+        }
+        for drawn in try colors(.gradient(angle: 90, stops: [.init(offset: 0, color: pale), .init(offset: 1, color: quiet)]), at: [(40, 2), (40, 32), (40, 61)]) {
+            #expect(zip(drawn, [0xFF, 0xE0, 0xC0]).allSatisfy { abs($0 - $1) <= 8 }, "\(drawn)")
+        }
+    }
+
     @Test func canvasBitmapAndPDFShowTheSameDrawing() throws {
         for (name, scene) in try Samples.all() {
             for scale in [1.0, 2.0, 3.0] {
