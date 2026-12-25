@@ -21,7 +21,7 @@ public struct ProcessChainLayout: GraphLayoutProvider {
         .init(name: "process-chain", version: "1", options: "stepsPerRow=\(stepsPerRow.map(String.init) ?? "all");stepGap=\(stepGap);rowGap=\(rowGap)")
     }
 
-    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .direction] }
+    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .direction, .nodeShapes] }
 
     public func layout(_ input: MeasuredGraph) throws -> GraphScene {
         guard stepGap.isFinite, rowGap.isFinite, stepGap > 0, rowGap > 0, stepsPerRow ?? 1 >= 1 else { throw GraphIssue.invalidGeometry }
@@ -70,8 +70,8 @@ public struct ProcessChainLayout: GraphLayoutProvider {
             return GraphScene.Node(nodes[step], origin: .init(x: frame.x, y: frame.y))
         }
         let edges = links.enumerated().map { step, link in
-            let edge = input.edges[link], a = placed[step].frame, b = placed[step + 1].frame
-            let start = a.exit(toward: b.center) ?? a.center, end = b.exit(toward: a.center) ?? b.center
+            let edge = input.edges[link], a = placed[step].outline, b = placed[step + 1].outline
+            let start = a.exit(toward: b.frame.center) ?? a.frame.center, end = b.exit(toward: a.frame.center) ?? b.frame.center
             let middle = start.interpolated(to: end, 0.5)
             let label = edge.label.map { label in
                 // Above a flat line, to the right of a steep one.

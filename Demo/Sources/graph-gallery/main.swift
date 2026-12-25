@@ -31,6 +31,7 @@ func images(in folder: URL) throws {
         ("radial-network", try RadialNetworkLayout().layout(read(RootedGraph.self, "radial-network"))),
         ("rank-constrained-network", try RankedNetworkLayout().layout(read(RankedGraph.self, "rank-constrained-network"))),
         ("process-chain", try ProcessChainLayout(stepsPerRow: 4).layout(read(MeasuredGraph.self, "process-chain"))),
+        ("shaped-control-flow", try RankedNetworkLayout().layout(read(RankedGraph.self, "shaped-control-flow"))),
         ("swimlane", try SwimlaneLayout().layout(read(MeasuredGraph.self, "swimlane"))),
         ("control-flow", try GraphvizGraphLayout().layout(flow)),
         ("control-flow-groups", try GraphvizGraphLayout().layout(grouped)),

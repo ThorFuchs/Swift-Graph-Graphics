@@ -17,7 +17,7 @@ public struct ForceNetworkLayout: GraphLayoutProvider {
         .init(name: "force-network", version: "1", options: "edgeLength=\(edgeLength);nodeGap=\(nodeGap)")
     }
 
-    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles] }
+    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .nodeShapes] }
 
     public func layout(_ input: MeasuredGraph) throws -> GraphScene {
         try requireCapabilities(for: input)
@@ -46,7 +46,7 @@ public struct ClusteredNetworkLayout: GraphLayoutProvider {
     }
 
     public var capabilities: Set<GraphFeature> {
-        [.measuredSizes, .groups, .nestedGroups, .groupLabels, .groupEndpoints, .edgeLabels, .parallelEdges, .selfLoops, .cycles]
+        [.measuredSizes, .groups, .nestedGroups, .groupLabels, .groupEndpoints, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .nodeShapes]
     }
 
     /// What stands in one box: a node or a whole group.

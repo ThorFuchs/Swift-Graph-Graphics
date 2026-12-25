@@ -44,10 +44,14 @@ Processes run through the lanes of the people who do the work:
 let scene = try SwimlaneLayout().layout(graph)   // a MeasuredGraph whose groups are the lanes
 ```
 
+A control flow with the usual shapes for start, decision and data needs no Graphviz either, if you say which rank a step is on:
+
+![A control flow with two decisions](Documentation/images/shaped-control-flow.svg)
+
 Control flows with ports, constraints and free ranks are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", .upToNextMinor(from: "0.2.0"), traits: ["Graphviz"])
+.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.3.0", traits: ["Graphviz"])
 ```
 
 ```swift

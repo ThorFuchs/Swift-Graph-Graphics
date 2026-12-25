@@ -25,7 +25,7 @@ public struct CircularNetworkLayout: GraphLayoutProvider {
         .init(name: "circular-network", version: "1", options: "nodeGap=\(nodeGap);startAngle=\(startAngle)")
     }
 
-    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles] }
+    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .nodeShapes] }
 
     public func layout(_ input: MeasuredGraph) throws -> GraphScene {
         guard nodeGap.isFinite, nodeGap >= 0, startAngle.isFinite else { throw GraphIssue.invalidGeometry }
@@ -88,7 +88,7 @@ public struct RadialNetworkLayout: GraphLayoutProvider {
         .init(name: "radial-network", version: "1", options: "ringGap=\(ringGap);nodeGap=\(nodeGap);startAngle=\(startAngle)")
     }
 
-    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles] }
+    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .nodeShapes] }
 
     public func layout(_ input: RootedGraph) throws -> GraphScene {
         let graph = input.graph
@@ -111,7 +111,11 @@ public struct RadialNetworkLayout: GraphLayoutProvider {
         }
         if let lost = parent.firstIndex(of: -2) { throw GraphIssue.unreachable(graph.nodes[lost].id) }
         let tree = try RadialTreeLayout(ringGap: ringGap, nodeGap: nodeGap, startAngle: startAngle)
-            .layout(order.map { TreeItem(graph.nodes[$0], parent: parent[$0] < 0 ? nil : graph.nodes[parent[$0]].id) })
+            .layout(order.map { index in
+                // Only the places count here, and a tree has no other shapes.
+                let node = graph.nodes[index], box = try MeasuredNode(id: node.id, label: node.label, width: node.width, height: node.height)
+                return TreeItem(box, parent: parent[index] < 0 ? nil : graph.nodes[parent[index]].id)
+            })
         let placed = Dictionary(uniqueKeysWithValues: tree.nodes.map { ($0.id, $0.frame) })
         return try GraphScene(network: graph, frames: graph.nodes.compactMap { placed[$0.id] }, center: placed[input.root]?.center)
     }
