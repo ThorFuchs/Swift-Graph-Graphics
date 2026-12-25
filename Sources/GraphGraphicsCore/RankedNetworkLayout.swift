@@ -42,7 +42,7 @@ public struct RankedNetworkLayout: GraphLayoutProvider {
         .init(name: "ranked-network", version: "1", options: "rankGap=\(rankGap);nodeGap=\(nodeGap);order=\(order.rawValue)")
     }
 
-    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .direction] }
+    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .direction, .nodeShapes] }
 
     /// A node, or a place where a long edge passes a rank.
     private struct Slot {
@@ -145,24 +145,37 @@ public struct RankedNetworkLayout: GraphLayoutProvider {
         for (index, path) in paths.enumerated() where path.count > 1 {
             guard let first = slots[path[0]].node, let last = slots[path[path.count - 1]].node else { continue }
             func depth(_ node: Int) -> Double { vertical ? graph.nodes[node].height : graph.nodes[node].width }
+            /// Where a line meets the outline of a node, on the side toward the later or the earlier ranks.
+            func border(_ node: Int, _ across: Double, later: Bool) -> Double {
+                let main = starts[rank[node]] + (thickness[rank[node]] + (later ? depth(node) : -depth(node))) / 2
+                guard graph.nodes[node].shape != .box else { return main }
+                let side: GraphSide = vertical ? (later != flip ? .bottom : .top) : (later != flip ? .right : .left)
+                let place = nodes[node].outline.border(behind: point(main, across), side: side), value = vertical ? place.y : place.x
+                return flip ? -value : value
+            }
+            /// A short straight piece before or after the curve becomes part of it, so that an arrowhead has room.
+            func joins(_ node: Int, _ length: Double) -> Bool { graph.nodes[node].shape != .box && length < 24 }
             let from = rank[first]
             var across = attach[index * 2 + 1] ?? cross[path[0]]
-            let start = point(starts[from] + (thickness[from] + depth(first)) / 2, across)
+            let leaves = border(first, across, later: true)
+            let start = point(leaves, across)
             var segments: [GraphSegment] = []
             for step in 1..<path.count {
                 let level = from + step
-                let top = starts[level - 1] + thickness[level - 1], bottom = starts[level]
+                var top = starts[level - 1] + thickness[level - 1], bottom = starts[level]
                 let next = step == path.count - 1 ? attach[index * 2] ?? cross[path[step]] : cross[path[step]]
-                let border = step == path.count - 1 ? bottom + (thickness[level] - depth(last)) / 2 : bottom + thickness[level]
+                let end = step == path.count - 1 ? border(last, next, later: false) : bottom + thickness[level]
                 // The first gap starts at the node's border, which may lie inside a thicker rank.
-                let begin = segments.isEmpty ? starts[from] + (thickness[from] + depth(first)) / 2 : top
+                let begin = segments.isEmpty ? leaves : top
+                let middle = (top + bottom) / 2
+                if step == 1, joins(first, top - begin) { top = begin }
+                if step == path.count - 1, joins(last, end - bottom) { bottom = end }
                 if top - begin > 0.01 { segments.append(.line(to: point(top, across))) }
                 if abs(next - across) < 0.01 {
-                    segments.append(.line(to: point(border, next)))
+                    segments.append(.line(to: point(end, next)))
                 } else {
-                    let middle = (top + bottom) / 2
                     segments.append(.cubic(point(middle, across), point(middle, next), to: point(bottom, next)))
-                    if border - bottom > 0.01 { segments.append(.line(to: point(border, next))) }
+                    if end - bottom > 0.01 { segments.append(.line(to: point(end, next))) }
                 }
                 across = next
             }

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1219.5" height="387" viewBox="-8 -8 1219.5 387" role="img">
+<title>swimlane</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="Customer"><title>Customer</title><rect x="0" y="0" width="1203.5" height="71" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Sales"><title>Sales</title><rect x="0" y="77" width="1203.5" height="105.5" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Finance"><title>Finance</title><rect x="0" y="188.5" width="1203.5" height="115.5" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Warehouse"><title>Warehouse</title><rect x="0" y="310" width="1203.5" height="61" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e1"><path d="M196,40.5L279.5,40.5L279.5,106.25" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e2"><path d="M327,129.75L354,129.75" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e3"><title>no</title><path d="M465,129.75L499,129.75" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e4"><title>resubmit</title><path d="M560.5,115.25L560.5,10L150,10L150,17" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e5"><title>yes</title><path d="M414,157.5L414,241.25L503,241.25" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e6"><path d="M609,241.25L640,241.25" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e7"><title>no</title><path d="M700.75,213.5L700.75,129.75L791.5,129.75" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e8"><title>yes</title><path d="M752.5,241.25L792,241.25" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e9"><title>yes</title><path d="M700.75,269L700.75,294L849.5,294L849.5,317" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e10"><path d="M738.825,340.5L797,340.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e11"><path d="M893,340.5L925.5,340.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e12"><path d="M1038.5,340.5L1131,340.5L1131,64" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e13"><path d="M898,241.25L986.5,241.25L986.5,64" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e14"><path d="M1009,40.5L1065.5,40.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e1"><path d="M279.5,115.25L276,106.25L283,106.25Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e2"><path d="M363,129.75L354,133.25L354,126.25Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e3"><path d="M508,129.75L499,133.25L499,126.25Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e4"><path d="M150,26L146.5,17L153.5,17Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e5"><path d="M512,241.25L503,244.75L503,237.75Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e6"><path d="M649,241.25L640,244.75L640,237.75Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e7"><path d="M800.5,129.75L791.5,133.25L791.5,126.25Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e8"><path d="M801,241.25L792,244.75L792,237.75Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e9"><path d="M849.5,326L846,317L853,317Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e10"><path d="M806,340.5L797,344L797,337Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e11"><path d="M934.5,340.5L925.5,344L925.5,337Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e12"><path d="M1131,55L1134.5,64L1127.5,64Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e13"><path d="M986.5,55L990,64L983,64Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e14"><path d="M1074.5,40.5L1065.5,44L1065.5,37Z" fill="#6c6c70"/></g>
+<g class="node" data-id="Send order"><title>Send order</title><path d="M118.5,26L181.5,26C189.508,26 196,32.492 196,40.5L196,40.5C196,48.508 189.508,55 181.5,55L118.5,55C110.492,55 104,48.508 104,40.5L104,40.5C104,32.492 110.492,26 118.5,26Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Check order"><title>Check order</title><rect x="232" y="115.25" width="95" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Complete?"><title>Complete?</title><path d="M414,102L465,129.75L414,157.5L363,129.75L414,102Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Ask for details"><title>Ask for details</title><rect x="508" y="115.25" width="105" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Credit check"><title>Credit check</title><rect x="512" y="226.75" width="97" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Approved?"><title>Approved?</title><path d="M700.75,213.5L752.5,241.25L700.75,269L649,241.25L700.75,213.5Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Reject order"><title>Reject order</title><path d="M815,115.25L884,115.25C892.008,115.25 898.5,121.742 898.5,129.75L898.5,129.75C898.5,137.758 892.008,144.25 884,144.25L815,144.25C806.992,144.25 800.5,137.758 800.5,129.75L800.5,129.75C800.5,121.742 806.992,115.25 815,115.25Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Send invoice"><title>Send invoice</title><rect x="801" y="226.75" width="97" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Pick goods"><title>Pick goods</title><rect x="806" y="326" width="87" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Stock list"><title>Stock list</title><path d="M667.75,326L743.9,326L733.75,355L657.6,355L667.75,326Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Pack and ship"><title>Pack and ship</title><rect x="934.5" y="326" width="104" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Receive goods"><title>Receive goods</title><path d="M1089,26L1173,26C1181.008,26 1187.5,32.492 1187.5,40.5L1187.5,40.5C1187.5,48.508 1181.008,55 1173,55L1089,55C1080.992,55 1074.5,48.508 1074.5,40.5L1074.5,40.5C1074.5,32.492 1080.992,26 1089,26Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Pay"><title>Pay</title><rect x="964" y="26" width="45" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="group-label" data-id="Customer" x="44" y="39.7" text-anchor="middle" fill="#1c1c1e">Customer</text>
+<text class="group-label" data-id="Sales" x="44" y="133.95" text-anchor="middle" fill="#1c1c1e">Sales</text>
+<text class="group-label" data-id="Finance" x="44" y="250.45" text-anchor="middle" fill="#1c1c1e">Finance</text>
+<text class="group-label" data-id="Warehouse" x="44" y="344.7" text-anchor="middle" fill="#1c1c1e">Warehouse</text>
+<text class="edge-label" data-id="e3" x="477.5" y="123.45" text-anchor="middle" fill="#1c1c1e">no</text>
+<text class="edge-label" data-id="e4" x="590.5" y="106.95" text-anchor="middle" fill="#1c1c1e">resubmit</text>
+<text class="edge-label" data-id="e5" x="429" y="174.2" text-anchor="middle" fill="#1c1c1e">yes</text>
+<text class="edge-label" data-id="e7" x="713.25" y="205.2" text-anchor="middle" fill="#1c1c1e">no</text>
+<text class="edge-label" data-id="e8" x="767.5" y="234.95" text-anchor="middle" fill="#1c1c1e">yes</text>
+<text class="edge-label" data-id="e9" x="715.75" y="285.7" text-anchor="middle" fill="#1c1c1e">yes</text>
+<text class="node-label" data-id="Send order" x="150" y="44.7" text-anchor="middle" fill="#1c1c1e">Send order</text>
+<text class="node-label" data-id="Check order" x="279.5" y="133.95" text-anchor="middle" fill="#1c1c1e">Check order</text>
+<text class="node-label" data-id="Complete?" x="414" y="133.95" text-anchor="middle" fill="#1c1c1e">Complete?</text>
+<text class="node-label" data-id="Ask for details" x="560.5" y="133.95" text-anchor="middle" fill="#1c1c1e">Ask for details</text>
+<text class="node-label" data-id="Credit check" x="560.5" y="245.45" text-anchor="middle" fill="#1c1c1e">Credit check</text>
+<text class="node-label" data-id="Approved?" x="700.75" y="245.45" text-anchor="middle" fill="#1c1c1e">Approved?</text>
+<text class="node-label" data-id="Reject order" x="849.5" y="133.95" text-anchor="middle" fill="#1c1c1e">Reject order</text>
+<text class="node-label" data-id="Send invoice" x="849.5" y="245.45" text-anchor="middle" fill="#1c1c1e">Send invoice</text>
+<text class="node-label" data-id="Pick goods" x="849.5" y="344.7" text-anchor="middle" fill="#1c1c1e">Pick goods</text>
+<text class="node-label" data-id="Stock list" x="700.75" y="344.7" text-anchor="middle" fill="#1c1c1e">Stock list</text>
+<text class="node-label" data-id="Pack and ship" x="986.5" y="344.7" text-anchor="middle" fill="#1c1c1e">Pack and ship</text>
+<text class="node-label" data-id="Receive goods" x="1131" y="44.7" text-anchor="middle" fill="#1c1c1e">Receive goods</text>
+<text class="node-label" data-id="Pay" x="986.5" y="44.7" text-anchor="middle" fill="#1c1c1e">Pay</text>
+</g>
+</svg>

@@ -6,7 +6,7 @@ Draws graphs and ordered trees from measured data, natively in SwiftUI, PDF and 
 
 | Product | Contents |
 | --- | --- |
-| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map, work breakdown), network layouts (circular, force, clustered, radial, ranked, process chain), SVG export, hit testing and keyboard navigation. No dependencies. |
+| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map, work breakdown), network layouts (circular, force, clustered, radial, ranked, process chain, swimlanes), SVG export, hit testing and keyboard navigation. No dependencies. |
 | **GraphGraphicsPDF** | Text measurement with Core Text, PDF and bitmaps |
 | **GraphGraphicsSwiftUI** | `GraphSceneView` and the interactive `GraphBrowser` with accessibility |
 | **GraphGraphicsGraphviz** | Automatic layout of graphs with [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) 0.3 or later. Needs the package trait `Graphviz`. |
@@ -36,10 +36,22 @@ Networks are placed without any dependency:
 let scene = try ClusteredNetworkLayout().layout(graph)   // a MeasuredGraph
 ```
 
+Processes run through the lanes of the people who do the work:
+
+![An order that passes customer, sales, finance and warehouse](Documentation/images/swimlane.svg)
+
+```swift
+let scene = try SwimlaneLayout().layout(graph)   // a MeasuredGraph whose groups are the lanes
+```
+
+A control flow with the usual shapes for start, decision and data needs no Graphviz either, if you say which rank a step is on:
+
+![A control flow with two decisions](Documentation/images/shaped-control-flow.svg)
+
 Control flows with ports, constraints and free ranks are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", .upToNextMinor(from: "0.2.0"), traits: ["Graphviz"])
+.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.3.0", traits: ["Graphviz"])
 ```
 
 ```swift

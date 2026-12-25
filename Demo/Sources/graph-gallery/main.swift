@@ -31,6 +31,8 @@ func images(in folder: URL) throws {
         ("radial-network", try RadialNetworkLayout().layout(read(RootedGraph.self, "radial-network"))),
         ("rank-constrained-network", try RankedNetworkLayout().layout(read(RankedGraph.self, "rank-constrained-network"))),
         ("process-chain", try ProcessChainLayout(stepsPerRow: 4).layout(read(MeasuredGraph.self, "process-chain"))),
+        ("shaped-control-flow", try RankedNetworkLayout().layout(read(RankedGraph.self, "shaped-control-flow"))),
+        ("swimlane", try SwimlaneLayout().layout(read(MeasuredGraph.self, "swimlane"))),
         ("control-flow", try GraphvizGraphLayout().layout(flow)),
         ("control-flow-groups", try GraphvizGraphLayout().layout(grouped)),
     ]
@@ -88,6 +90,9 @@ func measure() throws {
         let network = try MeasuredGraph(nodes: nodes, edges: edges)
         try time("force", count, samples: 5) { _ = try ForceNetworkLayout().layout(network) }
         try time("circular", count, samples: 5) { _ = try CircularNetworkLayout().layout(network) }
+        let lanes = try MeasuredGraph(nodes: nodes.enumerated().map { try .init(id: $1.id, label: "", width: $1.width, height: $1.height, group: .init("l\($0 % 5)")) },
+                                      groups: (0..<5).map { .init(id: .init("l\($0)")) }, edges: edges)
+        try time("swimlane", count, samples: 3) { _ = try SwimlaneLayout().layout(lanes) }
         // Long edges need a place on every rank they pass, so the largest network has too many of them.
         guard count < 1_000 else { continue }
         try time("ranked", count, samples: 5) {

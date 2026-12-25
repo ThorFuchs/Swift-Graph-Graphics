@@ -30,8 +30,18 @@ import Testing
         return [
             ("indented-tree", try IndentedTreeLayout().layout(tree)), ("tidy-tree", try TidyTreeLayout().layout(tree)),
             ("radial-node-tree", try RadialTreeLayout().layout(tree)), ("mindmap", try MindMapLayout().layout(tree)),
-            ("prepared-directed-network", try network()),
+            ("prepared-directed-network", try network()), ("swimlane", try swimlane()),
         ]
+    }
+
+    /// Every outline a node can have.
+    static func swimlane() throws -> GraphScene {
+        let nodes = try GraphNodeShape.allCases.enumerated().map { index, shape in
+            try text.node(id: .init(shape.rawValue), label: "Prüfung", group: index % 2 == 0 ? "a" : "b", shape: shape)
+        }
+        return try SwimlaneLayout().layout(MeasuredGraph(direction: .right, nodes: nodes, groups: [
+            .init(id: "a", label: text.measure("Büro")), .init(id: "b", label: text.measure("Lager")),
+        ], edges: zip(nodes, nodes.dropFirst()).map { .init(id: .init("to-" + $1.id.rawValue), source: .node($0.id), target: .node($1.id), label: text.measure("ja")) }))
     }
 
     static func network() throws -> GraphScene {
@@ -134,7 +144,7 @@ private struct Part {
         var parts: [Part] = []
         for (index, node) in scene.nodes.enumerated() where !node.value.label.isEmpty {
             var nodes = scene.nodes
-            nodes[index] = .init(try .init(id: node.id, label: "", width: node.value.width, height: node.value.height, group: node.value.group), origin: node.origin)
+            nodes[index] = .init(try .init(id: node.id, label: "", width: node.value.width, height: node.value.height, group: node.value.group, shape: node.value.shape), origin: node.origin)
             parts.append(.init(name: "label \(node.id)", frame: node.frame, without: try with(nodes: nodes)))
         }
         for (index, group) in scene.groups.enumerated() {

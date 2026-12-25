@@ -3,7 +3,16 @@
 ## Unreleased
 
 - `LabelLines` breaks long labels into lines, and `TidyTreeLayout.layout(_:fitting:_:)` turns a broad tree to the right when it would not fit.
+
+## 0.3.0
+
+- `SwimlaneLayout`: a process whose steps stand in the lanes of the people who do them, on every platform. Lines have right angles, run around the steps and never lie on each other.
+- `GraphNodeShape`: capsule, diamond and parallelogram for starts and ends, decisions and data, in SVG, PDF and SwiftUI and in the accessible description.
+- Control flows need no Graphviz: every network layout and the process chain end their lines at the outline of a node. Tree layouts reject other shapes than boxes. A click counts only inside the outline.
+- `GraphDrawing.Shape` has the new case `outline`, `GraphFeature` the case `nodeShapes` and `GraphIssue` the case `noLane`. A `switch` over all cases needs them.
 - The trait `VectorKit` needs Swift-VectorKit 0.4. Chinese and Japanese labels keep their weight, and combined emoji are drawn instead of boxes.
+
+Drawings with boxes do not change. [Profiles and limits](https://github.com/ThorFuchs/Swift-Graph-Graphics/blob/0.3.0/Documentation/Profiles.md). Depend on it with `from: "0.3.0"`. Before 1.0 a minor version may add cases to an enumeration, as this one does.
 
 ## 0.2.0
 

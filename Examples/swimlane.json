@@ -1,0 +1,240 @@
+{
+  "name": "Taking an order",
+  "direction": "right",
+  "units": "pt",
+  "nodes": [
+    {
+      "id": "Send order",
+      "label": "Send order",
+      "width": 92,
+      "height": 29,
+      "group": "Customer",
+      "shape": "capsule"
+    },
+    {
+      "id": "Check order",
+      "label": "Check order",
+      "width": 95,
+      "height": 29,
+      "group": "Sales"
+    },
+    {
+      "id": "Complete?",
+      "label": "Complete?",
+      "width": 102.0,
+      "height": 55.5,
+      "group": "Sales",
+      "shape": "diamond"
+    },
+    {
+      "id": "Ask for details",
+      "label": "Ask for details",
+      "width": 105,
+      "height": 29,
+      "group": "Sales"
+    },
+    {
+      "id": "Credit check",
+      "label": "Credit check",
+      "width": 97,
+      "height": 29,
+      "group": "Finance"
+    },
+    {
+      "id": "Approved?",
+      "label": "Approved?",
+      "width": 103.5,
+      "height": 55.5,
+      "group": "Finance",
+      "shape": "diamond"
+    },
+    {
+      "id": "Reject order",
+      "label": "Reject order",
+      "width": 98,
+      "height": 29,
+      "group": "Sales",
+      "shape": "capsule"
+    },
+    {
+      "id": "Send invoice",
+      "label": "Send invoice",
+      "width": 97,
+      "height": 29,
+      "group": "Finance"
+    },
+    {
+      "id": "Pick goods",
+      "label": "Pick goods",
+      "width": 87,
+      "height": 29,
+      "group": "Warehouse"
+    },
+    {
+      "id": "Stock list",
+      "label": "Stock list",
+      "width": 86.3,
+      "height": 29,
+      "group": "Warehouse",
+      "shape": "parallelogram"
+    },
+    {
+      "id": "Pack and ship",
+      "label": "Pack and ship",
+      "width": 104,
+      "height": 29,
+      "group": "Warehouse"
+    },
+    {
+      "id": "Receive goods",
+      "label": "Receive goods",
+      "width": 113,
+      "height": 29,
+      "group": "Customer",
+      "shape": "capsule"
+    },
+    {
+      "id": "Pay",
+      "label": "Pay",
+      "width": 45,
+      "height": 29,
+      "group": "Customer"
+    }
+  ],
+  "groups": [
+    {
+      "id": "Customer",
+      "label": {
+        "text": "Customer",
+        "width": 56,
+        "height": 15
+      }
+    },
+    {
+      "id": "Sales",
+      "label": {
+        "text": "Sales",
+        "width": 31,
+        "height": 15
+      }
+    },
+    {
+      "id": "Finance",
+      "label": {
+        "text": "Finance",
+        "width": 45,
+        "height": 15
+      }
+    },
+    {
+      "id": "Warehouse",
+      "label": {
+        "text": "Warehouse",
+        "width": 64,
+        "height": 15
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "Send order",
+      "target": "Check order"
+    },
+    {
+      "id": "e2",
+      "source": "Check order",
+      "target": "Complete?"
+    },
+    {
+      "id": "e3",
+      "source": "Complete?",
+      "target": "Ask for details",
+      "label": {
+        "text": "no",
+        "width": 15,
+        "height": 15
+      }
+    },
+    {
+      "id": "e4",
+      "source": "Ask for details",
+      "target": "Send order",
+      "label": {
+        "text": "resubmit",
+        "width": 50,
+        "height": 15
+      }
+    },
+    {
+      "id": "e5",
+      "source": "Complete?",
+      "target": "Credit check",
+      "label": {
+        "text": "yes",
+        "width": 20,
+        "height": 15
+      }
+    },
+    {
+      "id": "e6",
+      "source": "Credit check",
+      "target": "Approved?"
+    },
+    {
+      "id": "e7",
+      "source": "Approved?",
+      "target": "Reject order",
+      "label": {
+        "text": "no",
+        "width": 15,
+        "height": 15
+      }
+    },
+    {
+      "id": "e8",
+      "source": "Approved?",
+      "target": "Send invoice",
+      "label": {
+        "text": "yes",
+        "width": 20,
+        "height": 15
+      }
+    },
+    {
+      "id": "e9",
+      "source": "Approved?",
+      "target": "Pick goods",
+      "label": {
+        "text": "yes",
+        "width": 20,
+        "height": 15
+      }
+    },
+    {
+      "id": "e10",
+      "source": "Stock list",
+      "target": "Pick goods"
+    },
+    {
+      "id": "e11",
+      "source": "Pick goods",
+      "target": "Pack and ship"
+    },
+    {
+      "id": "e12",
+      "source": "Pack and ship",
+      "target": "Receive goods"
+    },
+    {
+      "id": "e13",
+      "source": "Send invoice",
+      "target": "Pay"
+    },
+    {
+      "id": "e14",
+      "source": "Pay",
+      "target": "Receive goods"
+    }
+  ]
+}
