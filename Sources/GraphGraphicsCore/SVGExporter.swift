@@ -54,6 +54,10 @@ public struct SVGExporter: Sendable {
             out += "<g class=\"\(part)\" data-id=\"\(escape(id))\">"
             if let name = names[item.element], !name.isEmpty, !isMarker(item.shape), part != "symbol" { out += "<title>\(escape(name))</title>" }
             switch item.shape {
+            case .outline(let section):
+                let width = style.borderWidth(item.role)
+                out += "<path d=\"\(path(section))Z\"\(paint("fill", style.nodeFill))"
+                    + (width > 0 ? "\(paint("stroke", style.nodeStroke)) stroke-width=\"\(number(width))\"/>" : "/>")
             case .box(let frame):
                 let fill = item.role == .group ? style.groupFill : style.nodeFill
                 let stroke = item.role == .group ? style.groupStroke : style.nodeStroke

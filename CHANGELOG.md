@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `SwimlaneLayout`: a process whose steps stand in the lanes of the people who do them, on every platform. Lines have right angles, run around the steps and never lie on each other.
+- `GraphNodeShape`: capsule, diamond and parallelogram for starts and ends, decisions and data, in SVG, PDF and SwiftUI and in the accessible description.
+- `GraphDrawing.Shape` has the new case `outline`, `GraphFeature` the case `nodeShapes` and `GraphIssue` the case `noLane`. A `switch` over all cases needs them.
 - The trait `VectorKit` needs Swift-VectorKit 0.4. Chinese and Japanese labels keep their weight, and combined emoji are drawn instead of boxes.
 
 ## 0.2.0

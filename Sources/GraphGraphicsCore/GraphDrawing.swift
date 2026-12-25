@@ -9,6 +9,8 @@ public struct GraphDrawing: Sendable {
 
     public enum Shape: Hashable, Sendable {
         case box(GraphRect)
+        /// A closed outline, filled and stroked like a box.
+        case outline(GraphSection)
         /// Stroked. An edge ends where an arrowhead begins. With the role `node` it is part of a symbol.
         case route(GraphSection)
         /// A filled triangle: tip, then both corners of its base.
@@ -44,7 +46,7 @@ public struct GraphDrawing: Sendable {
             }
             if let label = edge.label { labels.append(.init(element: id, role: .edge, shape: .text(label.text, label.frame, .center))) }
         }
-        let boxes = scene.nodes.map { Item(element: .node($0.id), role: .node, shape: .box($0.frame)) }
+        let boxes = scene.nodes.map { Item(element: .node($0.id), role: .node, shape: $0.value.shape.outline(in: $0.frame).map { .outline($0) } ?? .box($0.frame)) }
         var symbols: [Item] = []
         for node in scene.nodes {
             var frame = node.frame, alignment = style.nodeAlignment
