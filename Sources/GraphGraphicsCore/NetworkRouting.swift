@@ -17,17 +17,17 @@ struct NetworkRouter {
     static let clearance = 5.0
     private static let parallelGap = 16.0
 
-    let frames: [GraphElementID: GraphRect]
+    private let outlines: [GraphElementID: NodeOutline]
     /// The boxes that lines go around.
     private let obstacles: [(id: GraphElementID, frame: GraphRect)]
     /// Bows turn toward this point when both sides are free.
     let center: GraphPoint
 
     init(nodes: [GraphScene.Node], groups: [GraphScene.Group] = [], center: GraphPoint? = nil) {
-        var frames: [GraphElementID: GraphRect] = [:]
-        for node in nodes { frames[.node(node.id)] = node.frame }
-        for group in groups { frames[.group(group.id)] = group.frame }
-        self.frames = frames
+        var outlines: [GraphElementID: NodeOutline] = [:]
+        for node in nodes { outlines[.node(node.id)] = node.outline }
+        for group in groups { outlines[.group(group.id)] = .init(frame: group.frame) }
+        self.outlines = outlines
         // A group's title is an obstacle, its box isn't.
         obstacles = nodes.map { (.node($0.id), $0.frame) } + groups.compactMap { group in group.label.map { (.group(group.id), $0.frame) } }
         if let center {
@@ -54,7 +54,7 @@ struct NetworkRouter {
         for (first, edge) in edges.enumerated() where !edge.isConstraint && prepared[first] == nil {
             let a = edge.source.element, b = edge.target.element
             let pair = a.description <= b.description ? Pair(a: a, b: b) : Pair(a: b, b: a)
-            guard let members = together[pair], members.first == first, let start = frames[pair.a], let end = frames[pair.b] else { continue }
+            guard let members = together[pair], members.first == first, let start = outlines[pair.a], let end = outlines[pair.b] else { continue }
             if pair.a == pair.b {
                 let side = freeSide(of: start, id: pair.a)
                 for (position, index) in members.enumerated() { sections[index] = loop(on: start, side: side, position: position) }
@@ -84,8 +84,9 @@ struct NetworkRouter {
 
     // MARK: Lines
 
-    private func curve(from a: GraphRect, to b: GraphRect, ids: Set<GraphElementID>, base: Double,
+    private func curve(from first: NodeOutline, to second: NodeOutline, ids: Set<GraphElementID>, base: Double,
                        used: [Double]) -> (section: GraphSection, bow: Double, hits: Int)? {
+        let a = first.frame, b = second.frame
         let distance = a.center.distance(to: b.center)
         guard distance > 1e-6 else { return nil }
         // Positive bows go to the left of the way from a to b in a drawing with y down.
@@ -103,7 +104,7 @@ struct NetworkRouter {
         let near = obstacles.filter { !ids.contains($0.id) }.map { $0.frame.insetBy(-Self.clearance) }
         var best: (section: GraphSection, bow: Double, hits: Int)?
         for bow in bows where used.allSatisfy({ abs($0 - bow) >= Self.parallelGap * 0.75 }) {
-            guard let section = Self.section(from: a, to: b, bow: bow, normal: (nx, ny)) else { continue }
+            guard let section = Self.section(from: first, to: second, bow: bow, normal: (nx, ny)) else { continue }
             let hits = Self.hits(section, near)
             if hits < best?.hits ?? .max { best = (section, bow, hits) }
             if hits == 0 { break }
@@ -111,9 +112,9 @@ struct NetworkRouter {
         return best
     }
 
-    /// A line or a symmetric curve between two centers, cut at both boxes. `bow` is its height in the middle.
-    private static func section(from a: GraphRect, to b: GraphRect, bow: Double, normal: (x: Double, y: Double)) -> GraphSection? {
-        let p = a.center, q = b.center
+    /// A line or a symmetric curve between two centers, cut at both outlines. `bow` is its height in the middle.
+    private static func section(from a: NodeOutline, to b: NodeOutline, bow: Double, normal: (x: Double, y: Double)) -> GraphSection? {
+        let p = a.frame.center, q = b.frame.center
         if abs(bow) < 0.01 {
             guard let start = a.exit(toward: q), let end = b.exit(toward: p), !a.contains(q), !b.contains(p),
                   (end.x - start.x) * (q.x - p.x) + (end.y - start.y) * (q.y - p.y) > 1e-6 else { return nil }
@@ -139,16 +140,18 @@ struct NetworkRouter {
 
     // MARK: Loops
 
-    private func freeSide(of frame: GraphRect, id: GraphElementID) -> GraphSide {
+    private func freeSide(of outline: NodeOutline, id: GraphElementID) -> GraphSide {
+        let frame = outline.frame
         let sides: [GraphSide] = frame.center.y <= center.y ? [.top, .right, .left, .bottom] : [.bottom, .right, .left, .top]
         let others = obstacles.filter { $0.id != id }.map(\.frame)
         return sides.min { a, b in
-            func hits(_ side: GraphSide) -> Int { Self.hits(loop(on: frame, side: side, position: 0), others) }
+            func hits(_ side: GraphSide) -> Int { Self.hits(loop(on: outline, side: side, position: 0), others) }
             return hits(a) < hits(b)
         } ?? .top
     }
 
-    private func loop(on frame: GraphRect, side: GraphSide, position: Int) -> GraphSection {
+    private func loop(on outline: NodeOutline, side: GraphSide, position: Int) -> GraphSection {
+        let frame = outline.frame
         let across = side == .top || side == .bottom ? frame.width : frame.height
         let half = min(across * 0.3, 14 + Double(position) * 6), height = 34 + Double(position) * 16
         let sign = side == .top || side == .left ? -1.0 : 1.0
@@ -159,7 +162,8 @@ struct NetworkRouter {
             case .left, .right: .init(x: (sign < 0 ? frame.x : frame.maxX) + sign * out, y: frame.center.y + along)
             }
         }
-        return .init(start: point(-half, 0), segments: [.cubic(point(-half * 1.6, height), point(half * 1.6, height), to: point(half, 0))])
+        let start = outline.border(behind: point(-half, 0), side: side), end = outline.border(behind: point(half, 0), side: side)
+        return .init(start: start, segments: [.cubic(point(-half * 1.6, height), point(half * 1.6, height), to: end)])
     }
 
     // MARK: Labels
@@ -221,7 +225,7 @@ private struct Cubic {
     func part(_ from: Double, _ to: Double) -> Cubic { split(to).0.split(from / to).1 }
 
     /// Where the curve last leaves the box around its start, or first enters the box around its end.
-    func crossing(of box: GraphRect, leaving: Bool) -> Double? {
+    func crossing(of box: NodeOutline, leaving: Bool) -> Double? {
         let steps = 64
         func inside(_ t: Double) -> Bool { box.contains(split(t).0.d) }
         let order = leaving ? Array(stride(from: steps - 1, through: 1, by: -1)) : Array(1..<steps)

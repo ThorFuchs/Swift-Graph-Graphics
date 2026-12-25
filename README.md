@@ -36,6 +36,10 @@ Networks are placed without any dependency:
 let scene = try ClusteredNetworkLayout().layout(graph)   // a MeasuredGraph
 ```
 
+A control flow with the usual shapes for start, decision and data needs no Graphviz either, if you say which rank a step is on:
+
+![A control flow with two decisions](Documentation/images/shaped-control-flow.svg)
+
 Control flows with ports, constraints and free ranks are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
 
 ```swift

@@ -1,6 +1,6 @@
 # Supported profiles
 
-Fourteen profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
+Fifteen profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
 
 | Profile | Input and its checks | Placement | Routing | Example |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ Fourteen profiles are ready for use. Each one is chosen explicitly; no provider 
 | `network-topology` | same, with a `symbol` for each device | `ClusteredNetworkLayout` | around boxes | [JSON](../Examples/network-topology.json), [image](images/network-topology.svg) |
 | `radial-network` | `RootedGraph`: every node reaches the root | `RadialNetworkLayout`, a ring for each distance | around boxes | [JSON](../Examples/radial-network.json), [image](images/radial-network.svg) |
 | `rank-constrained-network` | `RankedGraph`: every node on one rank | `RankedNetworkLayout`, four directions | between the nodes of each rank | [JSON](../Examples/rank-constrained-network.json), [image](images/rank-constrained-network.svg) |
+| `shaped-control-flow` | same, with a `shape` for each step | `RankedNetworkLayout`, four directions | between the nodes of each rank | [JSON](../Examples/shaped-control-flow.json), [image](images/shaped-control-flow.svg) |
 | `process-chain` | `MeasuredGraph`: one start, no branch, no cycle | `ProcessChainLayout`, in one line or in rows | straight | [JSON](../Examples/process-chain.json), [image](images/process-chain.svg) |
 | `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)` with the trait `Graphviz` | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg) |
 
@@ -55,6 +56,8 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - A network has at most 1,000 nodes, because the work grows with the square of their number. The process chain and the work breakdown take 5,000. The force layout takes 0.1 s for 200 nodes and 3 s for 1,000, measured like the [placement times](#placement-times). A ranked network with many edges across many ranks can reach its limit of 20,000 passing places earlier; both throw `GraphIssue.tooLarge`.
 
 `GraphSymbol` puts a small icon before the label of a node: cloud, router, switch, firewall, access point, load balancer, server, database, storage, computer, phone or printer. `GraphText.node(…, symbol:)` makes room for it. VoiceOver reads the kind of device, with names from `GraphVocabulary`.
+
+`GraphNodeShape` gives a step the usual outline of a flowchart: `box`, `terminal` (start or end), `decision` or `data`. Lines end at the outline. `GraphText.node(…, shape:)` makes the node large enough for its label; without Core Text, `GraphNodeShape.size(fitting:_:)` does. VoiceOver reads the role. The ranks come from the caller, also for a flow that runs back. Tree layouts and Graphviz reject shapes other than boxes.
 
 `WorkBreakdownLayout.codes(for:)` returns the codes 1, 1.1, 1.1.1 and so on. Put them into the labels before measuring.
 

@@ -9,6 +9,8 @@ public struct GraphDrawing: Sendable {
 
     public enum Shape: Hashable, Sendable {
         case box(GraphRect)
+        /// A closed border, filled and stroked like a box: a node with another ``GraphNodeShape``.
+        case outline(GraphSection)
         /// Stroked. An edge ends where an arrowhead begins. With the role `node` it is part of a symbol.
         case route(GraphSection)
         /// A filled triangle: tip, then both corners of its base.
@@ -44,14 +46,15 @@ public struct GraphDrawing: Sendable {
             }
             if let label = edge.label { labels.append(.init(element: id, role: .edge, shape: .text(label.text, label.frame, .center))) }
         }
-        let boxes = scene.nodes.map { Item(element: .node($0.id), role: .node, shape: .box($0.frame)) }
+        let boxes = scene.nodes.map { Item(element: .node($0.id), role: .node, shape: $0.outline.path.map(Shape.outline) ?? .box($0.frame)) }
         var symbols: [Item] = []
         for node in scene.nodes {
-            var frame = node.frame, alignment = style.nodeAlignment
+            // Lines of text start at the side of a box. Other shapes have no straight side to start at.
+            var frame = node.frame, alignment = node.value.shape == .box ? style.nodeAlignment : .center
             if let symbol = node.value.symbol {
                 // Icon and label share the padding, and the label starts right after the icon.
                 let size = min(GraphSymbol.size, frame.height, frame.width)
-                let inset = node.value.label.isEmpty ? (frame.width - size) / 2 : min(style.nodePadding, max(0, frame.width - size) / 2)
+                let inset = node.value.label.isEmpty ? (frame.width - size) / 2 : min(style.nodePadding + node.outline.inset(height: size), max(0, frame.width - size) / 2)
                 let origin = GraphPoint(x: frame.x + inset, y: frame.center.y - size / 2)
                 symbols += symbol.strokes.map { .init(element: .node(node.id), role: .node, shape: .route($0.scaled(by: size, origin: origin))) }
                 let used = inset + size + GraphSymbol.spacing

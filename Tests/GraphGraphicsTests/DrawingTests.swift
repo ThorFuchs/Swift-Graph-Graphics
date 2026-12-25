@@ -20,6 +20,7 @@ import Testing
         let kinds = drawing.items.map { item in
             switch item.shape {
             case .box: "box \(item.element)"
+            case .outline: "outline \(item.element)"
             case .route: "route"
             case .marker: "marker"
             case .text(let text, _, _): text

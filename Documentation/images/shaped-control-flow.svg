@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="331.5" height="502" viewBox="-8 -8 331.5 502" role="img">
+<title>shaped-control-flow</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="e1"><path d="M196,29L196,72" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e2"><path d="M196,110L196,153" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e3"><title>yes</title><path d="M182,210.583C182,239.059 122.585,242.521 108.138,260.565" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e4"><title>no</title><path d="M196,217C196,243 234.5,243 234.5,269L234.5,273" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e5"><path d="M248.5,282L248.5,269C248.5,245.639 217.42,243.268 211.11,219.515" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e6"><title>yes</title><path d="M91,314C91,345.515 45.02,349.441 33.562,367.372" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e7"><title>no</title><path d="M105,324C105,346.638 127.743,349.565 133.625,367.106" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e8"><path d="M149,376C149,352.364 124.207,350.215 119.699,322.973" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e9"><path d="M31,405L31,448" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e1"><path d="M196,81L192.5,72L199.5,72Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e2"><path d="M196,162L192.5,153L199.5,153Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e3"><path d="M105,269L104.857,259.344L111.418,261.785Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e4"><path d="M234.5,282L231,273L238,273Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e5"><path d="M210,210.583L214.583,219.083L207.636,219.946Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e6"><path d="M31,376L30.207,366.376L36.917,368.369Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e7"><path d="M135,376L130.166,367.64L137.084,366.571Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e8"><path d="M119,314L123.188,322.701L116.209,323.245Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e9"><path d="M31,457L27.5,448L34.5,448Z" fill="#6c6c70"/></g>
+<g class="node" data-id="start"><title>Order arrives</title><path d="M151,0L241,0C249.008,0 255.5,6.492 255.5,14.5L255.5,14.5C255.5,22.508 249.008,29 241,29L151,29C142.992,29 136.5,22.508 136.5,14.5L136.5,14.5C136.5,6.492 142.992,0 151,0Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25" stroke-linejoin="round"/></g>
+<g class="node" data-id="read"><title>Order data</title><path d="M158.5,81L248,81L233.5,110L144,110L158.5,81Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25" stroke-linejoin="round"/></g>
+<g class="node" data-id="stock"><title>In stock?</title><path d="M196,162L256,189.5L196,217L136,189.5L196,162Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25" stroke-linejoin="round"/></g>
+<g class="node" data-id="order"><title>Order from supplier</title><rect x="167.5" y="282" width="148" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="paid"><title>Paid?</title><path d="M105,269L143.5,296.5L105,324L66.5,296.5L105,269Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25" stroke-linejoin="round"/></g>
+<g class="node" data-id="remind"><title>Send a reminder</title><rect x="81" y="376" width="122" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ship"><title>Ship</title><rect x="5" y="376" width="52" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="end"><title>Done</title><path d="M14.5,457L47.5,457C55.508,457 62,463.492 62,471.5L62,471.5C62,479.508 55.508,486 47.5,486L14.5,486C6.492,486 0,479.508 0,471.5L0,471.5C0,463.492 6.492,457 14.5,457Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25" stroke-linejoin="round"/></g>
+<text class="edge-label" data-id="e3" x="139.87" y="231.991" text-anchor="middle" fill="#1c1c1e">yes</text>
+<text class="edge-label" data-id="e4" x="212.325" y="262.411" text-anchor="middle" fill="#1c1c1e">no</text>
+<text class="edge-label" data-id="e6" x="56.308" y="337.834" text-anchor="middle" fill="#1c1c1e">yes</text>
+<text class="edge-label" data-id="e7" x="110.657" y="364.963" text-anchor="middle" fill="#1c1c1e">no</text>
+<text class="node-label" data-id="start" x="196" y="18.7" text-anchor="middle" fill="#1c1c1e">Order arrives</text>
+<text class="node-label" data-id="read" x="196" y="99.7" text-anchor="middle" fill="#1c1c1e">Order data</text>
+<text class="node-label" data-id="stock" x="196" y="193.7" text-anchor="middle" fill="#1c1c1e">In stock?</text>
+<text class="node-label" data-id="order" x="241.5" y="300.7" text-anchor="middle" fill="#1c1c1e">Order from supplier</text>
+<text class="node-label" data-id="paid" x="105" y="300.7" text-anchor="middle" fill="#1c1c1e">Paid?</text>
+<text class="node-label" data-id="remind" x="142" y="394.7" text-anchor="middle" fill="#1c1c1e">Send a reminder</text>
+<text class="node-label" data-id="ship" x="31" y="394.7" text-anchor="middle" fill="#1c1c1e">Ship</text>
+<text class="node-label" data-id="end" x="31" y="475.7" text-anchor="middle" fill="#1c1c1e">Done</text>
+</g>
+</svg>

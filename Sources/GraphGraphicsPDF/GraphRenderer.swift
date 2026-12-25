@@ -42,6 +42,14 @@ public struct GraphRenderer: Sendable {
                 let width = style.borderWidth(item.role, selected: selected)
                 context.setLineWidth(width)
                 context.drawPath(using: width > 0 ? .fillStroke : .fill)
+            case .outline(let border):
+                context.addPath(border.cgPath)
+                context.closePath()
+                context.setFillColor(style.nodeFill.cgColor)
+                context.setStrokeColor((selected ? style.selection : style.nodeStroke).cgColor)
+                let width = style.borderWidth(item.role, selected: selected)
+                context.setLineWidth(width)
+                context.drawPath(using: width > 0 ? .fillStroke : .fill)
             case .route(let section):
                 let symbol = item.role == .node
                 if symbol { context.setLineWidth(min(style.lineWidth, 1.1)) }

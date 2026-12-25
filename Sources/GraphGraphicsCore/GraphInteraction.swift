@@ -83,7 +83,7 @@ public struct GraphInteraction: Sendable {
     /// The topmost element at a scene point: a node, an edge label, the nearest route within
     /// `tolerance`, then the innermost group. Divide a tolerance in view points by the viewport's scale.
     public func element(at point: GraphPoint, tolerance: Double = 6) -> GraphElementID? {
-        if let node = scene.nodes.last(where: { $0.frame.contains(point) }) { return .node(node.id) }
+        if let node = scene.nodes.last(where: { $0.outline.contains(point) }) { return .node(node.id) }
         if let edge = scene.edges.last(where: { !$0.isConstraint && $0.label?.frame.contains(point) == true }) { return .edge(edge.id) }
         var best: (edge: Int, distance: Double)?
         for route in routes where route.bounds.insetBy(-tolerance).contains(point) {
@@ -162,9 +162,11 @@ public struct GraphVocabulary: Hashable, Sendable {
     public var select, open: String
     /// Names of the icons. A kind without a name is announced by its identifier.
     public var symbols: [GraphSymbol: String]
+    /// Names of the roles that a node shows by its shape. A box needs none.
+    public var shapes: [GraphNodeShape: String]
 
     public init(connectsTo: String, inGroup: String, group: String, to: String, noRoute: String, select: String = "Select", open: String = "Open",
-                symbols: [GraphSymbol: String] = [:]) {
+                symbols: [GraphSymbol: String] = [:], shapes: [GraphNodeShape: String] = [:]) {
         self.connectsTo = connectsTo
         self.inGroup = inGroup
         self.group = group
@@ -173,17 +175,18 @@ public struct GraphVocabulary: Hashable, Sendable {
         self.select = select
         self.open = open
         self.symbols = symbols
+        self.shapes = shapes
     }
 
     public static let english = GraphVocabulary(connectsTo: "Connects to", inGroup: "In group", group: "Group", to: "to", noRoute: "Not drawn", symbols: [
         .cloud: "Cloud", .router: "Router", .networkSwitch: "Switch", .firewall: "Firewall", .accessPoint: "Access point", .loadBalancer: "Load balancer",
         .server: "Server", .database: "Database", .storage: "Storage", .computer: "Computer", .phone: "Phone", .printer: "Printer",
-    ])
+    ], shapes: [.terminal: "Start or end", .decision: "Decision", .data: "Data"])
     public static let german = GraphVocabulary(connectsTo: "Verbunden mit", inGroup: "In Gruppe", group: "Gruppe", to: "nach", noRoute: "Nicht gezeichnet",
                                                select: "Auswählen", open: "Öffnen", symbols: [
         .cloud: "Cloud", .router: "Router", .networkSwitch: "Switch", .firewall: "Firewall", .accessPoint: "Access Point", .loadBalancer: "Lastverteiler",
         .server: "Server", .database: "Datenbank", .storage: "Speicher", .computer: "Computer", .phone: "Telefon", .printer: "Drucker",
-    ])
+    ], shapes: [.terminal: "Start oder Ende", .decision: "Entscheidung", .data: "Daten"])
 }
 
 extension GraphInteraction {
@@ -205,9 +208,10 @@ extension GraphInteraction {
         }
         let nodes = scene.nodes.map { node in
             let group = node.value.group.map { ["\(words.inGroup) \(groupNames[$0] ?? $0.rawValue)"] } ?? []
+            let shape = node.value.shape == .box ? [] : [words.shapes[node.value.shape] ?? node.value.shape.rawValue]
             let symbol = node.value.symbol.map { [words.symbols[$0] ?? $0.rawValue] } ?? []
             return GraphAccessibilityElement(id: .node(node.id), label: name(.node(node.id)),
-                                             value: (symbol + group + connections(.node(node.id))).joined(separator: ". "), frame: node.frame)
+                                             value: (shape + symbol + group + connections(.node(node.id))).joined(separator: ". "), frame: node.frame)
         }
         let edges = scene.edges.filter { !$0.isConstraint }.map { edge in
             let ends = "\(name(edge.source)) \(words.to) \(name(edge.target))"

@@ -20,18 +20,37 @@ private func randomNetwork(_ count: Int, extra: Int, seed: UInt64, labels: Bool 
 }
 
 /// Lines that end away from their boxes, and lines through other boxes that nobody reported.
+/// Written out again, so that a wrong outline in the package can't hide itself.
+private func contains(_ p: GraphPoint, _ box: GraphRect, _ shape: GraphNodeShape) -> Bool {
+    guard box.contains(p) else { return false }
+    let dx = abs(p.x - box.center.x), dy = abs(p.y - box.center.y)
+    switch shape {
+    case .box: return true
+    case .decision: return dx / box.width + dy / box.height <= 0.5
+    case .terminal:
+        let r = box.height / 2, out = dx - (box.width / 2 - r)
+        return out <= 0 || out * out + dy * dy <= r * r
+    case .data:
+        let slant = min(box.height / 2, box.width / 4), shift = slant * (box.maxY - p.y) / box.height
+        return p.x >= box.x + shift && p.x <= box.maxX - slant + shift
+    }
+}
+
 private func badRoutes(_ scene: GraphScene) -> [String] {
     var frames: [GraphElementID: GraphRect] = [:]
-    for node in scene.nodes { frames[.node(node.id)] = node.frame }
+    var shapes: [GraphElementID: GraphNodeShape] = [:]
+    for node in scene.nodes { (frames[.node(node.id)], shapes[.node(node.id)]) = (node.frame, node.value.shape) }
     for group in scene.groups { frames[.group(group.id)] = group.frame }
     let reported = Set(scene.diagnostics.compactMap(\.element))
     var result: [String] = []
     for edge in scene.edges {
         guard let section = edge.sections.first, let a = frames[edge.source.element], let b = frames[edge.target.element] else { continue }
-        func onBorder(_ p: GraphPoint, _ box: GraphRect) -> Bool {
-            box.insetBy(-0.01).contains(p) && !box.insetBy(0.01).contains(p)
+        func onBorder(_ p: GraphPoint, _ box: GraphRect, _ shape: GraphNodeShape?) -> Bool {
+            // The border of a shape lies between a slightly smaller and a slightly larger one.
+            func holds(_ distance: Double) -> Bool { contains(p, box.insetBy(distance), shape ?? .box) }
+            return holds(-0.05) && !holds(0.05)
         }
-        if !onBorder(section.start, a) || !onBorder(section.end, b) { result.append("\(edge.id) ends beside its box") }
+        if !onBorder(section.start, a, shapes[edge.source.element]) || !onBorder(section.end, b, shapes[edge.target.element]) { result.append("\(edge.id) ends beside its box") }
         let points = section.flattened(steps: 60)
         for node in scene.nodes where edge.source.nodeID != node.id && edge.target.nodeID != node.id && !reported.contains("edge \(edge.id)") {
             if points.contains(where: { node.frame.insetBy(0.5).contains($0) }) { result.append("\(edge.id) crosses \(node.id)") }
@@ -242,6 +261,71 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
         }
     }
 
+    /// The same networks with every shape: lines still end at a border, and labels keep their place.
+    @Test(arguments: GraphDirection.allCases) func linesEndAtTheOutline(direction: GraphDirection) throws {
+        for seed in 0..<8 as Range<UInt64> {
+            let random = try randomNetwork(24, extra: 14, seed: seed, labels: true)
+            let nodes = try random.nodes.enumerated().map { index, node in
+                let shape = GraphNodeShape.allCases[(index + Int(seed)) % 4], size = shape.size(fitting: node.width, 15)
+                return try MeasuredNode(id: node.id, label: node.label, width: size.width, height: size.height, shape: shape)
+            }
+            let graph = try MeasuredGraph(direction: direction, nodes: nodes, edges: random.edges)
+            let ranks = (0..<6).map { rank in nodes.enumerated().filter { ($0.offset * 7 + Int(seed)) % 6 == rank }.map(\.element.id) }
+            var scenes = [try RankedNetworkLayout().layout(.init(graph, ranks: ranks))]
+            if direction == .down { scenes += try [ForceNetworkLayout().layout(graph), CircularNetworkLayout().layout(graph)] }
+            for scene in scenes {
+                #expect(overlaps(scene).isEmpty)
+                #expect(badRoutes(scene).isEmpty, "\(badRoutes(scene))")
+            }
+        }
+    }
+
+    @Test func shapesHoldTheirText() throws {
+        for shape in GraphNodeShape.allCases {
+            for (width, height) in [(8.0, 15.0), (60, 15), (300, 15), (40, 60)] {
+                let size = shape.size(fitting: width, height), box = GraphRect(x: 10, y: 20, width: size.width, height: size.height)
+                for (x, y) in [(-1.0, -1.0), (1, -1), (1, 1), (-1, 1)] {
+                    #expect(contains(.init(x: box.center.x + x * width / 2, y: box.center.y + y * height / 2), box, shape), "\(shape) \(width)")
+                }
+            }
+        }
+    }
+
+    @Test func shapesAreDrawnReadAndAnnounced() throws {
+        let decoded = try JSONDecoder().decode(MeasuredNode.self, from: Data(#"{"id": "a", "label": "A", "width": 90, "height": 50, "shape": "decision"}"#.utf8))
+        #expect(decoded.shape == .decision)
+        #expect(try JSONDecoder().decode(MeasuredNode.self, from: JSONEncoder().encode(decoded)) == decoded)
+        #expect(try !String(decoding: JSONEncoder().encode(node("b")), as: UTF8.self).contains("shape"), "boxes are written as before")
+        for shape in GraphNodeShape.allCases {
+            let scene = try GraphScene(nodes: [.init(.init(id: "a", label: "Name", width: 120, height: 48, symbol: .database, shape: shape), origin: .init(x: 5, y: 5))], edges: [])
+            let frame = scene.nodes[0].frame, interaction = GraphInteraction(scene), items = GraphDrawing(scene, style: .light).items
+            #expect(interaction.element(at: frame.center) == .node("a"))
+            #expect(interaction.element(at: .init(x: frame.x + 1, y: frame.y + 1)) == (shape == .box ? .node("a") : nil))
+            let borders = items.compactMap { item in if case .outline(let section) = item.shape { section } else { nil } }
+            #expect(borders.count == (shape == .box ? 0 : 1))
+            for border in borders {
+                #expect(border.start == border.end)
+                #expect(border.flattened().allSatisfy { contains($0, frame.insetBy(-0.1), shape) && !contains($0, frame.insetBy(0.1), shape) })
+            }
+            // The icon stays inside, whatever the outline.
+            let strokes = items.compactMap { item in if case .route(let section) = item.shape { section } else { nil } }
+            #expect(strokes.flatMap { $0.flattened() }.allSatisfy { contains($0, frame, shape) })
+            for words in [GraphVocabulary.english, .german] {
+                #expect((words.shapes[shape] == nil) == (shape == .box))
+                #expect(interaction.accessibilityElements(words)[0].value.hasPrefix(words.shapes[shape] ?? words.symbols[.database]!))
+            }
+        }
+    }
+
+    @Test func treesHaveOnlyBoxes() throws {
+        let step = try MeasuredNode(id: "a", label: "A", width: 80, height: 40, shape: .decision)
+        #expect(throws: GraphIssue.unsupported(.nodeShapes, provider: "tree", element: .node("a"))) { _ = try TidyTreeLayout().layout([.init(step)]) }
+        let graph = try MeasuredGraph(nodes: [step, node("b")], edges: [.init(id: "e", source: .node("a"), target: .node("b"))])
+        for scene in try [RadialNetworkLayout().layout(.init(graph, root: "a")), ProcessChainLayout().layout(graph), ClusteredNetworkLayout().layout(graph)] {
+            #expect(scene.nodes.map(\.value.shape) == [.decision, .box] && badRoutes(scene).isEmpty)
+        }
+    }
+
     @Test func largeNetworksAreRejected() throws {
         let graph = try MeasuredGraph(nodes: (0...1_000).map { try node("n\($0)") }, edges: [])
         #expect(throws: GraphIssue.tooLarge) { _ = try ForceNetworkLayout().layout(graph) }
@@ -256,6 +340,7 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
             ("network-topology", ClusteredNetworkLayout().layout(read("network-topology"))),
             ("radial-network", RadialNetworkLayout().layout(read("radial-network"))),
             ("rank-constrained-network", RankedNetworkLayout().layout(read("rank-constrained-network"))),
+            ("shaped-control-flow", RankedNetworkLayout().layout(read("shaped-control-flow"))),
             ("process-chain", ProcessChainLayout(stepsPerRow: 4).layout(read("process-chain"))),
             ("work-breakdown", WorkBreakdownLayout().layout(read("work-breakdown"))),
         ]

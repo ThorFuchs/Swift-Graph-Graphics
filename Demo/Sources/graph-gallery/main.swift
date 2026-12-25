@@ -27,6 +27,7 @@ func images(in folder: URL) throws {
         ("circular-network", try CircularNetworkLayout().layout(read(MeasuredGraph.self, "circular-network"))),
         ("force-network", try ForceNetworkLayout().layout(read(MeasuredGraph.self, "force-network"))),
         ("clustered-network", try ClusteredNetworkLayout().layout(read(MeasuredGraph.self, "clustered-network"))),
+        ("shaped-control-flow", try RankedNetworkLayout().layout(read(RankedGraph.self, "shaped-control-flow"))),
         ("network-topology", try ClusteredNetworkLayout().layout(read(MeasuredGraph.self, "network-topology"))),
         ("radial-network", try RadialNetworkLayout().layout(read(RootedGraph.self, "radial-network"))),
         ("rank-constrained-network", try RankedNetworkLayout().layout(read(RankedGraph.self, "rank-constrained-network"))),

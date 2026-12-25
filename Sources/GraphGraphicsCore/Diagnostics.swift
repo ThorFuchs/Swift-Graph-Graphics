@@ -87,4 +87,6 @@ public enum GraphFeature: String, Hashable, Sendable, Codable, CaseIterable {
     case direction
     /// Node boxes keep the size the caller measured.
     case measuredSizes
+    /// Nodes with another outline than a box. Lines end at the outline.
+    case nodeShapes
 }
