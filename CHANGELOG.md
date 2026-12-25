@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `LabelLines` breaks long labels into lines, and `TidyTreeLayout.layout(_:fitting:_:)` turns a broad tree to the right when it would not fit.
 - The trait `VectorKit` needs Swift-VectorKit 0.4. Chinese and Japanese labels keep their weight, and combined emoji are drawn instead of boxes.
 
 ## 0.2.0
