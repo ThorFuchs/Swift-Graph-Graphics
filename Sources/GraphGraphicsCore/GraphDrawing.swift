@@ -23,6 +23,8 @@ public struct GraphDrawing: Sendable {
         public let element: GraphElementID
         public let role: Role
         public let shape: Shape
+        /// A quiet line of a node, drawn with ``GraphStyle/nodeDetail``.
+        public var isDetail = false
     }
 
     public let items: [Item]
@@ -38,7 +40,7 @@ public struct GraphDrawing: Sendable {
         for edge in scene.edges where !edge.isConstraint {
             let id = GraphElementID.edge(edge.id)
             for section in edge.sections.withTips(edge.arrows, length: style.markerLength) {
-                routes.append(.init(element: id, role: .edge, shape: .route(section)))
+                routes.append(.init(element: id, role: .edge, shape: .route(section.rounded(style.lineRadius ?? 0))))
                 for (tip, base) in [(section.startTip, section.start), (section.endTip, section.end)] {
                     guard let tip, let marker = Shape.arrowhead(tip: tip, base: base, width: style.markerWidth) else { continue }
                     markers.append(.init(element: id, role: .edge, shape: marker))
@@ -65,10 +67,11 @@ public struct GraphDrawing: Sendable {
             }
             // One text per line of the label, in equal parts of the height inside the padding.
             let lines = node.value.label.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
-            let padding = lines.count > 1 ? min(style.nodePadding, frame.height / 4) : 0, height = (frame.height - 2 * padding) / Double(max(1, lines.count))
+            let spare = max(0, frame.height - Double(lines.count) * style.font.size * 1.25) / 2
+            let padding = lines.count > 1 ? min(style.nodePadding, frame.height / 4, spare) : 0, height = (frame.height - 2 * padding) / Double(max(1, lines.count))
             for (index, line) in lines.enumerated() where !line.isEmpty {
                 let part = GraphRect(x: frame.x, y: frame.y + padding + Double(index) * height, width: frame.width, height: height)
-                labels.append(.init(element: .node(node.id), role: .node, shape: .text(line, part, alignment)))
+                labels.append(.init(element: .node(node.id), role: .node, shape: .text(line, part, alignment), isDetail: index >= lines.count - node.value.detailLines))
             }
         }
         let groups = scene.groups.map { Item(element: .group($0.id), role: .group, shape: .box($0.frame)) }
@@ -112,6 +115,26 @@ extension GraphSection {
             case .cubic(let a, let b, let end): .cubic(moved(a), moved(b), to: moved(end))
             }
         })
+    }
+
+    /// Corners between straight pieces become arcs. A corner takes at most half of each piece.
+    func rounded(_ radius: Double) -> GraphSection {
+        guard radius > 0, segments.count > 1 else { return self }
+        var result: [GraphSegment] = [], from = start
+        for (index, segment) in segments.enumerated() {
+            guard case .line(let corner) = segment, index + 1 < segments.count, case .line(let next) = segments[index + 1] else {
+                result.append(segment)
+                from = segment.end
+                continue
+            }
+            let before = from.distance(to: corner), after = corner.distance(to: next), size = min(radius, before / 2, after / 2)
+            from = corner
+            guard size > 0.1 else { result.append(segment); continue }
+            let a = corner.interpolated(to: index == 0 ? start : segments[index - 1].end, size / before), b = corner.interpolated(to: next, size / after)
+            // The usual share for a quarter of a circle.
+            result += [.line(to: a), .cubic(a.interpolated(to: corner, 0.5523), b.interpolated(to: corner, 0.5523), to: b)]
+        }
+        return .init(start: start, segments: result, startTip: startTip, endTip: endTip)
     }
 
     func reversed() -> GraphSection {

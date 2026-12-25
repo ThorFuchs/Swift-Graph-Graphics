@@ -42,7 +42,8 @@ public struct SVGExporter: Sendable {
             }
             if case .text(let text, let frame, let alignment) = item.shape {
                 let center = alignment == .center
-                let color = item.role == .node ? style.nodeLabel : item.role == .edge ? style.edgeLabel : style.groupLabel
+                let color = item.role == .node ? (item.isDetail ? style.nodeDetail ?? style.nodeLabel : style.nodeLabel)
+                    : item.role == .edge ? style.edgeLabel : style.groupLabel
                 out += "<text class=\"\(kind)-label\" data-id=\"\(escape(id))\" x=\"\(number(center ? frame.center.x : frame.x))\" "
                     // The optical middle of Latin text lies about a third of the size above its baseline.
                     + "y=\"\(number(frame.center.y + style.font.size * 0.35))\" text-anchor=\"\(center ? "middle" : "start")\""

@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-- `LabelLines` breaks long labels into lines, and `TidyTreeLayout.layout(_:fitting:_:)` turns a broad tree to the right when it would not fit.
+- `LabelLines` breaks long labels into lines, and `TidyTreeLayout.layout(_:fitting:_:)` turns a broad tree to the right when it would not fit. A long word breaks at the joint of a compound or between syllables.
+- `GraphStyle` has `lineRadius` for rounded corners of connections, `groupBorderWidth` for groups, lanes and bands without a border, and `nodeDetail`, the color of quiet lines.
+- `MeasuredNode.detailLines`: the last lines of a label are quiet, such as an owner or an address below a name.
+- `RadialTreeLayout(connector: .curve)` draws one swing from a parent to each child instead of an arc between two rings.
+
+Drawings that use none of this do not change.
 
 ## 0.3.0
 

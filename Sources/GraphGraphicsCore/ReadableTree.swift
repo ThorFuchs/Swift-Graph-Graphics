@@ -7,7 +7,7 @@ public struct LabelLines: Hashable, Sendable {
     public let width: Double
     public let height: Double
 
-    /// Breaks between words. A word that is wider than `limit` gets a hyphen.
+    /// Breaks between words. A word that is wider than `limit` gets a hyphen, at the joint of a compound or between syllables if there is one.
     public init(_ label: String, limit: Double, measure: (String) -> MeasuredLabel) {
         var lines: [String] = [], line = ""
         for word in label.split(whereSeparator: { $0 == " " || $0 == "\n" }).map(String.init) {
@@ -22,6 +22,7 @@ public struct LabelLines: Hashable, Sendable {
                 // At least three letters stay on both sides of the hyphen.
                 var head = line.count - 3
                 while head > 3, measure(line.prefix(head) + "-").width > limit { head -= 1 }
+                head = Hyphenation.place(in: line, upTo: head) ?? head
                 lines.append(line.prefix(head) + "-")
                 line = String(line.dropFirst(head))
             }

@@ -20,15 +20,18 @@ public struct RadialTreeLayout: GraphLayoutProvider {
     public let ringGap, nodeGap: Double
     /// Radians, 0 to the right and growing clockwise.
     public let startAngle: Double
+    /// `.elbow` follows an arc between two rings, `.curve` swings from the parent to the child.
+    public let connector: TreeConnector
 
-    public init(ringGap: Double = 36, nodeGap: Double = 10, startAngle: Double = -.pi / 2) {
+    public init(ringGap: Double = 36, nodeGap: Double = 10, startAngle: Double = -.pi / 2, connector: TreeConnector = .elbow) {
         self.ringGap = ringGap
         self.nodeGap = nodeGap
         self.startAngle = startAngle
+        self.connector = connector
     }
 
     public var identity: GraphLayoutIdentity {
-        .init(name: "radial-tree", version: "1", options: "ringGap=\(ringGap);nodeGap=\(nodeGap);startAngle=\(startAngle)")
+        .init(name: "radial-tree", version: "1", options: "ringGap=\(ringGap);nodeGap=\(nodeGap);startAngle=\(startAngle)" + (connector == .elbow ? "" : ";connector=\(connector.rawValue)"))
     }
 
     public var capabilities: Set<GraphFeature> { [.measuredSizes] }
@@ -104,6 +107,17 @@ public struct RadialTreeLayout: GraphLayoutProvider {
             let start = polar(inner + exit(tree.nodes[parent], from), from)
             let end = polar(radius - exit(tree.nodes[index], to), to)
             var segments: [GraphSegment] = []
+            // A curve across more than a third of a turn would come too close to the parent.
+            if connector == .curve, abs(to - from) > 1e-9, abs(to - from) < 2 * .pi / 3 {
+                // It leaves toward a point below the child and arrives radially, so it bends only once.
+                let center = polar(inner, from), aim = polar(middle, to)
+                let way = atan2(aim.y - center.y, aim.x - center.x), out = exit(tree.nodes[parent], way)
+                let leave = GraphPoint(x: center.x + out * cos(way), y: center.y + out * sin(way))
+                edges.append(tree.edge(to: index, sections: [.init(start: leave, segments: [
+                    .cubic(leave.interpolated(to: aim, 2.0 / 3), end.interpolated(to: aim, 2.0 / 3), to: end),
+                ])]))
+                continue
+            }
             if abs(to - from) > 1e-9 {
                 segments.append(.line(to: polar(middle, from)))
                 let pieces = max(1, Int((abs(to - from) / (.pi / 4)).rounded(.up)))
