@@ -41,7 +41,7 @@ import Testing
         }
         return try SwimlaneLayout().layout(MeasuredGraph(direction: .right, nodes: nodes, groups: [
             .init(id: "a", label: text.measure("Büro")), .init(id: "b", label: text.measure("Lager")),
-        ], edges: zip(nodes, nodes.dropFirst()).map { .init(id: .init($0.id.rawValue), source: .node($0.id), target: .node($1.id), label: text.measure("ja")) }))
+        ], edges: zip(nodes, nodes.dropFirst()).map { .init(id: .init("to-" + $1.id.rawValue), source: .node($0.id), target: .node($1.id), label: text.measure("ja")) }))
     }
 
     static func network() throws -> GraphScene {
