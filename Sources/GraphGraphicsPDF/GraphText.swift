@@ -45,10 +45,12 @@ public struct GraphText: Sendable {
         let size = measure(label)
         let icon = symbol == nil ? 0 : GraphSymbol.size + (label.isEmpty ? 0 : GraphSymbol.spacing)
         let text = symbol != nil && label.isEmpty ? 0 : size.width
-        let outer = shape.size(fitting: text + icon, max(size.height, symbol == nil ? 0 : GraphSymbol.size),
-                               horizontalPadding: horizontalPadding, verticalPadding: verticalPadding)
-        return try MeasuredNode(id: id, label: label, width: max(minimumWidth, outer.width), height: outer.height, ports: ports, group: group,
-                                symbol: symbol, shape: shape)
+        let height = max(size.height, symbol == nil ? 0 : GraphSymbol.size)
+        // A box keeps the given padding. Other outlines need room of their own around the label.
+        let outline = shape == .box ? (width: text + icon + 2 * horizontalPadding, height: height + 2 * verticalPadding)
+            : shape.size(for: text + icon, height: height, padding: verticalPadding)
+        return try MeasuredNode(id: id, label: label, width: max(minimumWidth, outline.width), height: outline.height,
+                                ports: ports, group: group, symbol: symbol, shape: shape)
     }
 
     /// Draws one line in a frame of a context whose y axis points down. Text that is wider than

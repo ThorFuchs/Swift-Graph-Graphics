@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- `GraphNodeShape`: control flows on every platform, without Graphviz. A node is a box, a start or end with round ends, a decision (rhombus) or data (parallelogram). Lines end at the outline, a click counts only inside it, and the role is announced. `GraphText.node(…, shape:)` and `GraphNodeShape.size(fitting:_:)` give a size that fits the label. All network layouts and the process chain take shapes; tree layouts and Graphviz reject them.
-- `GraphDrawing.Shape` has the new case `outline`, and `GraphFeature` has `nodeShapes`. A `switch` over all cases needs them. Drawings with boxes do not change.
+- `SwimlaneLayout`: a process whose steps stand in the lanes of the people who do them, on every platform. Lines have right angles, run around the steps and never lie on each other.
+- `GraphNodeShape`: capsule, diamond and parallelogram for starts and ends, decisions and data, in SVG, PDF and SwiftUI and in the accessible description.
+- Control flows need no Graphviz: every network layout and the process chain end their lines at the outline of a node. Tree layouts reject other shapes than boxes. A click counts only inside the outline.
+- `GraphDrawing.Shape` has the new case `outline`, `GraphFeature` the case `nodeShapes` and `GraphIssue` the case `noLane`. A `switch` over all cases needs them.
 - The trait `VectorKit` needs Swift-VectorKit 0.4. Chinese and Japanese labels keep their weight, and combined emoji are drawn instead of boxes.
 
 ## 0.2.0

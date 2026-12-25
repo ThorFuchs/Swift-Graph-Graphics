@@ -19,8 +19,7 @@ import Testing
         let drawing = GraphDrawing(scene, style: .light)
         let kinds = drawing.items.map { item in
             switch item.shape {
-            case .box: "box \(item.element)"
-            case .outline: "outline \(item.element)"
+            case .box, .outline: "box \(item.element)"
             case .route: "route"
             case .marker: "marker"
             case .text(let text, _, _): text

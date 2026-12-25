@@ -28,23 +28,23 @@
       {
         "id": "start",
         "label": "Order arrives",
-        "width": 119,
+        "width": 114,
         "height": 29,
-        "shape": "terminal"
+        "shape": "capsule"
       },
       {
         "id": "read",
         "label": "Order data",
-        "width": 104,
+        "width": 100,
         "height": 29,
-        "shape": "data"
+        "shape": "parallelogram"
       },
       {
         "id": "stock",
         "label": "In stock?",
-        "width": 120,
-        "height": 55,
-        "shape": "decision"
+        "width": 100,
+        "height": 56,
+        "shape": "diamond"
       },
       {
         "id": "order",
@@ -55,9 +55,9 @@
       {
         "id": "paid",
         "label": "Paid?",
-        "width": 77,
-        "height": 55,
-        "shape": "decision"
+        "width": 62,
+        "height": 56,
+        "shape": "diamond"
       },
       {
         "id": "remind",
@@ -74,9 +74,9 @@
       {
         "id": "end",
         "label": "Done",
-        "width": 62,
+        "width": 57,
         "height": 29,
-        "shape": "terminal"
+        "shape": "capsule"
       }
     ],
     "edges": [

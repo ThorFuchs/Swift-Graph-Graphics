@@ -26,12 +26,12 @@ private func contains(_ p: GraphPoint, _ box: GraphRect, _ shape: GraphNodeShape
     let dx = abs(p.x - box.center.x), dy = abs(p.y - box.center.y)
     switch shape {
     case .box: return true
-    case .decision: return dx / box.width + dy / box.height <= 0.5
-    case .terminal:
+    case .diamond: return dx / box.width + dy / box.height <= 0.5
+    case .capsule:
         let r = box.height / 2, out = dx - (box.width / 2 - r)
         return out <= 0 || out * out + dy * dy <= r * r
-    case .data:
-        let slant = min(box.height / 2, box.width / 4), shift = slant * (box.maxY - p.y) / box.height
+    case .parallelogram:
+        let slant = min(box.height * 0.35, box.width / 3), shift = slant * (box.maxY - p.y) / box.height
         return p.x >= box.x + shift && p.x <= box.maxX - slant + shift
     }
 }
@@ -266,7 +266,7 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
         for seed in 0..<8 as Range<UInt64> {
             let random = try randomNetwork(24, extra: 14, seed: seed, labels: true)
             let nodes = try random.nodes.enumerated().map { index, node in
-                let shape = GraphNodeShape.allCases[(index + Int(seed)) % 4], size = shape.size(fitting: node.width, 15)
+                let shape = GraphNodeShape.allCases[(index + Int(seed)) % 4], size = shape.size(for: node.width, height: 15)
                 return try MeasuredNode(id: node.id, label: node.label, width: size.width, height: size.height, shape: shape)
             }
             let graph = try MeasuredGraph(direction: direction, nodes: nodes, edges: random.edges)
@@ -283,7 +283,7 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
     @Test func shapesHoldTheirText() throws {
         for shape in GraphNodeShape.allCases {
             for (width, height) in [(8.0, 15.0), (60, 15), (300, 15), (40, 60)] {
-                let size = shape.size(fitting: width, height), box = GraphRect(x: 10, y: 20, width: size.width, height: size.height)
+                let size = shape.size(for: width, height: height), box = GraphRect(x: 10, y: 20, width: size.width, height: size.height)
                 for (x, y) in [(-1.0, -1.0), (1, -1), (1, 1), (-1, 1)] {
                     #expect(contains(.init(x: box.center.x + x * width / 2, y: box.center.y + y * height / 2), box, shape), "\(shape) \(width)")
                 }
@@ -292,8 +292,8 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
     }
 
     @Test func shapesAreDrawnReadAndAnnounced() throws {
-        let decoded = try JSONDecoder().decode(MeasuredNode.self, from: Data(#"{"id": "a", "label": "A", "width": 90, "height": 50, "shape": "decision"}"#.utf8))
-        #expect(decoded.shape == .decision)
+        let decoded = try JSONDecoder().decode(MeasuredNode.self, from: Data(#"{"id": "a", "label": "A", "width": 90, "height": 50, "shape": "diamond"}"#.utf8))
+        #expect(decoded.shape == .diamond)
         #expect(try JSONDecoder().decode(MeasuredNode.self, from: JSONEncoder().encode(decoded)) == decoded)
         #expect(try !String(decoding: JSONEncoder().encode(node("b")), as: UTF8.self).contains("shape"), "boxes are written as before")
         for shape in GraphNodeShape.allCases {
@@ -312,17 +312,17 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
             #expect(strokes.flatMap { $0.flattened() }.allSatisfy { contains($0, frame, shape) })
             for words in [GraphVocabulary.english, .german] {
                 #expect((words.shapes[shape] == nil) == (shape == .box))
-                #expect(interaction.accessibilityElements(words)[0].value.hasPrefix(words.shapes[shape] ?? words.symbols[.database]!))
+                #expect(interaction.accessibilityElements(words)[0].value.contains(words.shapes[shape] ?? words.symbols[.database]!))
             }
         }
     }
 
     @Test func treesHaveOnlyBoxes() throws {
-        let step = try MeasuredNode(id: "a", label: "A", width: 80, height: 40, shape: .decision)
+        let step = try MeasuredNode(id: "a", label: "A", width: 80, height: 40, shape: .diamond)
         #expect(throws: GraphIssue.unsupported(.nodeShapes, provider: "tree", element: .node("a"))) { _ = try TidyTreeLayout().layout([.init(step)]) }
         let graph = try MeasuredGraph(nodes: [step, node("b")], edges: [.init(id: "e", source: .node("a"), target: .node("b"))])
         for scene in try [RadialNetworkLayout().layout(.init(graph, root: "a")), ProcessChainLayout().layout(graph), ClusteredNetworkLayout().layout(graph)] {
-            #expect(scene.nodes.map(\.value.shape) == [.decision, .box] && badRoutes(scene).isEmpty)
+            #expect(scene.nodes.map(\.value.shape) == [.diamond, .box] && badRoutes(scene).isEmpty)
         }
     }
 

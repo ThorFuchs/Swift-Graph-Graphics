@@ -54,6 +54,10 @@ public struct SVGExporter: Sendable {
             out += "<g class=\"\(part)\" data-id=\"\(escape(id))\">"
             if let name = names[item.element], !name.isEmpty, !isMarker(item.shape), part != "symbol" { out += "<title>\(escape(name))</title>" }
             switch item.shape {
+            case .outline(let section):
+                let width = style.borderWidth(item.role)
+                out += "<path d=\"\(path(section))Z\"\(paint("fill", style.nodeFill))"
+                    + (width > 0 ? "\(paint("stroke", style.nodeStroke)) stroke-width=\"\(number(width))\"/>" : "/>")
             case .box(let frame):
                 let fill = item.role == .group ? style.groupFill : style.nodeFill
                 let stroke = item.role == .group ? style.groupStroke : style.nodeStroke
@@ -62,10 +66,6 @@ public struct SVGExporter: Sendable {
                     + "height=\"\(number(frame.height))\" rx=\"\(number(min(style.cornerRadius, frame.width / 2, frame.height / 2)))\""
                     + "\(paint("fill", fill))"
                     + (width > 0 ? "\(paint("stroke", stroke)) stroke-width=\"\(number(width))\"/>" : "/>")
-            case .outline(let border):
-                let width = style.borderWidth(item.role)
-                out += "<path d=\"\(path(border))Z\"\(paint("fill", style.nodeFill))"
-                    + (width > 0 ? "\(paint("stroke", style.nodeStroke)) stroke-width=\"\(number(width))\" stroke-linejoin=\"round\"/>" : "/>")
             case .route(let section):
                 out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", item.role == .node ? style.nodeLabel : style.edge)) "
                     + "stroke-width=\"\(number(item.role == .node ? min(style.lineWidth, 1.1) : style.lineWidth))\"/>"

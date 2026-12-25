@@ -33,6 +33,8 @@ public enum GraphIssue: Error, Equatable, Sendable {
     case invalidRank(NodeID)
     /// The steps don't form one line: this node branches, joins, or lies apart.
     case notAChain(NodeID)
+    /// The node belongs to no lane.
+    case noLane(NodeID)
 
     // Providers
     /// The provider can't honor a feature of the input.
@@ -87,6 +89,6 @@ public enum GraphFeature: String, Hashable, Sendable, Codable, CaseIterable {
     case direction
     /// Node boxes keep the size the caller measured.
     case measuredSizes
-    /// Nodes with another outline than a box. Lines end at the outline.
+    /// Lines end at the outline of a node that isn't a plain box.
     case nodeShapes
 }

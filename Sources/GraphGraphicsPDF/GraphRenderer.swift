@@ -42,9 +42,11 @@ public struct GraphRenderer: Sendable {
                 let width = style.borderWidth(item.role, selected: selected)
                 context.setLineWidth(width)
                 context.drawPath(using: width > 0 ? .fillStroke : .fill)
-            case .outline(let border):
-                context.addPath(border.cgPath)
-                context.closePath()
+            case .outline(let section):
+                let path = CGMutablePath()
+                path.addPath(section.cgPath)
+                path.closeSubpath()
+                context.addPath(path)
                 context.setFillColor(style.nodeFill.cgColor)
                 context.setStrokeColor((selected ? style.selection : style.nodeStroke).cgColor)
                 let width = style.borderWidth(item.role, selected: selected)

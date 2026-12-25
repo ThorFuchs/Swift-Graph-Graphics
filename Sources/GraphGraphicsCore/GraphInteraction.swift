@@ -162,7 +162,7 @@ public struct GraphVocabulary: Hashable, Sendable {
     public var select, open: String
     /// Names of the icons. A kind without a name is announced by its identifier.
     public var symbols: [GraphSymbol: String]
-    /// Names of the roles that a node shows by its shape. A box needs none.
+    /// Names of the outlines. An outline without a name isn't announced.
     public var shapes: [GraphNodeShape: String]
 
     public init(connectsTo: String, inGroup: String, group: String, to: String, noRoute: String, select: String = "Select", open: String = "Open",
@@ -181,12 +181,12 @@ public struct GraphVocabulary: Hashable, Sendable {
     public static let english = GraphVocabulary(connectsTo: "Connects to", inGroup: "In group", group: "Group", to: "to", noRoute: "Not drawn", symbols: [
         .cloud: "Cloud", .router: "Router", .networkSwitch: "Switch", .firewall: "Firewall", .accessPoint: "Access point", .loadBalancer: "Load balancer",
         .server: "Server", .database: "Database", .storage: "Storage", .computer: "Computer", .phone: "Phone", .printer: "Printer",
-    ], shapes: [.terminal: "Start or end", .decision: "Decision", .data: "Data"])
+    ], shapes: [.capsule: "Start or end", .diamond: "Decision", .parallelogram: "Data"])
     public static let german = GraphVocabulary(connectsTo: "Verbunden mit", inGroup: "In Gruppe", group: "Gruppe", to: "nach", noRoute: "Nicht gezeichnet",
                                                select: "Auswählen", open: "Öffnen", symbols: [
         .cloud: "Cloud", .router: "Router", .networkSwitch: "Switch", .firewall: "Firewall", .accessPoint: "Access Point", .loadBalancer: "Lastverteiler",
         .server: "Server", .database: "Datenbank", .storage: "Speicher", .computer: "Computer", .phone: "Telefon", .printer: "Drucker",
-    ], shapes: [.terminal: "Start oder Ende", .decision: "Entscheidung", .data: "Daten"])
+    ], shapes: [.capsule: "Start oder Ende", .diamond: "Entscheidung", .parallelogram: "Daten"])
 }
 
 extension GraphInteraction {
@@ -208,10 +208,10 @@ extension GraphInteraction {
         }
         let nodes = scene.nodes.map { node in
             let group = node.value.group.map { ["\(words.inGroup) \(groupNames[$0] ?? $0.rawValue)"] } ?? []
-            let shape = node.value.shape == .box ? [] : [words.shapes[node.value.shape] ?? node.value.shape.rawValue]
             let symbol = node.value.symbol.map { [words.symbols[$0] ?? $0.rawValue] } ?? []
+            let shape = words.shapes[node.value.shape].map { [$0] } ?? []
             return GraphAccessibilityElement(id: .node(node.id), label: name(.node(node.id)),
-                                             value: (shape + symbol + group + connections(.node(node.id))).joined(separator: ". "), frame: node.frame)
+                                             value: (symbol + shape + group + connections(.node(node.id))).joined(separator: ". "), frame: node.frame)
         }
         let edges = scene.edges.filter { !$0.isConstraint }.map { edge in
             let ends = "\(name(edge.source)) \(words.to) \(name(edge.target))"

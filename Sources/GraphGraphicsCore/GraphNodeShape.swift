@@ -1,106 +1,91 @@
 // SPDX-License-Identifier: Apache-2.0
 
-/// The role of a step in a control flow, drawn as the outline of its node.
+/// The outline of a node, as flowcharts use it for the role of a step.
 ///
-/// The outlines are the usual ones of flowcharts. The role is also announced to assistive
-/// technologies, so it is never carried by the outline alone.
+/// The outline fills the measured box. ``size(for:height:padding:)`` gives the box that content needs.
 public enum GraphNodeShape: String, Hashable, Sendable, Codable, CaseIterable {
-    /// Any node or step: a rectangle.
+    /// A step: a box with the corner radius of the style.
     case box
-    /// The start or the end: a rectangle with round ends.
-    case terminal
-    /// A question with several ways out: a rhombus.
-    case decision
-    /// Input or output: a parallelogram.
-    case data
+    /// A start or an end: a box with round ends.
+    case capsule
+    /// A decision.
+    case diamond
+    /// Data that goes in or out: a parallelogram.
+    case parallelogram
 
-    /// The size of a node that holds content of this size, with padding on every side.
-    public func size(fitting width: Double, _ height: Double, horizontalPadding: Double = 12, verticalPadding: Double = 7) -> (width: Double, height: Double) {
-        let outer = (width: width + 2 * horizontalPadding, height: height + 2 * verticalPadding)
-        return switch self {
-        case .box: outer
-        case .terminal: (outer.width + outer.height / 3, outer.height)
-        // A rectangle fits into a rhombus if its shares of both diagonals add up to one or less.
-        case .decision: ((width + horizontalPadding) / 0.6, (height + verticalPadding) / 0.4)
-        case .data: (outer.width + outer.height / 2, outer.height)
-        }
-    }
-}
-
-/// The border of a placed node. Every outline is convex and touches all four sides of its frame.
-struct NodeOutline {
-    let frame: GraphRect
-    var shape = GraphNodeShape.box
-
-    /// How far the upper left corner of a parallelogram stands to the right of the lower one.
-    private var slant: Double { min(frame.height / 2, frame.width / 4) }
-
-    func contains(_ point: GraphPoint) -> Bool {
-        guard frame.contains(point) else { return false }
-        let center = frame.center
-        switch shape {
-        case .box: return true
-        case .terminal:
-            let radius = min(frame.width, frame.height) / 2
-            let dx = max(0, abs(point.x - center.x) - (frame.width / 2 - radius)), dy = max(0, abs(point.y - center.y) - (frame.height / 2 - radius))
-            return dx * dx + dy * dy <= radius * radius
-        case .decision: return abs(point.x - center.x) / frame.width + abs(point.y - center.y) / frame.height <= 0.5
-        case .data:
-            let left = frame.x + slant * (frame.maxY - point.y) / frame.height
-            return point.x >= left && point.x <= left + frame.width - slant
+    /// The box around content of this size, so that the content stays inside the outline.
+    public func size(for width: Double, height: Double, padding: Double = 8) -> (width: Double, height: Double) {
+        switch self {
+        case .box: return (width + 2 * padding, height + 2 * padding)
+        case .capsule: return (width + 2 * padding + height, height + 2 * padding)
+        case .diamond:
+            // A box inside a diamond uses up the same share of width and height that the two halves leave.
+            let inner = (width: width + padding, height: height + padding / 2)
+            return (inner.width * 1.5, inner.height * 3)
+        case .parallelogram:
+            let box = height + 2 * padding
+            return (width + 2 * padding + 2 * box * Self.slant, box)
         }
     }
 
-    /// Where the way from the center to a point leaves the outline.
-    func exit(toward point: GraphPoint) -> GraphPoint? {
-        guard let corner = frame.exit(toward: point) else { return nil }
-        return shape == .box ? corner : border(from: frame.center, to: corner)
-    }
+    /// The sideways shift of a parallelogram's upper side, as a share of its height.
+    static let slant = 0.35
 
-    /// The point of the outline straight behind a point on a side of the frame.
-    func border(behind point: GraphPoint, side: GraphSide) -> GraphPoint {
-        guard shape != .box else { return point }
-        let inner: GraphPoint = side == .top || side == .bottom ? .init(x: point.x, y: frame.center.y) : .init(x: frame.center.x, y: point.y)
-        return contains(inner) ? border(from: inner, to: point) : point
-    }
+    private func shift(_ frame: GraphRect) -> Double { min(frame.height * Self.slant, frame.width / 3) }
 
-    /// Space between the left side of the frame and the outline, over this height around the middle.
-    func inset(height: Double) -> Double {
-        let half = min(height, frame.height) / 2
-        return [-half, half].map { border(behind: .init(x: frame.x, y: frame.center.y + $0), side: .left).x - frame.x }.max() ?? 0
-    }
-
-    /// Between a point inside and one on the frame.
-    private func border(from inside: GraphPoint, to outside: GraphPoint) -> GraphPoint {
-        if contains(outside) { return outside }
-        var low = 0.0, high = 1.0
-        for _ in 0..<50 {
-            let middle = (low + high) / 2
-            if contains(inside.interpolated(to: outside, middle)) { low = middle } else { high = middle }
-        }
-        return inside.interpolated(to: outside, low)
-    }
-
-    /// The closed border, or `nil` for a box, whose corners depend on the style.
-    var path: GraphSection? {
-        let left = frame.x, right = frame.maxX, top = frame.y, bottom = frame.maxY, center = frame.center
-        func point(_ x: Double, _ y: Double) -> GraphPoint { .init(x: x, y: y) }
-        switch shape {
+    /// The outline as one closed path. A plain box has none: its corners depend on the style.
+    package func outline(in frame: GraphRect) -> GraphSection? {
+        func path(_ points: [GraphPoint]) -> GraphSection? { GraphSection(polyline: points + points.prefix(1)) }
+        let c = frame.center
+        switch self {
         case .box: return nil
-        case .decision: return .init(polyline: [point(center.x, top), point(right, center.y), point(center.x, bottom), point(left, center.y), point(center.x, top)])
-        case .data: return .init(polyline: [point(left + slant, top), point(right, top), point(right - slant, bottom), point(left, bottom), point(left + slant, top)])
-        case .terminal:
-            let r = min(frame.width, frame.height) / 2, k = r * (1 - 0.5522847498)
-            return .init(start: point(left + r, top), segments: [
-                .line(to: point(right - r, top)), .cubic(point(right - k, top), point(right, top + k), to: point(right, top + r)),
-                .line(to: point(right, bottom - r)), .cubic(point(right, bottom - k), point(right - k, bottom), to: point(right - r, bottom)),
-                .line(to: point(left + r, bottom)), .cubic(point(left + k, bottom), point(left, bottom - k), to: point(left, bottom - r)),
-                .line(to: point(left, top + r)), .cubic(point(left, top + k), point(left + k, top), to: point(left + r, top)),
+        case .capsule:
+            let r = min(frame.width, frame.height) / 2, k = r * 0.5522847498
+            func p(_ x: Double, _ y: Double) -> GraphPoint { .init(x: x, y: y) }
+            let (l, t, e, b) = (frame.x, frame.y, frame.maxX, frame.maxY)
+            return .init(start: p(l + r, t), segments: [
+                .line(to: p(e - r, t)), .cubic(p(e - r + k, t), p(e, t + r - k), to: p(e, t + r)),
+                .line(to: p(e, b - r)), .cubic(p(e, b - r + k), p(e - r + k, b), to: p(e - r, b)),
+                .line(to: p(l + r, b)), .cubic(p(l + r - k, b), p(l, b - r + k), to: p(l, b - r)),
+                .line(to: p(l, t + r)), .cubic(p(l, t + r - k), p(l + r - k, t), to: p(l + r, t)),
             ])
+        case .diamond:
+            return path([.init(x: c.x, y: frame.y), .init(x: frame.maxX, y: c.y), .init(x: c.x, y: frame.maxY), .init(x: frame.x, y: c.y)])
+        case .parallelogram:
+            let s = shift(frame)
+            return path([.init(x: frame.x + s, y: frame.y), .init(x: frame.maxX, y: frame.y), .init(x: frame.maxX - s, y: frame.maxY), .init(x: frame.x, y: frame.maxY)])
         }
     }
-}
 
-extension GraphScene.Node {
-    var outline: NodeOutline { .init(frame: frame, shape: value.shape) }
+    /// The point of the outline that a line meets which comes straight at `side`, `offset` points right of or below the center.
+    func anchor(on side: GraphSide, offset: Double, in frame: GraphRect) -> GraphPoint {
+        let c = frame.center, upright = side == .left || side == .right
+        let half = (along: upright ? frame.width / 2 : frame.height / 2, across: upright ? frame.height / 2 : frame.width / 2)
+        let o = min(max(offset, -half.across), half.across)
+        var inset: Double
+        switch self {
+        case .box: inset = 0
+        case .diamond: inset = half.along * abs(o) / half.across
+        case .capsule:
+            let r = min(half.along, half.across), past = max(0, abs(o) - (half.across - r))
+            inset = r - max(0, r * r - past * past).squareRoot()
+        case .parallelogram:
+            let s = shift(frame)
+            if upright {
+                // The left side moves in toward the top, the right side toward the bottom.
+                inset = s / 2 + (side == .left ? -1 : 1) * s * o / frame.height
+            } else {
+                // Beyond the upper or lower side the line meets the slanted one.
+                let missing = side == .top ? (frame.x + s) - (c.x + o) : (c.x + o) - (frame.maxX - s)
+                inset = max(0, missing) / s * frame.height
+            }
+        }
+        inset = min(inset, half.along)
+        switch side {
+        case .left: return .init(x: frame.x + inset, y: c.y + o)
+        case .right: return .init(x: frame.maxX - inset, y: c.y + o)
+        case .top: return .init(x: c.x + o, y: frame.y + inset)
+        case .bottom: return .init(x: c.x + o, y: frame.maxY - inset)
+        }
+    }
 }

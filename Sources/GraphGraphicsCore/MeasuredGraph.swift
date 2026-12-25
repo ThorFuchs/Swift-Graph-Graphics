@@ -52,7 +52,7 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
     public let group: GroupID?
     /// An icon before the label. The size has to include ``GraphSymbol/size`` and ``GraphSymbol/spacing``.
     public let symbol: GraphSymbol?
-    /// The outline. ``GraphNodeShape/size(fitting:_:horizontalPadding:verticalPadding:)`` gives a size that fits the label.
+    /// The outline inside the measured box. See ``GraphNodeShape/size(for:height:padding:)``.
     public let shape: GraphNodeShape
 
     public init(id: NodeID, label: String, width: Double, height: Double,
@@ -220,7 +220,7 @@ public struct MeasuredGraph: Hashable, Sendable, Codable {
         func need(_ feature: GraphFeature, _ element: GraphElementID) {
             if result[feature] == nil { result[feature] = .some(element) }
         }
-        for node in nodes where node.shape != .box { need(.nodeShapes, .node(node.id)) }
+        if let node = nodes.first(where: { $0.shape != .box }) { need(.nodeShapes, .node(node.id)) }
         for group in groups {
             need(.groups, .group(group.id))
             if group.parent != nil { need(.nestedGroups, .group(group.id)) }

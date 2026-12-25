@@ -1,6 +1,6 @@
 # Supported profiles
 
-Fifteen profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
+Sixteen profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
 
 | Profile | Input and its checks | Placement | Routing | Example |
 | --- | --- | --- | --- | --- |
@@ -16,8 +16,9 @@ Fifteen profiles are ready for use. Each one is chosen explicitly; no provider r
 | `network-topology` | same, with a `symbol` for each device | `ClusteredNetworkLayout` | around boxes | [JSON](../Examples/network-topology.json), [image](images/network-topology.svg) |
 | `radial-network` | `RootedGraph`: every node reaches the root | `RadialNetworkLayout`, a ring for each distance | around boxes | [JSON](../Examples/radial-network.json), [image](images/radial-network.svg) |
 | `rank-constrained-network` | `RankedGraph`: every node on one rank | `RankedNetworkLayout`, four directions | between the nodes of each rank | [JSON](../Examples/rank-constrained-network.json), [image](images/rank-constrained-network.svg) |
-| `shaped-control-flow` | same, with a `shape` for each step | `RankedNetworkLayout`, four directions | between the nodes of each rank | [JSON](../Examples/shaped-control-flow.json), [image](images/shaped-control-flow.svg) |
+| `shaped-control-flow` | same, with a `shape` for each step | same | same | [JSON](../Examples/shaped-control-flow.json), [image](images/shaped-control-flow.svg) |
 | `process-chain` | `MeasuredGraph`: one start, no branch, no cycle | `ProcessChainLayout`, in one line or in rows | straight | [JSON](../Examples/process-chain.json), [image](images/process-chain.svg) |
+| `swimlane-process` | `MeasuredGraph`: every node in a group, no groups in groups | `SwimlaneLayout`, a lane for each group, four directions | right angles around the steps | [JSON](../Examples/swimlane.json), [image](images/swimlane.svg) |
 | `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)` with the trait `Graphviz` | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg) |
 
 All of them end in a `GraphScene` and share one drawing:
@@ -50,14 +51,20 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - Parallel edges, both directions between two nodes and loops have lines of their own. Labels stand beside their line, away from boxes.
 - `ForceNetworkLayout` and `ClusteredNetworkLayout` use stress majorization ([Gansner, Koren and North 2004](https://doi.org/10.1007/978-3-540-31843-9_25)). Position on the page means nothing beyond "a short way apart".
 - `ClusteredNetworkLayout` places every group for itself, so a node stands where its own group needs it. Edges may end at a group.
-- `RankedNetworkLayout` never guesses a rank. It changes the order inside a rank to save crossings, or keeps it with `order: .input`. Only this layout and the process chain use the direction of the graph.
+- `RankedNetworkLayout` never guesses a rank. It changes the order inside a rank to save crossings, or keeps it with `order: .input`. Only this layout, the process chain and the swimlanes use the direction of the graph.
 - `RadialNetworkLayout` counts edges without their direction. A node that can't reach the root is an error.
 - Ports and constraints are rejected. Use dot for them.
 - A network has at most 1,000 nodes, because the work grows with the square of their number. The process chain and the work breakdown take 5,000. The force layout takes 0.1 s for 200 nodes and 3 s for 1,000, measured like the [placement times](#placement-times). A ranked network with many edges across many ranks can reach its limit of 20,000 passing places earlier; both throw `GraphIssue.tooLarge`.
 
 `GraphSymbol` puts a small icon before the label of a node: cloud, router, switch, firewall, access point, load balancer, server, database, storage, computer, phone or printer. `GraphText.node(…, symbol:)` makes room for it. VoiceOver reads the kind of device, with names from `GraphVocabulary`.
 
-`GraphNodeShape` gives a step the usual outline of a flowchart: `box`, `terminal` (start or end), `decision` or `data`. Lines end at the outline. `GraphText.node(…, shape:)` makes the node large enough for its label; without Core Text, `GraphNodeShape.size(fitting:_:)` does. VoiceOver reads the role. The ranks come from the caller, also for a flow that runs back. Tree layouts and Graphviz reject shapes other than boxes.
+`SwimlaneLayout` puts every step after the steps before it and in the lane of its group. The lanes follow the order of the input.
+
+- Lines have right angles, cross no step and never lie on each other. Parallel lines keep a distance, and lines that go straight ahead are placed first.
+- Ways back, loops and parallel edges are allowed. A label stands beside the start of its line, because that is where a decision is read.
+- Ways are chosen one after the other, by bends, crossings and length. That is no minimum for the whole drawing.
+
+`GraphNodeShape` gives a step the usual outline of a flowchart: box, capsule (start or end), diamond (decision) or parallelogram (data). `GraphNodeShape.size(for:height:padding:)` and `GraphText.node(…, shape:)` give the size that a label needs. Lines end at the outline in every layout of this section. Tree layouts and Graphviz throw `GraphIssue.unsupported(.nodeShapes, …)`, because their lines would end beside it.
 
 `WorkBreakdownLayout.codes(for:)` returns the codes 1, 1.1, 1.1.1 and so on. Put them into the labels before measuring.
 
@@ -83,7 +90,7 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 
 ## Not supported
 
-Matrix, icicle and sunburst charts, circle packing, treemaps, swimlanes, sequence diagrams, complete UML notation, and parsing of DOT, Mermaid or PlantUML. Boxes and arrows alone don't make these. [ElkSwift](ElkComparison.md) was compared and isn't used.
+Matrix, icicle and sunburst charts, circle packing, treemaps, sequence diagrams, complete UML notation, and parsing of DOT, Mermaid or PlantUML. Boxes and arrows alone don't make these. [ElkSwift](ElkComparison.md) was compared and isn't used.
 
 ## Use in Swift Diagram Engine
 
