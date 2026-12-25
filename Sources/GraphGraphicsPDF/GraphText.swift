@@ -40,12 +40,17 @@ public struct GraphText: Sendable {
 
     /// A node that fits its label with padding on every side.
     public func node(id: NodeID, label: String, horizontalPadding: Double = 12, verticalPadding: Double = 7,
-                     minimumWidth: Double = 0, ports: [GraphPort] = [], group: GroupID? = nil, symbol: GraphSymbol? = nil) throws -> MeasuredNode {
+                     minimumWidth: Double = 0, ports: [GraphPort] = [], group: GroupID? = nil, symbol: GraphSymbol? = nil,
+                     shape: GraphNodeShape = .box) throws -> MeasuredNode {
         let size = measure(label)
         let icon = symbol == nil ? 0 : GraphSymbol.size + (label.isEmpty ? 0 : GraphSymbol.spacing)
         let text = symbol != nil && label.isEmpty ? 0 : size.width
-        return try MeasuredNode(id: id, label: label, width: max(minimumWidth, text + icon + 2 * horizontalPadding),
-                                height: max(size.height, symbol == nil ? 0 : GraphSymbol.size) + 2 * verticalPadding, ports: ports, group: group, symbol: symbol)
+        let height = max(size.height, symbol == nil ? 0 : GraphSymbol.size)
+        // A box keeps the given padding. Other outlines need room of their own around the label.
+        let outline = shape == .box ? (width: text + icon + 2 * horizontalPadding, height: height + 2 * verticalPadding)
+            : shape.size(for: text + icon, height: height, padding: verticalPadding)
+        return try MeasuredNode(id: id, label: label, width: max(minimumWidth, outline.width), height: outline.height,
+                                ports: ports, group: group, symbol: symbol, shape: shape)
     }
 
     /// Draws one line in a frame of a context whose y axis points down. Text that is wider than
