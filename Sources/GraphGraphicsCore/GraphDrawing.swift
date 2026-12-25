@@ -63,7 +63,13 @@ public struct GraphDrawing: Sendable {
             } else if alignment == .leading {
                 frame = .init(x: frame.x + style.nodePadding, y: frame.y, width: max(0, frame.width - 2 * style.nodePadding), height: frame.height)
             }
-            if !node.value.label.isEmpty { labels.append(.init(element: .node(node.id), role: .node, shape: .text(node.value.label, frame, alignment))) }
+            // One text per line of the label, in equal parts of the height inside the padding.
+            let lines = node.value.label.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+            let padding = lines.count > 1 ? min(style.nodePadding, frame.height / 4) : 0, height = (frame.height - 2 * padding) / Double(max(1, lines.count))
+            for (index, line) in lines.enumerated() where !line.isEmpty {
+                let part = GraphRect(x: frame.x, y: frame.y + padding + Double(index) * height, width: frame.width, height: height)
+                labels.append(.init(element: .node(node.id), role: .node, shape: .text(line, part, alignment)))
+            }
         }
         let groups = scene.groups.map { Item(element: .group($0.id), role: .group, shape: .box($0.frame)) }
         items = groups + routes + markers + boxes + symbols + labels

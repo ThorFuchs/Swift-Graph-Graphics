@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `LabelLines` breaks long labels into lines, and `TidyTreeLayout.layout(_:fitting:_:)` turns a broad tree to the right when it would not fit.
+
 ## 0.3.0
 
 - `SwimlaneLayout`: a process whose steps stand in the lanes of the people who do them, on every platform. Lines have right angles, run around the steps and never lie on each other.
