@@ -29,17 +29,27 @@ public struct RankedNetworkLayout: GraphLayoutProvider {
         case input
     }
 
+    /// How an edge between two neighboring ranks is drawn.
+    public enum Line: String, Hashable, Sendable, Codable {
+        /// An S-curve that leaves and enters at right angles to the ranks.
+        case curved
+        /// Straight from center to center, as layers of a neural network are drawn. An edge that would touch another node stays curved.
+        case straight
+    }
+
     public let rankGap, nodeGap: Double
     public let order: Order
+    public let line: Line
 
-    public init(rankGap: Double = 52, nodeGap: Double = 24, order: Order = .fewerCrossings) {
+    public init(rankGap: Double = 52, nodeGap: Double = 24, order: Order = .fewerCrossings, line: Line = .curved) {
+        self.line = line
         self.rankGap = rankGap
         self.nodeGap = nodeGap
         self.order = order
     }
 
     public var identity: GraphLayoutIdentity {
-        .init(name: "ranked-network", version: "1", options: "rankGap=\(rankGap);nodeGap=\(nodeGap);order=\(order.rawValue)")
+        .init(name: "ranked-network", version: "1", options: "rankGap=\(rankGap);nodeGap=\(nodeGap);order=\(order.rawValue)" + (line == .curved ? "" : ";line=\(line.rawValue)"))
     }
 
     public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .direction, .nodeShapes] }
@@ -52,7 +62,10 @@ public struct RankedNetworkLayout: GraphLayoutProvider {
         var before: [Int] = [], after: [Int] = []
     }
 
-    public func layout(_ input: RankedGraph) throws -> GraphScene {
+    public func layout(_ input: RankedGraph) throws -> GraphScene { try layout(input) { _, _ in nil } }
+
+    /// - Parameter port: Where an edge meets one of its nodes, from the middle of the side, or `nil` to share the side with the other edges.
+    func layout(_ input: RankedGraph, port: (_ edge: Int, _ node: NodeID) -> Double?) throws -> GraphScene {
         let graph = input.graph
         guard rankGap.isFinite, nodeGap.isFinite, rankGap > 0, nodeGap >= 0 else { throw GraphIssue.invalidGeometry }
         for feature in GraphFeature.allCases where !capabilities.contains(feature) {
@@ -140,10 +153,21 @@ public struct RankedNetworkLayout: GraphLayoutProvider {
             }
         }
 
+        for (index, path) in paths.enumerated() where path.count > 1 {
+            for (slot, side) in [(path[0], 1), (path[path.count - 1], 0)] {
+                guard let node = slots[slot].node, let offset = port(index, graph.nodes[node].id) else { continue }
+                attach[index * 2 + side] = cross[slot] + offset
+            }
+        }
+
         let router = NetworkRouter(nodes: nodes)
-        var ranked: [Int: GraphSection] = [:]
+        var ranked: [Int: GraphSection] = [:], drawn = Set<[Int]>()
         for (index, path) in paths.enumerated() where path.count > 1 {
             guard let first = slots[path[0]].node, let last = slots[path[path.count - 1]].node else { continue }
+            if line == .straight, path.count == 2, drawn.insert(path).inserted, let section = router.straight(from: graph.nodes[first].id, to: graph.nodes[last].id) {
+                ranked[index] = graph.edges[index].source.nodeID == graph.nodes[first].id ? section : section.reversed()
+                continue
+            }
             func depth(_ node: Int) -> Double { vertical ? graph.nodes[node].height : graph.nodes[node].width }
             /// Where a line meets the outline of a node, on the side toward the later or the earlier ranks.
             func border(_ node: Int, _ across: Double, later: Bool) -> Double {

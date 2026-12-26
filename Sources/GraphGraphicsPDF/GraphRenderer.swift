@@ -36,25 +36,26 @@ public struct GraphRenderer: Sendable {
                 let radius = min(style.cornerRadius, frame.width / 2, frame.height / 2)
                 let group = item.role == .group
                 let path = CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil)
-                context.setStrokeColor((selected ? style.selection : group ? style.groupStroke : style.nodeStroke).cgColor)
+                context.setStrokeColor((selected ? style.selection : item.stroke ?? (group ? style.groupStroke : style.nodeStroke)).cgColor)
                 // Core Graphics draws a hairline for the width 0.
                 let width = style.borderWidth(item.role, selected: selected)
                 context.setLineWidth(width)
-                draw(path, fill: group ? style.groupFill : style.nodeFill, pattern: group ? style.groupPattern : style.nodePattern, stroked: width > 0, in: context)
+                draw(path, fill: item.color ?? (group ? style.groupFill : style.nodeFill), pattern: item.color != nil ? nil : group ? style.groupPattern : style.nodePattern, stroked: width > 0, in: context)
             case .outline(let section):
                 let path = CGMutablePath()
                 path.addPath(section.cgPath)
                 path.closeSubpath()
-                context.setStrokeColor((selected ? style.selection : style.nodeStroke).cgColor)
+                let group = item.role == .group
+                context.setStrokeColor((selected ? style.selection : item.stroke ?? (group ? style.groupStroke : style.nodeStroke)).cgColor)
                 let width = style.borderWidth(item.role, selected: selected)
                 context.setLineWidth(width)
-                draw(path, fill: style.nodeFill, pattern: style.nodePattern, stroked: width > 0, in: context)
+                draw(path, fill: item.color ?? (group ? style.groupFill : style.nodeFill), pattern: item.color != nil ? nil : group ? style.groupPattern : style.nodePattern, stroked: width > 0, in: context)
             case .route(let section):
                 let symbol = item.role == .node
                 let width = symbol ? min(style.lineWidth, 1.1) : style.lineWidth * (item.line?.width ?? 1) * (selected ? 2 : 1)
                 let dashes = item.line?.dashes(width: width) ?? []
                 context.setLineWidth(width)
-                context.setStrokeColor((symbol ? style.nodeLabel : selected ? style.selection : item.line?.color ?? style.edge).cgColor)
+                context.setStrokeColor((symbol ? item.color ?? style.nodeLabel : selected ? style.selection : item.line?.color ?? style.edge).cgColor)
                 if !dashes.isEmpty {
                     context.setLineDash(phase: 0, lengths: dashes.map { CGFloat($0) })
                     context.setLineCap(dashes.first == 0 ? .round : .butt)
@@ -71,8 +72,8 @@ public struct GraphRenderer: Sendable {
                 context.closePath()
                 context.fillPath()
             case .text(let string, let frame, let alignment):
-                let color = item.role == .node ? (item.isDetail ? style.nodeDetail ?? style.nodeLabel : style.nodeLabel)
-                    : item.role == .edge ? style.edgeLabel : style.groupLabel
+                let color = item.color ?? (item.role == .node ? (item.isDetail ? style.nodeDetail ?? style.nodeLabel : style.nodeLabel)
+                    : item.role == .edge ? style.edgeLabel : style.groupLabel)
                 text.draw(string, in: frame, alignment: alignment, color: color.cgColor, context: context)
             }
         }

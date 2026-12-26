@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /// The border of a placed node or group, for lines that come from any direction, clicks and icons.
-/// Every outline is convex.
+/// Every outline is convex, except for the hollow under an OR gate.
 package struct NodeOutline {
     let frame: GraphRect
     var shape = GraphNodeShape.box
@@ -9,6 +9,7 @@ package struct NodeOutline {
     package func contains(_ point: GraphPoint) -> Bool {
         guard frame.contains(point) else { return false }
         guard shape != .box else { return true }
+        if shape == .orGate, point.y > border(behind: point, side: .bottom).y { return false }
         return point.x >= border(behind: point, side: .left).x && point.x <= border(behind: point, side: .right).x
     }
 

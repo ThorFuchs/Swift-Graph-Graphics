@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="363" viewBox="-8 -8 516 363" role="img">
+<title>data-lineage</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="crm"><title>CRM</title><rect x="0" y="0" width="104" height="97" rx="6" fill="#3c8d5a" fill-opacity="0.13" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="group" data-id="shop"><title>Shop</title><rect x="0" y="125" width="104" height="119" rx="6" fill="#3c8d5a" fill-opacity="0.13" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="group" data-id="rates"><title>Exchange rates</title><rect x="0" y="272" width="104" height="75" rx="6" fill="#3c8d5a" fill-opacity="0.13" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="group" data-id="customers"><title>Clean customers</title><rect x="192" y="23.689" width="108" height="97" rx="6" fill="#2f6fb7" fill-opacity="0.13" stroke="#2f6fb7" stroke-width="1.25"/></g>
+<g class="group" data-id="orders"><title>Clean orders</title><rect x="192" y="165.822" width="108" height="97" rx="6" fill="#2f6fb7" fill-opacity="0.13" stroke="#2f6fb7" stroke-width="1.25"/></g>
+<g class="group" data-id="sales"><title>Sales per country</title><rect x="388" y="94.756" width="112" height="97" rx="6" fill="#d9822b" fill-opacity="0.13" stroke="#d9822b" stroke-width="1.25"/></g>
+<g class="edge" data-id="crm.customer_no-customers.id"><path d="M104,36C144.778,36 147.764,56.347 183.007,59.326" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="crm.full_name-customers.name"><path d="M104,58C144.778,58 147.764,78.347 183.007,81.326" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="crm.country-customers.country"><path d="M104,80C144.778,80 147.764,100.347 183.007,103.326" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="shop.order_no-orders.id"><path d="M104,161C144.784,161 147.765,196.072 183.022,201.2" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="shop.customer-orders.customer_id"><path d="M104,183C144.784,183 147.765,218.072 183.022,223.2" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="shop.amount-orders.amount_eur"><path d="M104,205C144.784,205 147.765,240.072 183.022,245.2" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="shop.currency-orders.amount_eur"><path d="M104,227C144.777,227 147.764,243.166 183.005,245.534" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="rates.currency-orders.amount_eur"><path d="M104,308C144.794,308 147.766,254.552 183.049,246.764" fill="none" stroke="#6c6c70" stroke-width="1.25" stroke-dasharray="5 3.5"/></g>
+<g class="edge" data-id="rates.rate-orders.amount_eur"><path d="M104,330C144.81,330 147.769,257.587 183.089,247.086" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customers.country-sales.country"><path d="M300,103.689C340.779,103.689 343.764,126.938 379.01,130.342" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="orders.amount_eur-sales.revenue"><path d="M300,245.822C340.8,245.822 343.767,184.717 379.064,175.829" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="crm.customer_no-customers.id"><path d="M192,59.689L182.866,62.824L183.148,55.829Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="crm.full_name-customers.name"><path d="M192,81.689L182.866,84.824L183.148,77.829Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="crm.country-customers.country"><path d="M192,103.689L182.866,106.824L183.148,99.829Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="shop.order_no-orders.id"><path d="M192,201.822L182.779,204.691L183.264,197.708Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="shop.customer-orders.customer_id"><path d="M192,223.822L182.779,226.691L183.264,219.708Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="shop.amount-orders.amount_eur"><path d="M192,245.822L182.779,248.691L183.264,241.708Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="shop.currency-orders.amount_eur"><path d="M192,245.822L182.893,249.032L183.117,242.036Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="rates.currency-orders.amount_eur"><path d="M192,245.822L183.416,250.245L182.683,243.284Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="rates.rate-orders.amount_eur"><path d="M192,245.822L183.581,250.551L182.598,243.62Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="customers.country-sales.country"><path d="M388,130.756L378.849,133.838L379.17,126.845Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="orders.amount_eur-sales.revenue"><path d="M388,174.756L379.481,179.304L378.647,172.354Z" fill="#6c6c70"/></g>
+<g class="node" data-id="crm.customer_no"><title>customer_no</title><rect x="6" y="25" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="crm.full_name"><title>full_name</title><rect x="6" y="47" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="crm.country"><title>country</title><rect x="6" y="69" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="shop.order_no"><title>order_no</title><rect x="6" y="150" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="shop.customer"><title>customer</title><rect x="6" y="172" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="shop.amount"><title>amount</title><rect x="6" y="194" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="shop.currency"><title>currency</title><rect x="6" y="216" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="rates.currency"><title>currency</title><rect x="6" y="297" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="rates.rate"><title>rate</title><rect x="6" y="319" width="92" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="customers.id"><title>id</title><rect x="198" y="48.689" width="96" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="customers.name"><title>name</title><rect x="198" y="70.689" width="96" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="customers.country"><title>country</title><rect x="198" y="92.689" width="96" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="orders.id"><title>id</title><rect x="198" y="190.822" width="96" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="orders.customer_id"><title>customer_id</title><rect x="198" y="212.822" width="96" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="orders.amount_eur"><title>amount_eur</title><rect x="198" y="234.822" width="96" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="sales.country"><title>country</title><rect x="394" y="119.756" width="100" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="sales.month"><title>month</title><rect x="394" y="141.756" width="100" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="sales.revenue"><title>revenue</title><rect x="394" y="163.756" width="100" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<text class="group-label" data-id="crm" x="52" y="17.7" text-anchor="middle" fill="#1c1c1e">CRM</text>
+<text class="group-label" data-id="shop" x="52" y="142.7" text-anchor="middle" fill="#1c1c1e">Shop</text>
+<text class="group-label" data-id="rates" x="52" y="289.7" text-anchor="middle" fill="#1c1c1e">Exchange rates</text>
+<text class="group-label" data-id="customers" x="246" y="41.389" text-anchor="middle" fill="#1c1c1e">Clean customers</text>
+<text class="group-label" data-id="orders" x="246" y="183.522" text-anchor="middle" fill="#1c1c1e">Clean orders</text>
+<text class="group-label" data-id="sales" x="444" y="112.456" text-anchor="middle" fill="#1c1c1e">Sales per country</text>
+<text class="node-label" data-id="crm.customer_no" x="14" y="40.2" text-anchor="start" fill="#1c1c1e">customer_no</text>
+<text class="node-label" data-id="crm.full_name" x="14" y="62.2" text-anchor="start" fill="#1c1c1e">full_name</text>
+<text class="node-label" data-id="crm.country" x="14" y="84.2" text-anchor="start" fill="#1c1c1e">country</text>
+<text class="node-label" data-id="shop.order_no" x="14" y="165.2" text-anchor="start" fill="#1c1c1e">order_no</text>
+<text class="node-label" data-id="shop.customer" x="14" y="187.2" text-anchor="start" fill="#1c1c1e">customer</text>
+<text class="node-label" data-id="shop.amount" x="14" y="209.2" text-anchor="start" fill="#1c1c1e">amount</text>
+<text class="node-label" data-id="shop.currency" x="14" y="231.2" text-anchor="start" fill="#1c1c1e">currency</text>
+<text class="node-label" data-id="rates.currency" x="14" y="312.2" text-anchor="start" fill="#1c1c1e">currency</text>
+<text class="node-label" data-id="rates.rate" x="14" y="334.2" text-anchor="start" fill="#1c1c1e">rate</text>
+<text class="node-label" data-id="customers.id" x="206" y="63.889" text-anchor="start" fill="#1c1c1e">id</text>
+<text class="node-label" data-id="customers.name" x="206" y="85.889" text-anchor="start" fill="#1c1c1e">name</text>
+<text class="node-label" data-id="customers.country" x="206" y="107.889" text-anchor="start" fill="#1c1c1e">country</text>
+<text class="node-label" data-id="orders.id" x="206" y="206.022" text-anchor="start" fill="#1c1c1e">id</text>
+<text class="node-label" data-id="orders.customer_id" x="206" y="228.022" text-anchor="start" fill="#1c1c1e">customer_id</text>
+<text class="node-label" data-id="orders.amount_eur" x="206" y="250.022" text-anchor="start" fill="#1c1c1e">amount_eur</text>
+<text class="node-label" data-id="sales.country" x="402" y="134.956" text-anchor="start" fill="#1c1c1e">country</text>
+<text class="node-label" data-id="sales.month" x="402" y="156.956" text-anchor="start" fill="#1c1c1e">month</text>
+<text class="node-label" data-id="sales.revenue" x="402" y="178.956" text-anchor="start" fill="#1c1c1e">revenue</text>
+</g>
+</svg>

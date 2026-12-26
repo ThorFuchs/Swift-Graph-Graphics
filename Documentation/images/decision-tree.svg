@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="617" height="285.5" viewBox="-8 -8 617 285.5" role="img">
+<title>decision-tree</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="parent/new"><title>New product, −40</title><path d="M22,164.25L58,68L210,68" fill="none" stroke="#6c6c70" stroke-width="3.125"/></g>
+<g class="edge" data-id="parent/good"><title>strong demand 50 %</title><path d="M234,68L249,68L285,18L417,18" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/fair"><title>fair demand 30 %</title><path d="M234,68L249,68L417,68" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/poor"><title>weak demand 20 %</title><path d="M234,68L249,68L285,118L417,118" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/better"><title>Improve the old one, −10</title><path d="M22,164.25L58,198.5L210,198.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/up"><title>sales grow 60 %</title><path d="M234,198.5L249,198.5L285,168L417,168" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/same"><title>sales stay 40 %</title><path d="M234,198.5L249,198.5L285,229L417,229" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/ads"><title>advertise</title><path d="M439,229L461,229L497,204L562,204" fill="none" stroke="#6c6c70" stroke-width="3.125"/></g>
+<g class="edge" data-id="parent/stop"><title>stop it</title><path d="M439,229L461,229L497,254L562,254" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/wait"><title>Do nothing</title><path d="M22,164.25L58,260.5L210,260.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="plan"><title>Decision, worth 58</title><rect x="0" y="153.25" width="22" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="new"><title>Chance, worth 58</title><path d="M222,56C228.627,56 234,61.373 234,68C234,74.627 228.627,80 222,80C215.373,80 210,74.627 210,68C210,61.373 215.373,56 222,56Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="good"><title>Result, worth 160</title><path d="M417,18L435,9L435,27L417,18Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="fair"><title>Result, worth 60</title><path d="M417,68L435,59L435,77L417,68Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="poor"><title>Result, worth 0</title><path d="M417,118L435,109L435,127L417,118Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="better"><title>Chance, worth 42</title><path d="M222,186.5C228.627,186.5 234,191.873 234,198.5C234,205.127 228.627,210.5 222,210.5C215.373,210.5 210,205.127 210,198.5C210,191.873 215.373,186.5 222,186.5Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="up"><title>Result, worth 70</title><path d="M417,168L435,159L435,177L417,168Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="same"><title>Decision, worth 25</title><rect x="417" y="218" width="22" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ads"><title>Result, worth 25</title><path d="M562,204L580,195L580,213L562,204Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="stop"><title>Result, worth 5</title><path d="M562,254L580,245L580,263L562,254Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="wait"><title>Result, worth 20</title><path d="M210,260.5L228,251.5L228,269.5L210,260.5Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="edge-label" data-id="parent/new" x="114" y="61.7" text-anchor="middle" fill="#1c1c1e">New product, −40</text>
+<text class="edge-label" data-id="parent/good" x="349" y="11.7" text-anchor="middle" fill="#1c1c1e">strong demand 50 %</text>
+<text class="edge-label" data-id="parent/fair" x="340" y="61.7" text-anchor="middle" fill="#1c1c1e">fair demand 30 %</text>
+<text class="edge-label" data-id="parent/poor" x="345.5" y="111.7" text-anchor="middle" fill="#1c1c1e">weak demand 20 %</text>
+<text class="edge-label" data-id="parent/better" x="132" y="192.2" text-anchor="middle" fill="#1c1c1e">Improve the old one, −10</text>
+<text class="edge-label" data-id="parent/up" x="336.5" y="161.7" text-anchor="middle" fill="#1c1c1e">sales grow 60 %</text>
+<text class="edge-label" data-id="parent/same" x="334.5" y="222.7" text-anchor="middle" fill="#1c1c1e">sales stay 40 %</text>
+<text class="edge-label" data-id="parent/ads" x="527.5" y="197.7" text-anchor="middle" fill="#1c1c1e">advertise</text>
+<text class="edge-label" data-id="parent/stop" x="518.5" y="247.7" text-anchor="middle" fill="#1c1c1e">stop it</text>
+<text class="edge-label" data-id="parent/wait" x="93" y="254.2" text-anchor="middle" fill="#1c1c1e">Do nothing</text>
+<text class="node-label" data-id="plan" x="11" y="189.95" text-anchor="middle" fill="#1c1c1e">58</text>
+<text class="node-label" data-id="new" x="222" y="94.7" text-anchor="middle" fill="#1c1c1e">58</text>
+<text class="node-label" data-id="good" x="451" y="22.2" text-anchor="middle" fill="#1c1c1e">160</text>
+<text class="node-label" data-id="fair" x="449" y="72.2" text-anchor="middle" fill="#1c1c1e">60</text>
+<text class="node-label" data-id="poor" x="445" y="122.2" text-anchor="middle" fill="#1c1c1e">0</text>
+<text class="node-label" data-id="better" x="222" y="225.2" text-anchor="middle" fill="#1c1c1e">42</text>
+<text class="node-label" data-id="up" x="448.5" y="172.2" text-anchor="middle" fill="#1c1c1e">70</text>
+<text class="node-label" data-id="same" x="428" y="254.7" text-anchor="middle" fill="#1c1c1e">25</text>
+<text class="node-label" data-id="ads" x="593.5" y="208.2" text-anchor="middle" fill="#1c1c1e">25</text>
+<text class="node-label" data-id="stop" x="590" y="258.2" text-anchor="middle" fill="#1c1c1e">5</text>
+<text class="node-label" data-id="wait" x="241.5" y="264.7" text-anchor="middle" fill="#1c1c1e">20</text>
+</g>
+</svg>

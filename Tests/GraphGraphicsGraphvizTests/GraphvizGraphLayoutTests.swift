@@ -74,7 +74,7 @@ private func distanceToBorder(_ point: GraphPoint, _ frame: GraphRect) -> Double
 
     @Test(arguments: GraphvizGraphLayout.Engine.allCases, [GraphDirection.down, .right]) func linesEndAtTheOutline(engine: GraphvizGraphLayout.Engine, direction: GraphDirection) throws {
         let shapes = GraphNodeShape.allCases
-        let nodes = try (0..<12).map { try MeasuredNode(id: .init("n\($0)"), label: "", width: Double(60 + $0 * 17 % 80), height: Double(30 + $0 * 11 % 50), shape: shapes[$0 % 4]) }
+        let nodes = try (0..<12).map { try MeasuredNode(id: .init("n\($0)"), label: "", width: Double(60 + $0 * 17 % 80), height: Double(30 + $0 * 11 % 50), shape: shapes[$0 % 8]) }
         let edges = (0..<18).map { MeasuredEdge(id: .init("e\($0)"), source: .node(.init("n\($0 * 5 % 12)")), target: .node(.init("n\(($0 * 7 + 3) % 12)")), arrows: $0 % 3 == 0 ? .both : .forward) }
         let graph = try MeasuredGraph(direction: engine == .dot ? direction : .down, nodes: nodes, edges: edges), scene = try GraphvizGraphLayout(engine).layout(graph)
         for edge in scene.edges where !scene.diagnostics.contains(where: { $0.element == "edge \(edge.id)" }) {

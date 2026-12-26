@@ -1,0 +1,247 @@
+[
+  {
+    "node": {
+      "id": "plan",
+      "label": "",
+      "width": 22,
+      "height": 22,
+      "caption": {
+        "text": "58",
+        "width": 15,
+        "height": 15
+      },
+      "spokenName": "Decision, worth 58"
+    },
+    "kind": "decision"
+  },
+  {
+    "node": {
+      "id": "new",
+      "label": "",
+      "width": 24,
+      "height": 24,
+      "caption": {
+        "text": "58",
+        "width": 15,
+        "height": 15
+      },
+      "spokenName": "Chance, worth 58"
+    },
+    "kind": "chance",
+    "parent": "plan",
+    "branch": {
+      "text": "New product, −40",
+      "width": 104,
+      "height": 15
+    },
+    "value": -40,
+    "line": {
+      "width": 2.5
+    }
+  },
+  {
+    "node": {
+      "id": "good",
+      "label": "",
+      "width": 18,
+      "height": 18,
+      "caption": {
+        "text": "160",
+        "width": 20,
+        "height": 15
+      },
+      "spokenName": "Result, worth 160"
+    },
+    "kind": "result",
+    "parent": "new",
+    "branch": {
+      "text": "strong demand 50 %",
+      "width": 120,
+      "height": 15
+    },
+    "probability": 0.5,
+    "value": 160
+  },
+  {
+    "node": {
+      "id": "fair",
+      "label": "",
+      "width": 18,
+      "height": 18,
+      "caption": {
+        "text": "60",
+        "width": 16,
+        "height": 15
+      },
+      "spokenName": "Result, worth 60"
+    },
+    "kind": "result",
+    "parent": "new",
+    "branch": {
+      "text": "fair demand 30 %",
+      "width": 102,
+      "height": 15
+    },
+    "probability": 0.3,
+    "value": 60
+  },
+  {
+    "node": {
+      "id": "poor",
+      "label": "",
+      "width": 18,
+      "height": 18,
+      "caption": {
+        "text": "0",
+        "width": 8,
+        "height": 15
+      },
+      "spokenName": "Result, worth 0"
+    },
+    "kind": "result",
+    "parent": "new",
+    "branch": {
+      "text": "weak demand 20 %",
+      "width": 113,
+      "height": 15
+    },
+    "probability": 0.2,
+    "value": 0
+  },
+  {
+    "node": {
+      "id": "better",
+      "label": "",
+      "width": 24,
+      "height": 24,
+      "caption": {
+        "text": "42",
+        "width": 16,
+        "height": 15
+      },
+      "spokenName": "Chance, worth 42"
+    },
+    "kind": "chance",
+    "parent": "plan",
+    "branch": {
+      "text": "Improve the old one, −10",
+      "width": 140,
+      "height": 15
+    },
+    "value": -10
+  },
+  {
+    "node": {
+      "id": "up",
+      "label": "",
+      "width": 18,
+      "height": 18,
+      "caption": {
+        "text": "70",
+        "width": 15,
+        "height": 15
+      },
+      "spokenName": "Result, worth 70"
+    },
+    "kind": "result",
+    "parent": "better",
+    "branch": {
+      "text": "sales grow 60 %",
+      "width": 95,
+      "height": 15
+    },
+    "probability": 0.6,
+    "value": 70
+  },
+  {
+    "node": {
+      "id": "same",
+      "label": "",
+      "width": 22,
+      "height": 22,
+      "caption": {
+        "text": "25",
+        "width": 15,
+        "height": 15
+      },
+      "spokenName": "Decision, worth 25"
+    },
+    "kind": "decision",
+    "parent": "better",
+    "branch": {
+      "text": "sales stay 40 %",
+      "width": 91,
+      "height": 15
+    },
+    "probability": 0.4
+  },
+  {
+    "node": {
+      "id": "ads",
+      "label": "",
+      "width": 18,
+      "height": 18,
+      "caption": {
+        "text": "25",
+        "width": 15,
+        "height": 15
+      },
+      "spokenName": "Result, worth 25"
+    },
+    "kind": "result",
+    "parent": "same",
+    "branch": {
+      "text": "advertise",
+      "width": 53,
+      "height": 15
+    },
+    "value": 25,
+    "line": {
+      "width": 2.5
+    }
+  },
+  {
+    "node": {
+      "id": "stop",
+      "label": "",
+      "width": 18,
+      "height": 18,
+      "caption": {
+        "text": "5",
+        "width": 8,
+        "height": 15
+      },
+      "spokenName": "Result, worth 5"
+    },
+    "kind": "result",
+    "parent": "same",
+    "branch": {
+      "text": "stop it",
+      "width": 35,
+      "height": 15
+    },
+    "value": 5
+  },
+  {
+    "node": {
+      "id": "wait",
+      "label": "",
+      "width": 18,
+      "height": 18,
+      "caption": {
+        "text": "20",
+        "width": 15,
+        "height": 15
+      },
+      "spokenName": "Result, worth 20"
+    },
+    "kind": "result",
+    "parent": "plan",
+    "branch": {
+      "text": "Do nothing",
+      "width": 62,
+      "height": 15
+    },
+    "value": 20
+  }
+]

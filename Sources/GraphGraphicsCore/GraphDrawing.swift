@@ -2,8 +2,8 @@
 
 /// The drawing instructions of a scene, shared by SwiftUI, PDF and SVG.
 ///
-/// Order, back to front: group boxes (parents first), connections, arrowheads, node boxes, symbols,
-/// and labels of groups, edges and nodes. Constraints aren't drawn.
+/// Order, back to front: groups (parents first), connections, arrowheads, nodes, symbols, labels of
+/// groups, edges and nodes, and the legend. Constraints aren't drawn.
 public struct GraphDrawing: Sendable {
     public enum Role: Hashable, Sendable { case group, edge, node }
 
@@ -27,6 +27,10 @@ public struct GraphDrawing: Sendable {
         public var isDetail = false
         /// How a route is stroked, and the color of a marker, or `nil` for the line of the style.
         public var line: GraphLine?
+        /// What the caller's colors change, or `nil` for the color of the style: the fill of a box or an outline, or the color of text and symbols.
+        public var color: GraphColor?
+        /// The border of a box or an outline, or `nil` for the color of the style.
+        public var stroke: GraphColor?
     }
 
     public let items: [Item]
@@ -39,6 +43,7 @@ public struct GraphDrawing: Sendable {
         for group in scene.groups {
             if let label = group.label { labels.append(.init(element: .group(group.id), role: .group, shape: .text(label.text, label.frame, .center))) }
         }
+        let paper = style.paper
         for edge in scene.edges where !edge.isConstraint {
             let id = GraphElementID.edge(edge.id)
             // An arrowhead stays clearly wider than its line.
@@ -52,11 +57,21 @@ public struct GraphDrawing: Sendable {
                     markers.append(.init(element: id, role: .edge, shape: marker, line: edge.line))
                 }
             }
+            // Marks stand at the outer ends of the route.
+            if let mark = edge.sourceEnd, let section = edge.sections.first {
+                routes += mark.strokes(at: section.start, from: section.flattened()[1]).map { .init(element: id, role: .edge, shape: .route($0), line: edge.line?.color.map { .init(color: $0) }) }
+            }
+            if let mark = edge.targetEnd, let section = edge.sections.last {
+                routes += mark.strokes(at: section.end, from: section.flattened().dropLast().last ?? section.start).map { .init(element: id, role: .edge, shape: .route($0), line: edge.line?.color.map { .init(color: $0) }) }
+            }
             if let label = edge.label { labels.append(.init(element: id, role: .edge, shape: .text(label.text, label.frame, .center))) }
         }
-        let boxes = scene.nodes.map { Item(element: .node($0.id), role: .node, shape: $0.value.shape.outline(in: $0.frame).map { .outline($0) } ?? .box($0.frame)) }
+        let boxes = scene.nodes.map {
+            Item(element: .node($0.id), role: .node, shape: $0.value.shape.outline(in: $0.frame).map { .outline($0) } ?? .box($0.frame), color: $0.value.color, stroke: $0.value.color)
+        }
         var symbols: [Item] = []
         for node in scene.nodes {
+            let ink = node.value.color.map { style.ink(on: $0, paper: paper) }
             // Lines of text start at the side of a box. Other shapes have no straight side to start at.
             var frame = node.frame, alignment = node.value.shape == .box ? style.nodeAlignment : .center
             if let symbol = node.value.symbol {
@@ -64,7 +79,7 @@ public struct GraphDrawing: Sendable {
                 let size = min(GraphSymbol.size, frame.height, frame.width)
                 let inset = node.value.label.isEmpty ? (frame.width - size) / 2 : min(style.nodePadding + node.outline.inset(height: size), max(0, frame.width - size) / 2)
                 let origin = GraphPoint(x: frame.x + inset, y: frame.center.y - size / 2)
-                symbols += symbol.strokes.map { .init(element: .node(node.id), role: .node, shape: .route($0.scaled(by: size, origin: origin))) }
+                symbols += symbol.strokes.map { .init(element: .node(node.id), role: .node, shape: .route($0.scaled(by: size, origin: origin)), color: ink) }
                 let used = inset + size + GraphSymbol.spacing
                 frame = .init(x: frame.x + used, y: frame.y, width: max(0, frame.width - used - inset), height: frame.height)
                 alignment = .leading
@@ -74,15 +89,56 @@ public struct GraphDrawing: Sendable {
             // One text per line of the label, in equal parts of the height inside the padding.
             let lines = node.value.label.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
             let spare = max(0, frame.height - Double(lines.count) * style.font.size * 1.25) / 2
-            let padding = lines.count > 1 ? min(style.nodePadding, frame.height / 4, spare) : 0, height = (frame.height - 2 * padding) / Double(max(1, lines.count))
+            // In a circle the lines stay together, because it gets narrow at the top.
+            let padding = lines.count > 1 ? node.value.shape == .circle ? spare : min(style.nodePadding, frame.height / 4, spare) : 0, height = (frame.height - 2 * padding) / Double(max(1, lines.count))
             for (index, line) in lines.enumerated() where !line.isEmpty {
                 let part = GraphRect(x: frame.x, y: frame.y + padding + Double(index) * height, width: frame.width, height: height)
-                labels.append(.init(element: .node(node.id), role: .node, shape: .text(line, part, alignment), isDetail: index >= lines.count - node.value.detailLines))
+                labels.append(.init(element: .node(node.id), role: .node, shape: .text(line, part, alignment), isDetail: index >= lines.count - node.value.detailLines, color: ink))
             }
+            if let caption = node.caption { labels += Self.lines(of: caption, element: .node(node.id), role: .node) }
         }
-        let groups = scene.groups.map { Item(element: .group($0.id), role: .group, shape: .box($0.frame)) }
-        items = groups + routes + markers + boxes + symbols + labels
+        let groups = scene.groups.map { Item(element: .group($0.id), role: .group, shape: $0.outline.map { .outline($0) } ?? .box($0.frame), color: $0.color?.opacity(0.13), stroke: $0.color) }
+        var legend: [Item] = []
+        for (index, item) in scene.legend.enumerated() {
+            let id = GraphElementID.legend(index), frame = item.sample
+            if let line = item.entry.line {
+                let y = frame.center.y
+                legend.append(.init(element: id, role: .edge, shape: .route(.init(start: .init(x: frame.x, y: y), segments: [.line(to: .init(x: frame.maxX, y: y))])), line: line))
+            } else {
+                legend.append(.init(element: id, role: .node, shape: item.entry.shape.outline(in: frame).map { .outline($0) } ?? .box(frame), color: item.entry.color, stroke: item.entry.color))
+            }
+            legend.append(.init(element: id, role: .edge, shape: .text(item.entry.label.text, item.text, .leading)))
+        }
+        items = groups + routes + markers + boxes + symbols + labels + legend
         canvas = scene.bounds.insetBy(-max(style.margin, style.lineWidth, style.borderWidth(.node), widest))
+    }
+}
+
+private extension GraphDrawing {
+    /// A label outside of a box, with one text per line.
+    static func lines(of label: GraphScene.Label, element: GraphElementID, role: Role) -> [Item] {
+        let lines = label.text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init), height = label.frame.height / Double(max(1, lines.count))
+        return lines.enumerated().filter { !$1.isEmpty }.map { index, line in
+            let part = GraphRect(x: label.frame.x, y: label.frame.y + Double(index) * height, width: label.frame.width, height: height)
+            // It stands on the page like the label of an edge.
+            return .init(element: element, role: role, shape: .text(line, part, .center), isDetail: index > 0)
+        }
+    }
+}
+
+extension GraphStyle {
+    /// The background, or what it probably is: dark words stand on a light page.
+    var paper: GraphColor {
+        let white = GraphColor(hex: 0xFFFFFF), black = GraphColor(hex: 0)
+        return background.map { $0.over(white) } ?? (nodeLabel.contrast(with: white) > nodeLabel.contrast(with: black) ? white : black)
+    }
+
+    /// The color of words on a node that the caller has colored.
+    func ink(on color: GraphColor, paper: GraphColor) -> GraphColor {
+        let ground = color.over(paper)
+        guard nodeLabel.contrast(with: ground) < 4.5 else { return nodeLabel }
+        let white = GraphColor(hex: 0xFFFFFF), black = GraphColor(hex: 0)
+        return white.contrast(with: ground) >= black.contrast(with: ground) ? white : black
     }
 }
 

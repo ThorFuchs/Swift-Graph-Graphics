@@ -1,0 +1,241 @@
+{
+  "hazard": {
+    "id": "hazard",
+    "label": "Petrol in a tank",
+    "width": 105,
+    "height": 29
+  },
+  "event": {
+    "id": "event",
+    "label": "Petrol\nleaks out",
+    "width": 86,
+    "height": 86,
+    "shape": "circle",
+    "color": {
+      "red": 0.7765,
+      "green": 0.2745,
+      "blue": 0.2353,
+      "alpha": 1
+    }
+  },
+  "threats": [
+    {
+      "end": {
+        "id": "rust",
+        "label": "Rust",
+        "width": 104,
+        "height": 29,
+        "color": {
+          "red": 0.9725,
+          "green": 0.8745,
+          "blue": 0.7608,
+          "alpha": 1
+        }
+      },
+      "barriers": [
+        {
+          "id": "coat",
+          "label": "Coating",
+          "width": 65,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        },
+        {
+          "id": "check",
+          "label": "Yearly check",
+          "width": 94,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        }
+      ]
+    },
+    {
+      "end": {
+        "id": "over",
+        "label": "Overfilling",
+        "width": 104,
+        "height": 29,
+        "color": {
+          "red": 0.9725,
+          "green": 0.8745,
+          "blue": 0.7608,
+          "alpha": 1
+        }
+      },
+      "barriers": [
+        {
+          "id": "level",
+          "label": "Level alarm",
+          "width": 85,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        },
+        {
+          "id": "valve",
+          "label": "Shut-off",
+          "width": 67,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        }
+      ]
+    },
+    {
+      "end": {
+        "id": "crash",
+        "label": "Vehicle hits tank",
+        "width": 104,
+        "height": 29,
+        "color": {
+          "red": 0.9725,
+          "green": 0.8745,
+          "blue": 0.7608,
+          "alpha": 1
+        }
+      },
+      "barriers": [
+        {
+          "id": "post",
+          "label": "Steel posts",
+          "width": 83,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        }
+      ]
+    }
+  ],
+  "consequences": [
+    {
+      "end": {
+        "id": "fire",
+        "label": "Fire",
+        "width": 112,
+        "height": 29,
+        "color": {
+          "red": 0.9647,
+          "green": 0.8275,
+          "blue": 0.8275,
+          "alpha": 1
+        }
+      },
+      "barriers": [
+        {
+          "id": "spark",
+          "label": "No open flames",
+          "width": 110,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        },
+        {
+          "id": "foam",
+          "label": "Foam system",
+          "width": 96,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        }
+      ]
+    },
+    {
+      "end": {
+        "id": "soil",
+        "label": "Polluted soil",
+        "width": 112,
+        "height": 29,
+        "color": {
+          "red": 0.9647,
+          "green": 0.8275,
+          "blue": 0.8275,
+          "alpha": 1
+        }
+      },
+      "barriers": [
+        {
+          "id": "tray",
+          "label": "Drip tray",
+          "width": 69,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        }
+      ]
+    },
+    {
+      "end": {
+        "id": "hurt",
+        "label": "Injured people",
+        "width": 112,
+        "height": 29,
+        "color": {
+          "red": 0.9647,
+          "green": 0.8275,
+          "blue": 0.8275,
+          "alpha": 1
+        }
+      },
+      "barriers": [
+        {
+          "id": "alarm",
+          "label": "Gas alarm",
+          "width": 78,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        },
+        {
+          "id": "exit",
+          "label": "Escape route",
+          "width": 95,
+          "height": 29,
+          "color": {
+            "red": 0.9098,
+            "green": 0.8902,
+            "blue": 0.9529,
+            "alpha": 1
+          }
+        }
+      ]
+    }
+  ]
+}

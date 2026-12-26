@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545.585" height="323.978" viewBox="-8 -8 545.585 323.978" role="img">
+<title>concept-map</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="c0"><title>have</title><path d="M172.326,156.134L221.59,157.131" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="c1"><title>contain</title><path d="M291.588,158.796L332.527,159.959" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="c2"><title>absorbs</title><path d="M426.524,163.377L471.594,165.451" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="c3"><title>take up</title><path d="M117.531,141.078L61.948,111.551" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="c4"><title>produce</title><path d="M145.071,141.078L146.815,37.999" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="c5"><title>release</title><path d="M143.768,170.078L136.476,270.002" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="c6"><title>breathe</title><path d="M80.625,242.635L112.763,272.817" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="c7"><title>eat</title><path d="M81.101,213.635L122.257,176.139" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="c0"><path d="M230.588,157.313L221.519,160.63L221.661,153.632Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="c1"><path d="M341.524,160.214L332.428,163.457L332.627,156.46Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="c2"><path d="M480.585,165.865L471.433,168.948L471.755,161.955Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="c3"><path d="M54,107.329L63.59,108.46L60.306,114.642Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="c4"><path d="M146.967,29L150.314,38.058L143.316,37.94Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="c5"><path d="M135.821,278.978L132.986,269.747L139.967,270.257Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="c6"><path d="M119.323,278.978L110.367,275.368L115.159,270.266Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="c7"><path d="M128.91,170.078L124.615,178.727L119.9,173.552Z" fill="#6c6c70"/></g>
+<g class="node" data-id="Plants"><title>Plants</title><rect x="117.326" y="141.078" width="55" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Light"><title>Light</title><rect x="480.585" y="152.493" width="49" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Sugar"><title>Sugar</title><rect x="120.212" y="0" width="54" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Oxygen"><title>Oxygen</title><rect x="102.763" y="278.978" width="64" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Leaves"><title>Leaves</title><rect x="230.588" y="143.43" width="61" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Chlorophyll"><title>Chlorophyll</title><rect x="341.524" y="146.921" width="85" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Water"><title>Water</title><rect x="0" y="78.486" width="54" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Animals"><title>Animals</title><rect x="32.685" y="213.635" width="65" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="edge-label" data-id="c0" x="201.219" y="172.703" text-anchor="middle" fill="#1c1c1e">have</text>
+<text class="edge-label" data-id="c1" x="316.213" y="175.793" text-anchor="middle" fill="#1c1c1e">contain</text>
+<text class="edge-label" data-id="c2" x="452.976" y="181.38" text-anchor="middle" fill="#1c1c1e">absorbs</text>
+<text class="edge-label" data-id="c3" x="95.371" y="110.321" text-anchor="middle" fill="#1c1c1e">take up</text>
+<text class="edge-label" data-id="c4" x="174.139" y="89.715" text-anchor="middle" fill="#1c1c1e">produce</text>
+<text class="edge-label" data-id="c5" x="165.217" y="230.583" text-anchor="middle" fill="#1c1c1e">release</text>
+<text class="edge-label" data-id="c6" x="80.087" y="279.978" text-anchor="middle" fill="#1c1c1e">breathe</text>
+<text class="edge-label" data-id="c7" x="115.515" y="207.592" text-anchor="middle" fill="#1c1c1e">eat</text>
+<text class="node-label" data-id="Plants" x="144.826" y="159.778" text-anchor="middle" fill="#1c1c1e">Plants</text>
+<text class="node-label" data-id="Light" x="505.085" y="171.193" text-anchor="middle" fill="#1c1c1e">Light</text>
+<text class="node-label" data-id="Sugar" x="147.212" y="18.7" text-anchor="middle" fill="#1c1c1e">Sugar</text>
+<text class="node-label" data-id="Oxygen" x="134.763" y="297.678" text-anchor="middle" fill="#1c1c1e">Oxygen</text>
+<text class="node-label" data-id="Leaves" x="261.088" y="162.13" text-anchor="middle" fill="#1c1c1e">Leaves</text>
+<text class="node-label" data-id="Chlorophyll" x="384.024" y="165.621" text-anchor="middle" fill="#1c1c1e">Chlorophyll</text>
+<text class="node-label" data-id="Water" x="27" y="97.186" text-anchor="middle" fill="#1c1c1e">Water</text>
+<text class="node-label" data-id="Animals" x="65.185" y="232.335" text-anchor="middle" fill="#1c1c1e">Animals</text>
+</g>
+</svg>

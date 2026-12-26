@@ -25,6 +25,7 @@ import UniformTypeIdentifiers
 enum Profile: String, CaseIterable, Identifiable {
     case controlFlow = "Control flow (dot)", network = "Network (force)", topology = "Network topology"
     case indented = "Indented tree", tidy = "Tidy tree", radial = "Radial tree", mindMap = "Mind map"
+    case values = "Network with values", decision = "Decision tree", tables = "Entity relationship"
     case organization = "Organization chart", family = "Family tree"
     var id: Self { self }
 
@@ -61,6 +62,36 @@ enum Profile: String, CaseIterable, Identifiable {
         case .tidy: return try TidyTreeLayout().layout(Self.tree(text))
         case .radial: return try RadialTreeLayout().layout(Self.tree(text))
         case .mindMap: return try MindMapLayout().layout(Self.tree(text))
+        case .values:
+            let cities = [("Berlin", 37, 0), ("Hamburg", 19, 0), ("Leipzig", 6, 0), ("München", 15, 1), ("Nürnberg", 5, 1), ("Stuttgart", 6, 1)] as [(String, Double, Int)]
+            let colors = [GraphColor(hex: 0x2F6FB7), .init(hex: 0xD9822B)], names = ["North", "South"]
+            return try ForceNetworkLayout().layout(MeasuredGraph(nodes: cities.map { city in
+                let side = GraphValueScale.side(city.1, maximum: 37)
+                return try .init(id: .init(city.0), label: "", width: side, height: side, group: .init(names[city.2]), shape: .circle, color: colors[city.2], caption: text.measure(city.0))
+            }, groups: zip(names, colors).map { .init(id: .init($0), label: text.measure($0), color: $1) }, edges: [(0, 1, 9), (0, 2, 5), (3, 4, 6), (3, 5, 4), (0, 3, 7), (2, 4, 2)].map { a, b, weight in
+                .init(id: .init("\(a)-\(b)"), source: .node(.init(cities[a].0)), target: .node(.init(cities[b].0)), arrows: .none, line: .init(width: GraphValueScale.width(weight, maximum: 9)))
+            })).withLegend(zip(names, colors).map { .init(text.measure($0), color: $1) })
+        case .decision:
+            func point(_ id: NodeID, _ kind: DecisionPoint.Kind, _ parent: NodeID? = nil, _ branch: String = "", _ share: Double? = nil, _ value: Double? = nil) throws -> DecisionPoint {
+                .init(try .init(id: id, label: "", width: 22, height: 22), kind: kind, parent: parent, branch: branch.isEmpty ? nil : text.measure(branch), probability: share, value: value)
+            }
+            let points = try [point("start", .decision), point("new", .chance, "start", "New product, −40", nil, -40), point("good", .result, "new", "strong demand 60 %", 0.6, 150),
+                              point("bad", .result, "new", "weak demand 40 %", 0.4, 10), point("keep", .result, "start", "Keep the old one", nil, 30)]
+            // Compute first, then write the numbers down and draw the best way thicker.
+            let values = try DecisionValues(points)
+            return try DecisionTreeLayout().layout(points.map { point in
+                let worth = (values.expected[point.node.id] ?? 0).formatted(.number.precision(.fractionLength(0)))
+                return .init(try .init(id: point.node.id, label: "", width: 22, height: 22, caption: text.measure(worth), spokenName: "\(point.kind.rawValue), worth \(worth)"), kind: point.kind,
+                             parent: point.parent, branch: point.branch, line: values.best.contains(point.node.id) ? .thick : nil)
+            })
+        case .tables:
+            func table(_ id: String, _ rows: [String]) throws -> TableGraph.Table {
+                .init(id: .init(id), title: text.measure(id), rows: try rows.map { try text.node(id: .init("\(id).\($0)"), label: $0, verticalPadding: 3) })
+            }
+            return try TableGraphLayout().layout(.init(tables: [table("Customer", ["id", "name"]), table("Order", ["id", "customer", "date"]), table("Item", ["order", "amount"])], links: [
+                .init(id: "places", source: .node("Customer.id"), target: .node("Order.customer"), sourceEnd: .one, targetEnd: .zeroOrMany, label: text.measure("places")),
+                .init(id: "contains", source: .node("Order.id"), target: .node("Item.order"), sourceEnd: .one, targetEnd: .oneOrMany, label: text.measure("contains")),
+            ]))
         case .organization:
             let people = [("Mira", nil, false), ("Ole", "Mira", true), ("Jon", "Mira", false), ("Lea", "Mira", false), ("Ana", "Jon", false), ("Max", "Lea", false),
                           ("Eva", "Lea", false)] as [(String, String?, Bool)]

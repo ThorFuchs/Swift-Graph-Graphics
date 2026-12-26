@@ -6,7 +6,7 @@ Draws graphs and ordered trees from measured data, natively in SwiftUI, PDF and 
 
 | Product | Contents |
 | --- | --- |
-| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map, work breakdown, cause and effect, containment, structured data, tournament, organization, family), network layouts (circular, force, clustered, radial, ranked, process chain, process cycle, swimlanes), SVG export, hit testing and keyboard navigation. No dependencies. |
+| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map, work breakdown, cause and effect, containment, structured data, tournament, organization, family, decision, fault tree, bow-tie), tables with rows (entity relationship, data lineage), network layouts (circular, force, clustered, radial, rings, two columns, bundled, causal loop, ranked, process chain, process cycle, swimlanes), SVG export, hit testing and keyboard navigation. No dependencies. |
 | **GraphGraphicsPDF** | Text measurement with Core Text, PDF and bitmaps |
 | **GraphGraphicsSwiftUI** | `GraphSceneView` and the interactive `GraphBrowser` with accessibility |
 | **GraphGraphicsGraphviz** | Automatic layout of graphs with [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) 0.3 or later. Needs the package trait `Graphviz`. |
@@ -36,6 +36,10 @@ Networks are placed without any dependency:
 let scene = try ClusteredNetworkLayout().layout(graph)   // a MeasuredGraph
 ```
 
+Size, color and line width can carry values, with groups as hulls and a legend:
+
+![A network with values, two groups and a legend](Documentation/images/valued-network.svg)
+
 Processes run through the lanes of the people who do the work:
 
 ![An order that passes customer, sales, finance and warehouse](Documentation/images/swimlane.svg)
@@ -49,6 +53,12 @@ Organizations have assistants and second reporting lines, and families have two 
 ![An organization with two assistants and a dashed second line](Documentation/images/organization-chart.svg)
 
 ![Four generations of a family](Documentation/images/family-tree.svg)
+
+Decision trees compute their expected values, and tables link row to row:
+
+![A decision tree with probabilities, values and a thick best branch](Documentation/images/decision-tree.svg)
+
+![An entity-relationship diagram in crow's foot notation](Documentation/images/entity-relationship.svg)
 
 A control flow with the usual shapes for start, decision and data needs no Graphviz either, if you say which rank a step is on:
 

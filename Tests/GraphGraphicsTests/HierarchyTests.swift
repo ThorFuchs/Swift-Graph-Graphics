@@ -217,7 +217,7 @@ private func holds(_ outer: GraphRect, _ inner: GraphRect) -> Bool {
         return try MeasuredGraph(
             nodes: (0..<count).map { index in
                 try .init(id: .init("s\(index)"), label: "", width: Double(Int.random(in: 30...180, using: &random)), height: Double(Int.random(in: 20...70, using: &random)),
-                          shape: GraphNodeShape.allCases[index % 4])
+                          shape: GraphNodeShape.allCases[index % 8])
             },
             edges: (0..<count).map { .init(id: .init("e\($0)"), source: .node(.init("s\($0)")), target: .node(.init("s\(($0 + 1) % count)")),
                                            label: labels ? .init("then", width: Double(Int.random(in: 20...150, using: &random)), height: 15) : nil) })

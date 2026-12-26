@@ -11,13 +11,15 @@ struct RowCard {
     let rows: [MeasuredNode]
     let padding: Double
 
-    init(id: GroupID, title: MeasuredLabel? = nil, rows: [MeasuredNode], padding: Double) throws {
+    init(id: GroupID, title: MeasuredLabel? = nil, rows: [MeasuredNode], padding: Double, minimumWidth: Double = 0) throws {
         self.id = id
         self.title = title
         self.padding = padding
-        let width = rows.map(\.width).max() ?? 0
+        let width = max(rows.map(\.width).max() ?? 0, minimumWidth - 2 * padding)
         self.rows = try rows.map {
-            try .init(id: $0.id, label: $0.label, width: width, height: $0.height, ports: $0.ports, group: id, symbol: $0.symbol, detailLines: $0.detailLines)
+            if $0.shape != .box { throw GraphIssue.unsupported(.nodeShapes, provider: "card", element: .node($0.id)) }
+            if $0.caption != nil { throw GraphIssue.unsupported(.captions, provider: "card", element: .node($0.id)) }
+            return try $0.placed(in: id, width: width)
         }
     }
 

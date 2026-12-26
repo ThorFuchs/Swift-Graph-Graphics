@@ -39,6 +39,19 @@ func images(in folder: URL) throws {
         ("network-topology", try ClusteredNetworkLayout().layout(read(MeasuredGraph.self, "network-topology"))),
         ("radial-network", try RadialNetworkLayout().layout(read(RootedGraph.self, "radial-network"))),
         ("rank-constrained-network", try RankedNetworkLayout().layout(read(RankedGraph.self, "rank-constrained-network"))),
+        ("valued-network", try ForceNetworkLayout().layout(read(MeasuredGraph.self, "valued-network"))),
+        ("ring-network", try RingNetworkLayout().layout(read(RingNetwork.self, "ring-network"))
+            .withLegend(read([GraphLegendEntry].self, "network-legend"))),
+        ("bipartite-network", try BipartiteNetworkLayout().layout(read(BipartiteGraph.self, "bipartite-network"))),
+        ("concept-map", try ForceNetworkLayout().layout(read(MeasuredGraph.self, "concept-map"))),
+        ("neural-network", try RankedNetworkLayout(rankGap: 90, nodeGap: 14, line: .straight).layout(read(RankedGraph.self, "neural-network"))),
+        ("bundled-network", try BundledNetworkLayout().layout(read(MeasuredGraph.self, "bundled-network"))),
+        ("causal-loop", try CausalLoopLayout().layout(read(CausalGraph.self, "causal-loop"))),
+        ("decision-tree", try DecisionTreeLayout().layout(read([DecisionPoint].self, "decision-tree"))),
+        ("fault-tree", try FaultTreeLayout().layout(read([FaultEvent].self, "fault-tree"))),
+        ("bow-tie", try BowTieLayout().layout(read(BowTie.self, "bow-tie"))),
+        ("entity-relationship", try TableGraphLayout().layout(read(TableGraph.self, "entity-relationship"))),
+        ("data-lineage", try TableGraphLayout().layout(read(TableGraph.self, "data-lineage"))),
         ("process-chain", try ProcessChainLayout(stepsPerRow: 4).layout(read(MeasuredGraph.self, "process-chain"))),
         ("shaped-control-flow", try RankedNetworkLayout().layout(read(RankedGraph.self, "shaped-control-flow"))),
         ("swimlane", try SwimlaneLayout().layout(read(MeasuredGraph.self, "swimlane"))),
@@ -55,6 +68,7 @@ func images(in folder: URL) throws {
             var style = colors
             // Rows of a card read like a table.
             if ["structured-data", "tournament-bracket"].contains(name) { style.nodeAlignment = .leading }
+            if ["entity-relationship", "data-lineage"].contains(name) { (style.nodeAlignment, style.nodeBorderWidth) = (.leading, 0) }
             let svg = SVGExporter(style: style, title: name).svg(scene)
             try Data(svg.utf8).write(to: folder.appendingPathComponent("\(name)\(suffix).svg"))
         }

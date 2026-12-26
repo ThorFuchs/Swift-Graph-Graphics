@@ -115,9 +115,7 @@ extension GraphStyle {
     /// `fill`, unless it can't be drawn or makes one of the words on it harder to read than the plain color does.
     func readable(_ fill: GraphFill?, plain: GraphColor, words: [GraphColor]) -> GraphFill? {
         guard let fill, fill.isDrawable else { return nil }
-        // Without a background the page is unknown. Dark words stand on a light one.
-        let white = GraphColor(hex: 0xFFFFFF), black = GraphColor(hex: 0)
-        let paper = background.map { $0.over(white) } ?? (nodeLabel.contrast(with: white) > nodeLabel.contrast(with: black) ? white : black)
+        let paper = paper
         let ground = plain.over(paper), colors = fill.colors(on: paper)
         return words.allSatisfy { word in
             let least = min(4.5, word.contrast(with: ground)) - 0.01

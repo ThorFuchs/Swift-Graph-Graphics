@@ -13,7 +13,7 @@ import Testing
     private func randomProcess(_ count: Int, lanes: Int, extra: Int, seed: UInt64, direction: GraphDirection) throws -> MeasuredGraph {
         var random = SplitMix(state: seed)
         let nodes = try (0..<count).map { index in
-            let shape = GraphNodeShape.allCases[Int.random(in: 0..<4, using: &random)]
+            let shape = GraphNodeShape.allCases[Int.random(in: 0..<GraphNodeShape.allCases.count, using: &random)]
             let size = shape.size(for: Double(Int.random(in: 20...110, using: &random)), height: 14)
             return try MeasuredNode(id: .init("n\(index)"), label: "n\(index)", width: size.width, height: size.height,
                                     group: .init("l\(Int.random(in: 0..<lanes, using: &random))"), shape: shape)
@@ -125,6 +125,9 @@ import Testing
                 case .parallelogram:
                     let slanted = 0.35 * (c.y - point.y) + (point.x < c.x ? -1 : 1) * (frame.width - 0.35 * frame.height) / 2
                     #expect(abs(y - frame.height / 2) < 1e-6 || abs(point.x - c.x - slanted) < 1e-6)
+                case .circle: #expect(abs((x * x + y * y).squareRoot() - frame.width / 2) < 1e-6)
+                // NetworkTests check these with an outline of their own.
+                case .triangle, .andGate, .orGate: break
                 }
             }
         }

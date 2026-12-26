@@ -76,6 +76,9 @@ public struct FamilyTreeLayout: GraphLayoutProvider {
         for (index, node) in people.enumerated() {
             guard indices.updateValue(index, forKey: node.id) == nil else { throw GraphIssue.invalidID(node.id.rawValue) }
         }
+        if let node = (people + families.compactMap(\.union)).first(where: { $0.caption != nil }) {
+            throw GraphIssue.unsupported(.captions, provider: identity.name, element: .node(node.id))
+        }
         func person(_ id: NodeID) throws -> Int {
             guard let index = indices[id] else { throw GraphIssue.missingNode(id) }
             return index

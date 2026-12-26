@@ -3,18 +3,33 @@
 /// Placed and routed geometry, ready to draw. The same value feeds SwiftUI, PDF and SVG.
 ///
 /// Coordinates are points with y down. They may be negative. ``bounds`` covers all content.
-/// A scene holds no fonts, no selection and no colors but those that the caller gives an edge, so changing the style
+/// A scene holds no fonts, no selection and no colors but those that the caller gives its elements, so changing the style
 /// never needs a layout.
 public struct GraphScene: Hashable, Sendable {
     public struct Node: Hashable, Sendable, Identifiable, Codable {
         public let value: MeasuredNode
         public let origin: GraphPoint
+        /// The text of ``MeasuredNode/caption`` with its place.
+        public let caption: Label?
         public var id: NodeID { value.id }
         public var frame: GraphRect { .init(x: origin.x, y: origin.y, width: value.width, height: value.height) }
 
-        public init(_ value: MeasuredNode, origin: GraphPoint) {
+        /// - Parameter captionCenter: The middle of the caption. Without it, a caption stands right below the node.
+        public init(_ value: MeasuredNode, origin: GraphPoint, captionCenter: GraphPoint? = nil) {
             self.value = value
             self.origin = origin
+            caption = value.caption.map { caption in
+                .init(caption, center: captionCenter ?? .init(x: origin.x + value.width / 2, y: origin.y + value.height + Self.captionGap + caption.height / 2))
+            }
+        }
+
+        /// Space between a node and its caption.
+        static let captionGap = 3.0
+
+        public init(from decoder: any Decoder) throws {
+            let values = try decoder.container(keyedBy: CodingKeys.self)
+            try self.init(values.decode(MeasuredNode.self, forKey: .value), origin: values.decode(GraphPoint.self, forKey: .origin),
+                          captionCenter: values.decodeIfPresent(Label.self, forKey: .caption)?.frame.center)
         }
     }
 
@@ -23,12 +38,27 @@ public struct GraphScene: Hashable, Sendable {
         public let parent: GroupID?
         public let frame: GraphRect
         public let label: Label?
+        /// A closed path inside the frame, such as a hull or a part of a ring, or `nil` for a box.
+        public let outline: GraphSection?
+        /// See ``MeasuredGroup/color``.
+        public let color: GraphColor?
 
-        public init(id: GroupID, parent: GroupID? = nil, frame: GraphRect, label: Label? = nil) {
+        public init(id: GroupID, parent: GroupID? = nil, frame: GraphRect, label: Label? = nil, outline: GraphSection? = nil, color: GraphColor? = nil) {
             self.id = id
             self.parent = parent
             self.frame = frame
             self.label = label
+            self.outline = outline
+            self.color = color
+        }
+
+        func contains(_ point: GraphPoint) -> Bool {
+            guard frame.contains(point) else { return false }
+            guard let points = outline?.flattened() else { return true }
+            // The even-odd rule.
+            return zip(points, points.dropFirst() + points.prefix(1)).count { a, b in
+                (a.y > point.y) != (b.y > point.y) && point.x < a.x + (b.x - a.x) * (point.y - a.y) / (b.y - a.y)
+            } % 2 == 1
         }
     }
 
@@ -57,9 +87,12 @@ public struct GraphScene: Hashable, Sendable {
         public let isConstraint: Bool
         /// How the edge is drawn, or `nil` for the line of the style.
         public let line: GraphLine?
+        /// How many records take part at each end of a relation. An end has a mark or an arrowhead, not both.
+        public let sourceEnd, targetEnd: GraphEnd?
 
         public init(id: EdgeID, source: GraphEndpoint, target: GraphEndpoint, arrows: GraphArrows = .none,
-                    sections: [GraphSection], label: Label? = nil, isConstraint: Bool = false, line: GraphLine? = nil) {
+                    sections: [GraphSection], label: Label? = nil, isConstraint: Bool = false, line: GraphLine? = nil,
+                    sourceEnd: GraphEnd? = nil, targetEnd: GraphEnd? = nil) {
             self.id = id
             self.source = source
             self.target = target
@@ -68,6 +101,8 @@ public struct GraphScene: Hashable, Sendable {
             self.label = label
             self.isConstraint = isConstraint
             self.line = line
+            self.sourceEnd = sourceEnd
+            self.targetEnd = targetEnd
         }
 
         /// A prepared polyline between two nodes.
@@ -82,6 +117,8 @@ public struct GraphScene: Hashable, Sendable {
     /// Parents before children.
     public let groups: [Group]
     public let edges: [Edge]
+    /// What colors and lines mean. See ``withLegend(_:gap:)``.
+    public let legend: [LegendItem]
     public let diagnostics: [GraphDiagnostic]
     /// The smallest box around all visible content, without stroke widths. Zero for an empty scene.
     public let bounds: GraphRect
@@ -92,7 +129,7 @@ public struct GraphScene: Hashable, Sendable {
     /// Checks limits, identities, references and every coordinate.
     ///
     /// A visible edge without a route is an error unless `diagnostics` reports it as missing.
-    public init(nodes: [Node], groups: [Group] = [], edges: [Edge], diagnostics: [GraphDiagnostic] = []) throws {
+    public init(nodes: [Node], groups: [Group] = [], edges: [Edge], legend: [LegendItem] = [], diagnostics: [GraphDiagnostic] = []) throws {
         try validateTopology(nodes: nodes.map(\.value), groups: groups.map { ($0.id, $0.parent) },
                              edges: edges.map { ($0.id, $0.source, $0.target) })
         var bounds: GraphRect?
@@ -100,10 +137,20 @@ public struct GraphScene: Hashable, Sendable {
             guard rect.isValid else { throw GraphIssue.invalidGeometry }
             if bounds == nil { bounds = rect } else { bounds!.formUnion(rect) }
         }
-        for node in nodes { try include(node.frame) }
+        for node in nodes {
+            try include(node.frame)
+            if let caption = node.caption { try include(caption.frame) }
+        }
         for group in groups {
             try include(group.frame)
             if let label = group.label { try include(label.frame) }
+            if let outline = group.outline {
+                guard !outline.segments.isEmpty, outline.allPoints.allSatisfy(\.isValid) else { throw GraphIssue.invalidGeometry }
+            }
+        }
+        for item in legend {
+            guard item.entry.line?.isValid ?? true else { throw GraphIssue.invalidGeometry }
+            try include(item.frame)
         }
         let reported = Set(diagnostics.filter { $0.code == .missingRoute }.compactMap(\.element))
         var remaining = GraphLimits.routePoints
@@ -140,6 +187,7 @@ public struct GraphScene: Hashable, Sendable {
         self.nodes = nodes
         self.groups = ordered
         self.edges = edges
+        self.legend = legend
         self.diagnostics = diagnostics
         self.bounds = bounds ?? .init(x: 0, y: 0, width: 0, height: 0)
     }
@@ -147,7 +195,7 @@ public struct GraphScene: Hashable, Sendable {
 
 /// Prepared geometry round-trips through JSON. Decoding runs the same validation as the initializer.
 extension GraphScene: Codable {
-    private enum Key: String, CodingKey { case nodes, groups, edges, diagnostics }
+    private enum Key: String, CodingKey { case nodes, groups, edges, legend, diagnostics }
 
     public init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: Key.self)
@@ -155,6 +203,7 @@ extension GraphScene: Codable {
             nodes: values.decode([Node].self, forKey: .nodes),
             groups: values.decodeIfPresent([Group].self, forKey: .groups) ?? [],
             edges: values.decode([Edge].self, forKey: .edges),
+            legend: values.decodeIfPresent([LegendItem].self, forKey: .legend) ?? [],
             diagnostics: values.decodeIfPresent([GraphDiagnostic].self, forKey: .diagnostics) ?? [])
     }
 
@@ -163,6 +212,7 @@ extension GraphScene: Codable {
         try values.encode(nodes, forKey: .nodes)
         try values.encode(groups, forKey: .groups)
         try values.encode(edges, forKey: .edges)
+        if !legend.isEmpty { try values.encode(legend, forKey: .legend) }
         try values.encode(diagnostics, forKey: .diagnostics)
     }
 }

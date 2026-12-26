@@ -56,11 +56,19 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
     public let shape: GraphNodeShape
     /// How many of the last lines of the label are quiet, such as an owner or an address below a name.
     public let detailLines: Int
+    /// Fills the outline when the color has a meaning, such as a kind or a team, in place of ``GraphStyle/nodeFill``.
+    /// The label turns black or white where the color of the style would be hard to read. Name the meaning in a ``GraphLegendEntry``.
+    public let color: GraphColor?
+    /// Text beside or below the outline, for a node that is too small to hold its name. The layout keeps room for it.
+    public let caption: MeasuredLabel?
+    /// What assistive technologies call the node, when its label and caption don't say enough, such as `Decision, worth 58`.
+    public let spokenName: String?
 
     public init(id: NodeID, label: String, width: Double, height: Double,
-                ports: [GraphPort] = [], group: GroupID? = nil, symbol: GraphSymbol? = nil, shape: GraphNodeShape = .box, detailLines: Int = 0) throws {
+                ports: [GraphPort] = [], group: GroupID? = nil, symbol: GraphSymbol? = nil, shape: GraphNodeShape = .box, detailLines: Int = 0,
+                color: GraphColor? = nil, caption: MeasuredLabel? = nil, spokenName: String? = nil) throws {
         guard !id.rawValue.isEmpty else { throw GraphIssue.invalidID(id.rawValue) }
-        guard GraphRect(x: 0, y: 0, width: width, height: height).isValid else { throw GraphIssue.invalidGeometry }
+        guard GraphRect(x: 0, y: 0, width: width, height: height).isValid, caption?.isValid ?? true else { throw GraphIssue.invalidGeometry }
         var seen = Set<PortID>()
         for port in ports {
             guard !port.id.rawValue.isEmpty, seen.insert(port.id).inserted else { throw GraphIssue.invalidID(port.id.rawValue) }
@@ -78,9 +86,21 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
         self.symbol = symbol
         self.shape = shape
         self.detailLines = max(0, detailLines)
+        self.color = color
+        self.caption = caption
+        self.spokenName = spokenName
     }
 
-    private enum Key: String, CodingKey { case id, label, width, height, ports, group, symbol, shape, detailLines }
+    /// The same node in another group or with another width, for layouts that decide about them.
+    func placed(in group: GroupID?, width: Double? = nil) throws -> MeasuredNode {
+        try .init(id: id, label: label, width: width ?? self.width, height: height, ports: ports, group: group, symbol: symbol, shape: shape,
+                  detailLines: detailLines, color: color, caption: caption, spokenName: spokenName)
+    }
+
+    /// What the node is called: its label, its caption, or both.
+    package var name: String { spokenName ?? [label, caption?.text ?? ""].filter { !$0.isEmpty }.joined(separator: ", ") }
+
+    private enum Key: String, CodingKey { case id, label, width, height, ports, group, symbol, shape, detailLines, color, caption, spokenName }
 
     public init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: Key.self)
@@ -93,7 +113,10 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
             group: values.decodeIfPresent(GroupID.self, forKey: .group),
             symbol: values.decodeIfPresent(GraphSymbol.self, forKey: .symbol),
             shape: values.decodeIfPresent(GraphNodeShape.self, forKey: .shape) ?? .box,
-            detailLines: values.decodeIfPresent(Int.self, forKey: .detailLines) ?? 0)
+            detailLines: values.decodeIfPresent(Int.self, forKey: .detailLines) ?? 0,
+            color: values.decodeIfPresent(GraphColor.self, forKey: .color),
+            caption: values.decodeIfPresent(MeasuredLabel.self, forKey: .caption),
+            spokenName: values.decodeIfPresent(String.self, forKey: .spokenName))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -107,21 +130,27 @@ public struct MeasuredNode: Hashable, Sendable, Identifiable, Codable {
         try values.encodeIfPresent(symbol, forKey: .symbol)
         if shape != .box { try values.encode(shape, forKey: .shape) }
         if detailLines > 0 { try values.encode(detailLines, forKey: .detailLines) }
+        try values.encodeIfPresent(color, forKey: .color)
+        try values.encodeIfPresent(caption, forKey: .caption)
+        try values.encodeIfPresent(spokenName, forKey: .spokenName)
     }
 
     func port(_ id: PortID) -> GraphPort? { ports.first { $0.id == id } }
 }
 
-/// A box around nodes and other groups.
+/// A box or a hull around nodes and other groups.
 public struct MeasuredGroup: Hashable, Sendable, Identifiable, Codable {
     public let id: GroupID
     public let parent: GroupID?
     public let label: MeasuredLabel?
+    /// Draws the border in this color and the fill in a faint tint of it, or `nil` for the colors of the style.
+    public let color: GraphColor?
 
-    public init(id: GroupID, parent: GroupID? = nil, label: MeasuredLabel? = nil) {
+    public init(id: GroupID, parent: GroupID? = nil, label: MeasuredLabel? = nil, color: GraphColor? = nil) {
         self.id = id
         self.parent = parent
         self.label = label
+        self.color = color
     }
 }
 
@@ -230,6 +259,7 @@ public struct MeasuredGraph: Hashable, Sendable, Codable {
             if result[feature] == nil { result[feature] = .some(element) }
         }
         if let node = nodes.first(where: { $0.shape != .box }) { need(.nodeShapes, .node(node.id)) }
+        if let node = nodes.first(where: { $0.caption != nil }) { need(.captions, .node(node.id)) }
         for group in groups {
             need(.groups, .group(group.id))
             if group.parent != nil { need(.nestedGroups, .group(group.id)) }

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="406" height="222" viewBox="-8 -8 406 222" role="img">
+<title>neural-network</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="x1-h1"><path d="M29.754,34.295L120.246,17.705" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x1-h2"><path d="M29.754,39.705L120.246,56.295" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x1-h3"><path d="M28.143,44.229L121.857,95.771" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x1-h4"><path d="M26.057,47.136L123.943,136.864" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x1-h5"><path d="M24.22,48.832L125.78,179.168" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x2-h1"><path d="M28.143,73.771L121.857,22.229" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x2-h2"><path d="M29.754,78.295L120.246,61.705" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x2-h3"><path d="M29.754,83.705L120.246,100.295" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x2-h4"><path d="M28.143,88.229L121.857,139.771" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x2-h5"><path d="M26.057,91.136L123.943,180.864" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x3-h1"><path d="M26.057,114.864L123.943,25.136" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x3-h2"><path d="M28.143,117.771L121.857,66.229" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x3-h3"><path d="M29.754,122.295L120.246,105.705" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x3-h4"><path d="M29.754,127.705L120.246,144.295" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x3-h5"><path d="M28.143,132.229L121.857,183.771" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x4-h1"><path d="M24.22,157.168L125.78,26.832" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x4-h2"><path d="M26.057,158.864L123.943,69.136" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x4-h3"><path d="M28.143,161.771L121.857,110.229" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x4-h4"><path d="M29.754,166.295L120.246,149.705" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="x4-h5"><path d="M29.754,171.705L120.246,188.295" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h1-k1"><path d="M150,15L240,15" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h1-k2"><path d="M149.083,20.164L240.917,53.836" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h1-k3"><path d="M147.096,23.87L242.904,94.13" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h1-k4"><path d="M145.09,26.099L244.91,135.901" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h1-k5"><path d="M143.45,27.393L246.55,178.607" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h2-k1"><path d="M149.083,53.836L240.917,20.164" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h2-k2"><path d="M150,59L240,59" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h2-k3"><path d="M149.083,64.164L240.917,97.836" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h2-k4"><path d="M147.096,67.87L242.904,138.13" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h2-k5"><path d="M145.09,70.099L244.91,179.901" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h3-k1"><path d="M147.096,94.13L242.904,23.87" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h3-k2"><path d="M149.083,97.836L240.917,64.164" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h3-k3"><path d="M150,103L240,103" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h3-k4"><path d="M149.083,108.164L240.917,141.836" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h3-k5"><path d="M147.096,111.87L242.904,182.13" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h4-k1"><path d="M145.09,135.901L244.91,26.099" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h4-k2"><path d="M147.096,138.13L242.904,67.87" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h4-k3"><path d="M149.083,141.836L240.917,108.164" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h4-k4"><path d="M150,147L240,147" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h4-k5"><path d="M149.083,152.164L240.917,185.836" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h5-k1"><path d="M143.45,178.607L246.55,27.393" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h5-k2"><path d="M145.09,179.901L244.91,70.099" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h5-k3"><path d="M147.096,182.13L242.904,111.87" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h5-k4"><path d="M149.083,185.836L240.917,152.164" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="h5-k5"><path d="M150,191L240,191" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k1-y1"><path d="M269.083,20.164L360.917,53.836" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k1-y2"><path d="M267.096,23.87L362.904,94.13" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k1-y3"><path d="M265.09,26.099L364.91,135.901" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k2-y1"><path d="M270,59L360,59" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k2-y2"><path d="M269.083,64.164L360.917,97.836" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k2-y3"><path d="M267.096,67.87L362.904,138.13" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k3-y1"><path d="M269.083,97.836L360.917,64.164" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k3-y2"><path d="M270,103L360,103" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k3-y3"><path d="M269.083,108.164L360.917,141.836" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k4-y1"><path d="M267.096,138.13L362.904,67.87" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k4-y2"><path d="M269.083,141.836L360.917,108.164" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k4-y3"><path d="M270,147L360,147" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k5-y1"><path d="M265.09,179.901L364.91,70.099" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k5-y2"><path d="M267.096,182.13L362.904,111.87" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="k5-y3"><path d="M269.083,185.836L360.917,152.164" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="x1"><title>x1</title><path d="M15,22C23.284,22 30,28.716 30,37C30,45.284 23.284,52 15,52C6.716,52 0,45.284 0,37C0,28.716 6.716,22 15,22Z" fill="#cfe0f3" stroke="#cfe0f3" stroke-width="1.25"/></g>
+<g class="node" data-id="x2"><title>x2</title><path d="M15,66C23.284,66 30,72.716 30,81C30,89.284 23.284,96 15,96C6.716,96 0,89.284 0,81C0,72.716 6.716,66 15,66Z" fill="#cfe0f3" stroke="#cfe0f3" stroke-width="1.25"/></g>
+<g class="node" data-id="x3"><title>x3</title><path d="M15,110C23.284,110 30,116.716 30,125C30,133.284 23.284,140 15,140C6.716,140 0,133.284 0,125C0,116.716 6.716,110 15,110Z" fill="#cfe0f3" stroke="#cfe0f3" stroke-width="1.25"/></g>
+<g class="node" data-id="x4"><title>x4</title><path d="M15,154C23.284,154 30,160.716 30,169C30,177.284 23.284,184 15,184C6.716,184 0,177.284 0,169C0,160.716 6.716,154 15,154Z" fill="#cfe0f3" stroke="#cfe0f3" stroke-width="1.25"/></g>
+<g class="node" data-id="h1"><title>h1</title><path d="M135,0C143.284,0 150,6.716 150,15C150,23.284 143.284,30 135,30C126.716,30 120,23.284 120,15C120,6.716 126.716,0 135,0Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="h2"><title>h2</title><path d="M135,44C143.284,44 150,50.716 150,59C150,67.284 143.284,74 135,74C126.716,74 120,67.284 120,59C120,50.716 126.716,44 135,44Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="h3"><title>h3</title><path d="M135,88C143.284,88 150,94.716 150,103C150,111.284 143.284,118 135,118C126.716,118 120,111.284 120,103C120,94.716 126.716,88 135,88Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="h4"><title>h4</title><path d="M135,132C143.284,132 150,138.716 150,147C150,155.284 143.284,162 135,162C126.716,162 120,155.284 120,147C120,138.716 126.716,132 135,132Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="h5"><title>h5</title><path d="M135,176C143.284,176 150,182.716 150,191C150,199.284 143.284,206 135,206C126.716,206 120,199.284 120,191C120,182.716 126.716,176 135,176Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="k1"><title>k1</title><path d="M255,0C263.284,0 270,6.716 270,15C270,23.284 263.284,30 255,30C246.716,30 240,23.284 240,15C240,6.716 246.716,0 255,0Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="k2"><title>k2</title><path d="M255,44C263.284,44 270,50.716 270,59C270,67.284 263.284,74 255,74C246.716,74 240,67.284 240,59C240,50.716 246.716,44 255,44Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="k3"><title>k3</title><path d="M255,88C263.284,88 270,94.716 270,103C270,111.284 263.284,118 255,118C246.716,118 240,111.284 240,103C240,94.716 246.716,88 255,88Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="k4"><title>k4</title><path d="M255,132C263.284,132 270,138.716 270,147C270,155.284 263.284,162 255,162C246.716,162 240,155.284 240,147C240,138.716 246.716,132 255,132Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="k5"><title>k5</title><path d="M255,176C263.284,176 270,182.716 270,191C270,199.284 263.284,206 255,206C246.716,206 240,199.284 240,191C240,182.716 246.716,176 255,176Z" fill="#e4e4e8" stroke="#e4e4e8" stroke-width="1.25"/></g>
+<g class="node" data-id="y1"><title>y1</title><path d="M375,44C383.284,44 390,50.716 390,59C390,67.284 383.284,74 375,74C366.716,74 360,67.284 360,59C360,50.716 366.716,44 375,44Z" fill="#f8dfc2" stroke="#f8dfc2" stroke-width="1.25"/></g>
+<g class="node" data-id="y2"><title>y2</title><path d="M375,88C383.284,88 390,94.716 390,103C390,111.284 383.284,118 375,118C366.716,118 360,111.284 360,103C360,94.716 366.716,88 375,88Z" fill="#f8dfc2" stroke="#f8dfc2" stroke-width="1.25"/></g>
+<g class="node" data-id="y3"><title>y3</title><path d="M375,132C383.284,132 390,138.716 390,147C390,155.284 383.284,162 375,162C366.716,162 360,155.284 360,147C360,138.716 366.716,132 375,132Z" fill="#f8dfc2" stroke="#f8dfc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="x1" x="15" y="41.2" text-anchor="middle" fill="#1c1c1e">x1</text>
+<text class="node-label" data-id="x2" x="15" y="85.2" text-anchor="middle" fill="#1c1c1e">x2</text>
+<text class="node-label" data-id="x3" x="15" y="129.2" text-anchor="middle" fill="#1c1c1e">x3</text>
+<text class="node-label" data-id="x4" x="15" y="173.2" text-anchor="middle" fill="#1c1c1e">x4</text>
+<text class="node-label" data-id="h1" x="135" y="19.2" text-anchor="middle" fill="#1c1c1e">h1</text>
+<text class="node-label" data-id="h2" x="135" y="63.2" text-anchor="middle" fill="#1c1c1e">h2</text>
+<text class="node-label" data-id="h3" x="135" y="107.2" text-anchor="middle" fill="#1c1c1e">h3</text>
+<text class="node-label" data-id="h4" x="135" y="151.2" text-anchor="middle" fill="#1c1c1e">h4</text>
+<text class="node-label" data-id="h5" x="135" y="195.2" text-anchor="middle" fill="#1c1c1e">h5</text>
+<text class="node-label" data-id="k1" x="255" y="19.2" text-anchor="middle" fill="#1c1c1e">k1</text>
+<text class="node-label" data-id="k2" x="255" y="63.2" text-anchor="middle" fill="#1c1c1e">k2</text>
+<text class="node-label" data-id="k3" x="255" y="107.2" text-anchor="middle" fill="#1c1c1e">k3</text>
+<text class="node-label" data-id="k4" x="255" y="151.2" text-anchor="middle" fill="#1c1c1e">k4</text>
+<text class="node-label" data-id="k5" x="255" y="195.2" text-anchor="middle" fill="#1c1c1e">k5</text>
+<text class="node-label" data-id="y1" x="375" y="63.2" text-anchor="middle" fill="#1c1c1e">y1</text>
+<text class="node-label" data-id="y2" x="375" y="107.2" text-anchor="middle" fill="#1c1c1e">y2</text>
+<text class="node-label" data-id="y3" x="375" y="151.2" text-anchor="middle" fill="#1c1c1e">y3</text>
+</g>
+</svg>

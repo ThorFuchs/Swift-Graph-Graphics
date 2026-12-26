@@ -38,7 +38,7 @@ public struct SVGExporter: Sendable {
         out += "<g font-family=\"\(escape(style.font.name.map { "'\($0.replacing("'", with: ""))', " } ?? ""))system-ui, sans-serif\" "
             + "font-size=\"\(number(style.font.size))\" stroke-linejoin=\"round\">\n"
         var names: [GraphElementID: String] = [:]
-        for node in scene.nodes { names[.node(node.id)] = node.value.label }
+        for node in scene.nodes { names[.node(node.id)] = node.value.name }
         for group in scene.groups { names[.group(group.id)] = group.label?.text }
         for edge in scene.edges { names[.edge(edge.id)] = edge.label?.text }
         for item in drawing.items {
@@ -47,11 +47,12 @@ public struct SVGExporter: Sendable {
             case .node(let value): (kind, id) = ("node", value.rawValue)
             case .edge(let value): (kind, id) = ("edge", value.rawValue)
             case .group(let value): (kind, id) = ("group", value.rawValue)
+            case .legend(let index): (kind, id) = ("legend", String(index))
             }
             if case .text(let text, let frame, let alignment) = item.shape {
                 let center = alignment == .center
-                let color = item.role == .node ? (item.isDetail ? style.nodeDetail ?? style.nodeLabel : style.nodeLabel)
-                    : item.role == .edge ? style.edgeLabel : style.groupLabel
+                let color = item.color ?? (item.role == .node ? (item.isDetail ? style.nodeDetail ?? style.nodeLabel : style.nodeLabel)
+                    : item.role == .edge ? style.edgeLabel : style.groupLabel)
                 out += "<text class=\"\(kind)-label\" data-id=\"\(escape(id))\" x=\"\(number(center ? frame.center.x : frame.x))\" "
                     // The optical middle of Latin text lies about a third of the size above its baseline.
                     + "y=\"\(number(frame.center.y + style.font.size * 0.35))\" text-anchor=\"\(center ? "middle" : "start")\""
@@ -64,12 +65,12 @@ public struct SVGExporter: Sendable {
             if let name = names[item.element], !name.isEmpty, !isMarker(item.shape), part != "symbol" { out += "<title>\(escape(name))</title>" }
             switch item.shape {
             case .outline(let section):
-                let width = style.borderWidth(item.role)
-                out += "<path d=\"\(path(section))Z\"\(nodeFill)"
-                    + (width > 0 ? "\(paint("stroke", style.nodeStroke)) stroke-width=\"\(number(width))\"/>" : "/>")
+                let width = style.borderWidth(item.role), group = item.role == .group
+                out += "<path d=\"\(path(section))Z\"\(item.color.map { paint("fill", $0) } ?? (group ? groupFill : nodeFill))"
+                    + (width > 0 ? "\(paint("stroke", item.stroke ?? (group ? style.groupStroke : style.nodeStroke))) stroke-width=\"\(number(width))\"/>" : "/>")
             case .box(let frame):
-                let fill = item.role == .group ? groupFill : nodeFill
-                let stroke = item.role == .group ? style.groupStroke : style.nodeStroke
+                let fill = item.color.map { paint("fill", $0) } ?? (item.role == .group ? groupFill : nodeFill)
+                let stroke = item.stroke ?? (item.role == .group ? style.groupStroke : style.nodeStroke)
                 let width = style.borderWidth(item.role)
                 out += "<rect x=\"\(number(frame.x))\" y=\"\(number(frame.y))\" width=\"\(number(frame.width))\" "
                     + "height=\"\(number(frame.height))\" rx=\"\(number(min(style.cornerRadius, frame.width / 2, frame.height / 2)))\""
@@ -78,7 +79,7 @@ public struct SVGExporter: Sendable {
             case .route(let section):
                 let width = item.role == .node ? min(style.lineWidth, 1.1) : style.lineWidth * (item.line?.width ?? 1)
                 let dashes = item.line?.dashes(width: width) ?? []
-                out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", item.role == .node ? style.nodeLabel : item.line?.color ?? style.edge)) "
+                out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", item.role == .node ? item.color ?? style.nodeLabel : item.line?.color ?? style.edge)) "
                     + "stroke-width=\"\(number(width))\""
                     + (dashes.isEmpty ? "" : " stroke-dasharray=\"\(dashes.map(number).joined(separator: " "))\"")
                     + (dashes.first == 0 ? " stroke-linecap=\"round\"/>" : "/>")

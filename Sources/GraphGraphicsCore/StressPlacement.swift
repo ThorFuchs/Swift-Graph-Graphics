@@ -20,6 +20,8 @@ struct StressPlacement {
     let linkGap: Double
     /// Free space between any two boxes.
     let nodeGap: Double
+    /// Members of the same group come closer to each other than the way between them asks for, and others stay farther away.
+    var groups: [Int?] = []
 
     /// The centers. Parts that aren't connected are placed one by one and set side by side.
     func centers() -> [GraphPoint] {
@@ -89,6 +91,14 @@ struct StressPlacement {
         }
         // Both directions add the same numbers in another order.
         for i in 0..<count { for j in 0..<i { distance[i * count + j] = distance[j * count + i] } }
+        if groups.contains(where: { $0 != nil }) {
+            for i in 0..<count {
+                for j in 0..<count where i != j {
+                    let a = groups[members[i]], b = groups[members[j]]
+                    distance[i * count + j] *= a == b ? (a == nil ? 1 : 0.75) : 1.25
+                }
+            }
+        }
         var (x, y) = Self.classicalScaling(distance, count)
         for _ in 0..<300 {
             var moved = 0.0

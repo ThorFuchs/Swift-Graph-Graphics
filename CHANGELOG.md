@@ -6,7 +6,12 @@
 - Seven layouts without Graphviz, on every platform: `TournamentBracketLayout`, `StructuredDataLayout` for JSON and YAML, `CauseEffectLayout` after Ishikawa, `ContainmentLayout` for boxes in boxes, `ProcessCycleLayout`, `OrganizationChartLayout` with assistants and second reporting lines, and `FamilyTreeLayout` with two parents for a child.
 - `GraphvizGraphLayout` accepts capsules, diamonds and parallelograms, so flowcharts can have groups and decisions. Titles of groups move out of the way of lines.
 - `GraphSymbol.trophy` marks a winner.
-- `GraphIssue` has the new cases `notACycle`, `crowdedMatch`, `assistantWithReports` and `invalidFamily`. A `switch` over all cases needs them.
+- Eight more layouts without Graphviz: `RingNetworkLayout`, `BipartiteNetworkLayout`, `BundledNetworkLayout`, `CausalLoopLayout`, `DecisionTreeLayout`, `FaultTreeLayout`, `BowTieLayout` and `TableGraphLayout` for entity-relationship diagrams and data lineage. `DecisionValues` and `FaultProbabilities` compute the numbers.
+- `ForceNetworkLayout` draws groups as hulls instead of rejecting them. Networks without groups do not change.
+- Nodes and groups can have a `color`, nodes a `caption` beside their outline, and scenes a legend with `withLegend(_:gap:)`. `GraphValueScale` turns values into sizes and line widths.
+- `GraphNodeShape` has the new cases `circle`, `triangle`, `andGate` and `orGate`. `GraphEnd` marks the ends of a relation in crow's foot notation.
+- `RankedNetworkLayout(line: .straight)` draws straight lines, as for neural networks.
+- `GraphIssue` has the new cases `notACycle`, `crowdedMatch`, `assistantWithReports`, `invalidFamily`, `sameSide`, `invalidProbability` and `misplaced`, `GraphFeature` the case `captions` and `GraphElementID` the case `legend`. A `switch` over all cases needs them.
 
 Drawings without a `line` do not change, except for titles of groups that Graphviz ran a line through, and narrow groups that dot now makes wider for their title.
 

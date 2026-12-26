@@ -32,6 +32,7 @@ import Testing
             ("radial-node-tree", try RadialTreeLayout().layout(tree)), ("mindmap", try MindMapLayout().layout(tree)),
             ("prepared-directed-network", try network()), ("swimlane", try swimlane()),
             ("line-styles", try lines()),
+            ("valued-network", try values()), ("table-graph", try tables()),
         ]
     }
 
@@ -53,6 +54,32 @@ import Testing
         return try ProcessChainLayout(stepGap: 160).layout(MeasuredGraph(direction: .right, nodes: nodes, edges: zip(ids, ids.dropFirst()).enumerated().map {
             .init(id: .init("e\($0)"), source: .node(.init($1.0)), target: .node(.init($1.1)), arrows: $0 % 2 == 0 ? .forward : .both, line: lines[$0])
         }))
+    }
+
+    /// Colored circles with captions, hulls, widths of lines and a legend.
+    static func values() throws -> GraphScene {
+        let colors = [GraphColor(hex: 0x2F6FB7), .init(hex: 0xD9822B)], names = ["Köln", "Bonn", "Mainz", "Trier"]
+        let nodes = try names.enumerated().map { index, name in
+            let side = GraphValueScale.side(Double(4 - index), maximum: 4)
+            return try MeasuredNode(id: .init(name), label: "\(4 - index)", width: side, height: side, group: index < 2 ? "a" : "b", shape: .circle,
+                                    color: colors[index / 2], caption: text.measure(lines: name + "\nam Fluss"))
+        }
+        return try ForceNetworkLayout(edgeLength: 90).layout(MeasuredGraph(nodes: nodes, groups: [
+            .init(id: "a", label: text.measure("Norden"), color: colors[0]), .init(id: "b", label: text.measure("Süden"), color: colors[1]),
+        ], edges: zip(names, names.dropFirst()).enumerated().map {
+            .init(id: .init("e\($0)"), source: .node(.init($1.0)), target: .node(.init($1.1)), arrows: .none, line: .init(width: Double($0 * 2 + 1)))
+        })).withLegend([.init(text.measure("Norden"), color: colors[0]), .init(text.measure("Süden"), color: colors[1]), .init(text.measure("geplant"), line: .dashed)])
+    }
+
+    /// The marks at the ends of relations.
+    static func tables() throws -> GraphScene {
+        func table(_ id: String, _ rows: [String]) throws -> TableGraph.Table {
+            .init(id: .init(id), title: text.measure(id), rows: try rows.map { try text.node(id: .init("\(id).\($0)"), label: $0, verticalPadding: 3) })
+        }
+        return try TableGraphLayout(columnGap: 170).layout(.init(tables: [table("Kunde", ["Nummer", "Name"]), table("Auftrag", ["Nummer", "Kunde", "Datum"])], links: [
+            .init(id: "e1", source: .node("Kunde.Nummer"), target: .node("Auftrag.Kunde"), sourceEnd: .one, targetEnd: .zeroOrMany, label: text.measure("erteilt")),
+            .init(id: "e2", source: .node("Kunde.Name"), target: .node("Auftrag.Datum"), sourceEnd: .zeroOrOne, targetEnd: .oneOrMany),
+        ]))
     }
 
     static func network() throws -> GraphScene {
@@ -147,21 +174,22 @@ private struct Part {
         func with(nodes: [GraphScene.Node]? = nil, groups: [GraphScene.Group]? = nil, edges: [GraphScene.Edge]? = nil) throws -> GraphScene {
             let edges = edges ?? scene.edges
             let missing = edges.filter { $0.sections.isEmpty }.map { GraphDiagnostic(.missingRoute, element: .edge($0.id), message: "removed") }
-            return try GraphScene(nodes: nodes ?? scene.nodes, groups: groups ?? scene.groups, edges: edges, diagnostics: missing)
+            return try GraphScene(nodes: nodes ?? scene.nodes, groups: groups ?? scene.groups, edges: edges, legend: scene.legend, diagnostics: missing)
         }
         func edge(_ edge: GraphScene.Edge, sections: [GraphSection], label: GraphScene.Label?) -> GraphScene.Edge {
-            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: sections, label: label, line: edge.line)
+            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: sections, label: label, line: edge.line, sourceEnd: edge.sourceEnd, targetEnd: edge.targetEnd)
         }
         var parts: [Part] = []
         for (index, node) in scene.nodes.enumerated() where !node.value.label.isEmpty {
             var nodes = scene.nodes
-            nodes[index] = .init(try .init(id: node.id, label: "", width: node.value.width, height: node.value.height, group: node.value.group, shape: node.value.shape), origin: node.origin)
+            nodes[index] = .init(try .init(id: node.id, label: "", width: node.value.width, height: node.value.height, group: node.value.group, shape: node.value.shape,
+                                            color: node.value.color, caption: node.value.caption), origin: node.origin, captionCenter: node.caption?.frame.center)
             parts.append(.init(name: "label \(node.id)", frame: node.frame, without: try with(nodes: nodes)))
         }
         for (index, group) in scene.groups.enumerated() {
             guard let label = group.label else { continue }
             var groups = scene.groups
-            groups[index] = .init(id: group.id, parent: group.parent, frame: group.frame)
+            groups[index] = .init(id: group.id, parent: group.parent, frame: group.frame, outline: group.outline, color: group.color)
             parts.append(.init(name: "label \(group.id)", frame: label.frame, without: try with(groups: groups)))
         }
         let interaction = GraphInteraction(scene)
