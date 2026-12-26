@@ -26,14 +26,14 @@
 <g class="node" data-id="R1"><title>R, growth</title><path d="M349.493,193.953C356.12,193.953 361.493,199.325 361.493,205.953C361.493,212.58 356.12,217.953 349.493,217.953C342.865,217.953 337.493,212.58 337.493,205.953C337.493,199.325 342.865,193.953 349.493,193.953Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
 <g class="node" data-id="B1"><title>B, ageing</title><path d="M296.812,84.335C303.439,84.335 308.812,89.707 308.812,96.335C308.812,102.962 303.439,108.335 296.812,108.335C290.184,108.335 284.812,102.962 284.812,96.335C284.812,89.707 290.184,84.335 296.812,84.335Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
 <g class="node" data-id="B2"><title>B, hunger</title><path d="M226.775,81.821C233.402,81.821 238.775,87.193 238.775,93.821C238.775,100.448 233.402,105.821 226.775,105.821C220.147,105.821 214.775,100.448 214.775,93.821C214.775,87.193 220.147,81.821 226.775,81.821Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
-<text class="edge-label" data-id="births-people" x="301.462" y="204.367" text-anchor="middle" fill="#1c1c1e">+</text>
-<text class="edge-label" data-id="people-births" x="391.839" y="234.814" text-anchor="middle" fill="#1c1c1e">+</text>
-<text class="edge-label" data-id="people-deaths" x="272.234" y="63.167" text-anchor="middle" fill="#1c1c1e">+</text>
-<text class="edge-label" data-id="deaths-people" x="321.389" y="155.902" text-anchor="middle" fill="#1c1c1e">−</text>
-<text class="edge-label" data-id="people-food" x="170.842" y="199.878" text-anchor="middle" fill="#1c1c1e">−</text>
-<text class="edge-label" data-id="food-health" x="149.384" y="59.69" text-anchor="middle" fill="#1c1c1e">+</text>
-<text class="edge-label" data-id="health-deaths" x="273.11" y="17.16" text-anchor="middle" fill="#1c1c1e">−</text>
-<text class="edge-label" data-id="fields-food" x="120.314" y="195.942" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="births-people" x="308.806" y="203.039" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="people-births" x="390.284" y="235.064" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="people-deaths" x="280.916" y="69.565" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="deaths-people" x="312.708" y="149.505" text-anchor="middle" fill="#1c1c1e">−</text>
+<text class="edge-label" data-id="people-food" x="167.484" y="206.192" text-anchor="middle" fill="#1c1c1e">−</text>
+<text class="edge-label" data-id="food-health" x="153.682" y="62.454" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="health-deaths" x="265.14" y="32.466" text-anchor="middle" fill="#1c1c1e">−</text>
+<text class="edge-label" data-id="fields-food" x="126.972" y="205.871" text-anchor="middle" fill="#1c1c1e">+</text>
 <text class="node-label" data-id="births" x="400.497" y="259.467" text-anchor="middle" fill="#1c1c1e">Births</text>
 <text class="node-label" data-id="people" x="298.489" y="178.839" text-anchor="middle" fill="#1c1c1e">Population</text>
 <text class="node-label" data-id="deaths" x="295.135" y="40.23" text-anchor="middle" fill="#1c1c1e">Deaths</text>

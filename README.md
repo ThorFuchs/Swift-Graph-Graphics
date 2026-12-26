@@ -36,9 +36,9 @@ Networks are placed without any dependency:
 let scene = try ClusteredNetworkLayout().layout(graph)   // a MeasuredGraph
 ```
 
-Size, color and line width can carry values, with groups as hulls and a legend:
+Size, color and line width can carry values, groups become hulls, and a legend can stand below:
 
-![A network with values, two groups and a legend](Documentation/images/valued-network.svg)
+![Authors in three groups, with circles as large as their number of papers](Documentation/images/valued-network.svg)
 
 Processes run through the lanes of the people who do the work:
 

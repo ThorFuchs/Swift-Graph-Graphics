@@ -167,7 +167,7 @@ public struct CausalLoopLayout: GraphLayoutProvider {
             // A straight line has no points on the way.
             let b = line[index + 1], from = line[index], length = max(from.distance(to: b), 1e-9), a = b.interpolated(to: from, min(1, max(0, distance - b.distance(to: end)) / length))
             for side in [-1.0, 1.0] {
-                let nx = (b.y - a.y) / length * side, ny = -(b.x - a.x) / length * side
+                let nx = (b.y - from.y) / length * side, ny = -(b.x - from.x) / length * side
                 let away = abs(nx) * label.width / 2 + abs(ny) * label.height / 2 + 4
                 let frame = GraphRect(center: .init(x: a.x + nx * away, y: a.y + ny * away), width: label.width, height: label.height)
                 var cost = Double(order) + 40 * Double(taken.count { $0.intersects(frame) }) + 8 * Double(others.count { line in zip(line, line.dropFirst()).contains { frame.crosses($0, $1) } })

@@ -3,7 +3,7 @@
 <g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
 <g class="group" data-id="r3"><title>fewer than 15</title><path d="M340.854,0C529.102,0 681.708,152.605 681.708,340.854C681.708,529.102 529.102,681.708 340.854,681.708C152.605,681.708 0,529.102 0,340.854C0,152.605 152.605,0 340.854,0Z" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
 <g class="group" data-id="r2"><title>15 to 30</title><path d="M340.854,98.845C474.512,98.845 582.863,207.196 582.863,340.854C582.863,474.512 474.512,582.863 340.854,582.863C207.196,582.863 98.845,474.512 98.845,340.854C98.845,207.196 207.196,98.845 340.854,98.845Z" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="group" data-id="r1"><title>more than 30 papers</title><path d="M340.854,212.109C411.957,212.109 469.598,269.75 469.598,340.854C469.598,411.957 411.957,469.598 340.854,469.598C269.75,469.598 212.109,411.957 212.109,340.854C212.109,269.75 269.75,212.109 340.854,212.109Z" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="r1"><title>over 30 papers</title><path d="M340.854,212.109C411.957,212.109 469.598,269.75 469.598,340.854C469.598,411.957 411.957,469.598 340.854,469.598C269.75,469.598 212.109,411.957 212.109,340.854C212.109,269.75 269.75,212.109 340.854,212.109Z" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
 <g class="edge" data-id="Ada-Ben"><path d="M358.52,250.786L413.702,182.93" fill="none" stroke="#6c6c70" stroke-width="5.625"/></g>
 <g class="edge" data-id="Ada-Cleo"><path d="M315.919,259.773L227.373,214.543" fill="none" stroke="#6c6c70" stroke-width="8.75"/></g>
 <g class="edge" data-id="Ada-Emil"><path d="M368.187,266.434C434.908,244.34 491.698,172.322 494.975,102.8" fill="none" stroke="#6c6c70" stroke-width="3.125"/></g>
@@ -37,9 +37,9 @@
 <g class="node" data-id="Lia"><title>Lia</title><path d="M482.264,570.115C489.83,570.115 495.964,576.249 495.964,583.815C495.964,591.382 489.83,597.515 482.264,597.515C474.698,597.515 468.564,591.382 468.564,583.815C468.564,576.249 474.698,570.115 482.264,570.115Z" fill="#2f6fb7" stroke="#2f6fb7" stroke-width="1.25"/></g>
 <g class="node" data-id="Mats"><title>Mats</title><path d="M521.409,341.549C532.096,341.549 540.759,350.213 540.759,360.899C540.759,371.586 532.096,380.249 521.409,380.249C510.723,380.249 502.059,371.586 502.059,360.899C502.059,350.213 510.723,341.549 521.409,341.549Z" fill="#2f6fb7" stroke="#2f6fb7" stroke-width="1.25"/></g>
 <g class="node" data-id="Nele"><title>Nele</title><path d="M629.506,334.458C635.084,334.458 639.606,338.98 639.606,344.558C639.606,350.137 635.084,354.658 629.506,354.658C623.928,354.658 619.406,350.137 619.406,344.558C619.406,338.98 623.928,334.458 629.506,334.458Z" fill="#2f6fb7" stroke="#2f6fb7" stroke-width="1.25"/></g>
-<text class="group-label" data-id="r3" x="340.854" y="16.7" text-anchor="middle" fill="#1c1c1e">fewer than 15</text>
-<text class="group-label" data-id="r2" x="340.854" y="115.545" text-anchor="middle" fill="#1c1c1e">15 to 30</text>
-<text class="group-label" data-id="r1" x="340.854" y="461.298" text-anchor="middle" fill="#1c1c1e">more than 30 papers</text>
+<text class="group-label" data-id="r3" x="340.854" y="17.85" text-anchor="middle" fill="#1c1c1e">fewer than 15</text>
+<text class="group-label" data-id="r2" x="340.854" y="115.611" text-anchor="middle" fill="#1c1c1e">15 to 30</text>
+<text class="group-label" data-id="r1" x="331.639" y="450.378" text-anchor="middle" fill="#1c1c1e">over 30 papers</text>
 <text class="node-label" data-id="Ada" x="340.854" y="315.21" text-anchor="middle" fill="#1c1c1e">Ada</text>
 <text class="node-label" data-id="Ben" x="424.743" y="145.553" text-anchor="middle" fill="#1c1c1e">Ben</text>
 <text class="node-label" data-id="Cleo" x="208.983" y="240.499" text-anchor="middle" fill="#1c1c1e">Cleo</text>
