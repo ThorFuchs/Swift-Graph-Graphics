@@ -1,0 +1,199 @@
+[
+  {
+    "node": {
+      "id": "Trains arrive late",
+      "label": "Trains arrive late",
+      "width": 115,
+      "height": 26
+    }
+  },
+  {
+    "node": {
+      "id": "Track",
+      "label": "Track",
+      "width": 52,
+      "height": 26
+    },
+    "parent": "Trains arrive late"
+  },
+  {
+    "node": {
+      "id": "Single line",
+      "label": "Single line",
+      "width": 79,
+      "height": 26
+    },
+    "parent": "Track"
+  },
+  {
+    "node": {
+      "id": "Old signals",
+      "label": "Old signals",
+      "width": 83,
+      "height": 26
+    },
+    "parent": "Track"
+  },
+  {
+    "node": {
+      "id": "No spare parts",
+      "label": "No spare parts",
+      "width": 104,
+      "height": 26
+    },
+    "parent": "Old signals"
+  },
+  {
+    "node": {
+      "id": "Late inspection",
+      "label": "Late inspection",
+      "width": 107,
+      "height": 26
+    },
+    "parent": "Old signals"
+  },
+  {
+    "node": {
+      "id": "Speed limits",
+      "label": "Speed limits",
+      "width": 90,
+      "height": 26
+    },
+    "parent": "Track"
+  },
+  {
+    "node": {
+      "id": "Trains",
+      "label": "Trains",
+      "width": 55,
+      "height": 26
+    },
+    "parent": "Trains arrive late"
+  },
+  {
+    "node": {
+      "id": "Door faults",
+      "label": "Door faults",
+      "width": 83,
+      "height": 26
+    },
+    "parent": "Trains"
+  },
+  {
+    "node": {
+      "id": "Few spares",
+      "label": "Few spares",
+      "width": 85,
+      "height": 26
+    },
+    "parent": "Trains"
+  },
+  {
+    "node": {
+      "id": "People",
+      "label": "People",
+      "width": 60,
+      "height": 26
+    },
+    "parent": "Trains arrive late"
+  },
+  {
+    "node": {
+      "id": "Driver shortage",
+      "label": "Driver shortage",
+      "width": 109,
+      "height": 26
+    },
+    "parent": "People"
+  },
+  {
+    "node": {
+      "id": "Sick leave",
+      "label": "Sick leave",
+      "width": 78,
+      "height": 26
+    },
+    "parent": "Driver shortage"
+  },
+  {
+    "node": {
+      "id": "Long training",
+      "label": "Long training",
+      "width": 95,
+      "height": 26
+    },
+    "parent": "Driver shortage"
+  },
+  {
+    "node": {
+      "id": "Unclear handover",
+      "label": "Unclear handover",
+      "width": 121,
+      "height": 26
+    },
+    "parent": "People"
+  },
+  {
+    "node": {
+      "id": "Weather",
+      "label": "Weather",
+      "width": 68,
+      "height": 26
+    },
+    "parent": "Trains arrive late"
+  },
+  {
+    "node": {
+      "id": "Leaves on the line",
+      "label": "Leaves on the line",
+      "width": 123,
+      "height": 26
+    },
+    "parent": "Weather"
+  },
+  {
+    "node": {
+      "id": "Ice on wires",
+      "label": "Ice on wires",
+      "width": 89,
+      "height": 26
+    },
+    "parent": "Weather"
+  },
+  {
+    "node": {
+      "id": "Timetable",
+      "label": "Timetable",
+      "width": 77,
+      "height": 26
+    },
+    "parent": "Trains arrive late"
+  },
+  {
+    "node": {
+      "id": "Short stops",
+      "label": "Short stops",
+      "width": 86,
+      "height": 26
+    },
+    "parent": "Timetable"
+  },
+  {
+    "node": {
+      "id": "No buffer",
+      "label": "No buffer",
+      "width": 74,
+      "height": 26
+    },
+    "parent": "Timetable"
+  },
+  {
+    "node": {
+      "id": "Tight schedule",
+      "label": "Tight schedule",
+      "width": 105,
+      "height": 26
+    },
+    "parent": "No buffer"
+  }
+]

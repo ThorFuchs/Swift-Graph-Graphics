@@ -1,0 +1,154 @@
+{
+  "items": [
+    {
+      "node": {
+        "id": "Mira Sand",
+        "label": "Mira Sand\nManagement",
+        "width": 95,
+        "height": 44,
+        "detailLines": 1
+      }
+    },
+    {
+      "node": {
+        "id": "Ole Brandt",
+        "label": "Ole Brandt\nAssistant",
+        "width": 81,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Mira Sand",
+      "isAssistant": true
+    },
+    {
+      "node": {
+        "id": "Ida Voss",
+        "label": "Ida Voss\nLegal",
+        "width": 69,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Mira Sand",
+      "isAssistant": true
+    },
+    {
+      "node": {
+        "id": "Jon Reyes",
+        "label": "Jon Reyes\nProduct",
+        "width": 79,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Mira Sand"
+    },
+    {
+      "node": {
+        "id": "Ana Lind",
+        "label": "Ana Lind\nDesign",
+        "width": 70,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Jon Reyes"
+    },
+    {
+      "node": {
+        "id": "Tom Beck",
+        "label": "Tom Beck\nResearch",
+        "width": 77,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Jon Reyes"
+    },
+    {
+      "node": {
+        "id": "Lea Horn",
+        "label": "Lea Horn\nEngineering",
+        "width": 88,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Mira Sand"
+    },
+    {
+      "node": {
+        "id": "Kim Sato",
+        "label": "Kim Sato\nAssistant",
+        "width": 72,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Lea Horn",
+      "isAssistant": true
+    },
+    {
+      "node": {
+        "id": "Max Roth",
+        "label": "Max Roth\nApps",
+        "width": 74,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Lea Horn"
+    },
+    {
+      "node": {
+        "id": "Eva Stone",
+        "label": "Eva Stone\nPlatform",
+        "width": 77,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Lea Horn"
+    },
+    {
+      "node": {
+        "id": "Ben Ode",
+        "label": "Ben Ode\nQuality",
+        "width": 69,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Lea Horn"
+    },
+    {
+      "node": {
+        "id": "Sam Wells",
+        "label": "Sam Wells\nSales",
+        "width": 79,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Mira Sand"
+    },
+    {
+      "node": {
+        "id": "Nora Falk",
+        "label": "Nora Falk\nNorth",
+        "width": 74,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Sam Wells"
+    },
+    {
+      "node": {
+        "id": "Pia Moss",
+        "label": "Pia Moss\nSouth",
+        "width": 72,
+        "height": 44,
+        "detailLines": 1
+      },
+      "manager": "Sam Wells"
+    }
+  ],
+  "secondLines": [
+    {
+      "id": "design-apps",
+      "source": "Lea Horn",
+      "target": "Ana Lind",
+      "arrows": "none"
+    }
+  ]
+}

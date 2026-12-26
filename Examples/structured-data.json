@@ -1,0 +1,154 @@
+[
+  {
+    "node": {
+      "id": "book",
+      "label": "book",
+      "width": 49,
+      "height": 24
+    }
+  },
+  {
+    "node": {
+      "id": "title",
+      "label": "title: The Long Way Home",
+      "width": 167,
+      "height": 24
+    },
+    "parent": "book"
+  },
+  {
+    "node": {
+      "id": "year",
+      "label": "year: 2021",
+      "width": 79,
+      "height": 24
+    },
+    "parent": "book"
+  },
+  {
+    "node": {
+      "id": "available",
+      "label": "available: true",
+      "width": 100,
+      "height": 24
+    },
+    "parent": "book"
+  },
+  {
+    "node": {
+      "id": "author",
+      "label": "author { 2 }",
+      "width": 85,
+      "height": 24
+    },
+    "parent": "book"
+  },
+  {
+    "node": {
+      "id": "name",
+      "label": "name: Mira Sand",
+      "width": 116,
+      "height": 24
+    },
+    "parent": "author"
+  },
+  {
+    "node": {
+      "id": "born",
+      "label": "born: 1984",
+      "width": 81,
+      "height": 24
+    },
+    "parent": "author"
+  },
+  {
+    "node": {
+      "id": "publisher",
+      "label": "publisher { 2 }",
+      "width": 101,
+      "height": 24
+    },
+    "parent": "book"
+  },
+  {
+    "node": {
+      "id": "pname",
+      "label": "name: North Pier",
+      "width": 116,
+      "height": 24
+    },
+    "parent": "publisher"
+  },
+  {
+    "node": {
+      "id": "address",
+      "label": "address { 2 }",
+      "width": 94,
+      "height": 24
+    },
+    "parent": "publisher"
+  },
+  {
+    "node": {
+      "id": "city",
+      "label": "city: Bergen",
+      "width": 89,
+      "height": 24
+    },
+    "parent": "address"
+  },
+  {
+    "node": {
+      "id": "country",
+      "label": "country: Norway",
+      "width": 115,
+      "height": 24
+    },
+    "parent": "address"
+  },
+  {
+    "node": {
+      "id": "tags",
+      "label": "tags [ 3 ]",
+      "width": 71,
+      "height": 24
+    },
+    "parent": "book"
+  },
+  {
+    "node": {
+      "id": "t1",
+      "label": "travel",
+      "width": 52,
+      "height": 24
+    },
+    "parent": "tags"
+  },
+  {
+    "node": {
+      "id": "t2",
+      "label": "family",
+      "width": 55,
+      "height": 24
+    },
+    "parent": "tags"
+  },
+  {
+    "node": {
+      "id": "t3",
+      "label": "sea",
+      "width": 41,
+      "height": 24
+    },
+    "parent": "tags"
+  },
+  {
+    "node": {
+      "id": "reviews",
+      "label": "reviews [ ]",
+      "width": 80,
+      "height": 24
+    },
+    "parent": "book"
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "ranks": [
+    [
+      "Request"
+    ],
+    [
+      "Cache",
+      "Gateway"
+    ],
+    [
+      "Orders",
+      "Reports"
+    ],
+    [
+      "Database",
+      "Alert"
+    ]
+  ],
+  "graph": {
+    "name": "Lines with a meaning",
+    "units": "pt",
+    "nodes": [
+      {
+        "id": "Request",
+        "label": "Request",
+        "width": 67,
+        "height": 29
+      },
+      {
+        "id": "Cache",
+        "label": "Cache",
+        "width": 57,
+        "height": 29
+      },
+      {
+        "id": "Gateway",
+        "label": "Gateway",
+        "width": 70,
+        "height": 29
+      },
+      {
+        "id": "Orders",
+        "label": "Orders",
+        "width": 59,
+        "height": 29
+      },
+      {
+        "id": "Reports",
+        "label": "Reports",
+        "width": 64,
+        "height": 29
+      },
+      {
+        "id": "Database",
+        "label": "Database",
+        "width": 74,
+        "height": 29
+      },
+      {
+        "id": "Alert",
+        "label": "Alert",
+        "width": 47,
+        "height": 29
+      }
+    ],
+    "edges": [
+      {
+        "id": "main",
+        "source": "Request",
+        "target": "Gateway",
+        "label": {
+          "text": "main path",
+          "width": 56,
+          "height": 15
+        },
+        "line": {
+          "width": 2.5
+        }
+      },
+      {
+        "id": "hit",
+        "source": "Request",
+        "target": "Cache",
+        "label": {
+          "text": "if stored",
+          "width": 47,
+          "height": 15
+        },
+        "line": {
+          "pattern": "dashed"
+        }
+      },
+      {
+        "id": "order",
+        "source": "Gateway",
+        "target": "Orders",
+        "line": {
+          "width": 2.5
+        }
+      },
+      {
+        "id": "report",
+        "source": "Gateway",
+        "target": "Reports"
+      },
+      {
+        "id": "save",
+        "source": "Orders",
+        "target": "Database",
+        "line": {
+          "width": 2.5
+        }
+      },
+      {
+        "id": "event",
+        "source": "Reports",
+        "target": "Database",
+        "label": {
+          "text": "later",
+          "width": 25,
+          "height": 15
+        },
+        "line": {
+          "pattern": "dotted"
+        }
+      },
+      {
+        "id": "fail",
+        "source": "Orders",
+        "target": "Alert",
+        "label": {
+          "text": "on failure",
+          "width": 53,
+          "height": 15
+        },
+        "line": {
+          "pattern": "dashed",
+          "color": {
+            "red": 0.7765,
+            "green": 0.1569,
+            "blue": 0.2353,
+            "alpha": 1
+          }
+        }
+      }
+    ]
+  }
+}

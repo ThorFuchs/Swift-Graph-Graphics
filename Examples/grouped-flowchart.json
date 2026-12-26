@@ -1,0 +1,197 @@
+{
+  "name": "From order to parcel",
+  "units": "pt",
+  "groups": [
+    {
+      "id": "shop",
+      "label": {
+        "text": "Shop",
+        "width": 30,
+        "height": 15
+      }
+    },
+    {
+      "id": "warehouse",
+      "label": {
+        "text": "Warehouse",
+        "width": 64,
+        "height": 15
+      }
+    },
+    {
+      "id": "packing",
+      "parent": "warehouse",
+      "label": {
+        "text": "Packing",
+        "width": 46,
+        "height": 15
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Order arrives",
+      "width": 106,
+      "height": 31,
+      "shape": "capsule"
+    },
+    {
+      "id": "data",
+      "label": "Order data",
+      "width": 99,
+      "height": 31,
+      "shape": "parallelogram",
+      "group": "shop"
+    },
+    {
+      "id": "paid",
+      "label": "Paid?",
+      "width": 59,
+      "height": 57,
+      "shape": "diamond",
+      "group": "shop"
+    },
+    {
+      "id": "remind",
+      "label": "Send reminder",
+      "width": 104,
+      "height": 31,
+      "group": "shop"
+    },
+    {
+      "id": "stock",
+      "label": "In stock?",
+      "width": 88,
+      "height": 57,
+      "shape": "diamond",
+      "group": "warehouse"
+    },
+    {
+      "id": "order",
+      "label": "Order from supplier",
+      "width": 132,
+      "height": 31,
+      "group": "warehouse"
+    },
+    {
+      "id": "pick",
+      "label": "Pick goods",
+      "width": 83,
+      "height": 31,
+      "group": "packing"
+    },
+    {
+      "id": "label",
+      "label": "Print label",
+      "width": 95,
+      "height": 31,
+      "shape": "parallelogram",
+      "group": "packing"
+    },
+    {
+      "id": "end",
+      "label": "Parcel sent",
+      "width": 95,
+      "height": 31,
+      "shape": "capsule"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "data"
+    },
+    {
+      "id": "e2",
+      "source": "data",
+      "target": "paid"
+    },
+    {
+      "id": "e3",
+      "source": "paid",
+      "target": "stock",
+      "label": {
+        "text": "yes",
+        "width": 20,
+        "height": 15
+      },
+      "line": {
+        "width": 2.5
+      }
+    },
+    {
+      "id": "e4",
+      "source": "paid",
+      "target": "remind",
+      "label": {
+        "text": "no",
+        "width": 15,
+        "height": 15
+      }
+    },
+    {
+      "id": "e5",
+      "source": "remind",
+      "target": "paid",
+      "label": {
+        "text": "after 7 days",
+        "width": 67,
+        "height": 15
+      },
+      "line": {
+        "pattern": "dashed"
+      }
+    },
+    {
+      "id": "e6",
+      "source": "stock",
+      "target": "pick",
+      "label": {
+        "text": "yes",
+        "width": 20,
+        "height": 15
+      },
+      "line": {
+        "width": 2.5
+      }
+    },
+    {
+      "id": "e7",
+      "source": "stock",
+      "target": "order",
+      "label": {
+        "text": "no",
+        "width": 15,
+        "height": 15
+      }
+    },
+    {
+      "id": "e8",
+      "source": "order",
+      "target": "pick",
+      "label": {
+        "text": "delivered",
+        "width": 53,
+        "height": 15
+      }
+    },
+    {
+      "id": "e9",
+      "source": "pick",
+      "target": "label",
+      "line": {
+        "width": 2.5
+      }
+    },
+    {
+      "id": "e10",
+      "source": "label",
+      "target": "end",
+      "line": {
+        "width": 2.5
+      }
+    }
+  ]
+}

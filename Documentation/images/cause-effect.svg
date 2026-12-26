@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="974.4" height="320" viewBox="-8 -8 974.4 320" role="img">
+<title>cause-effect</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="parent/Track"><path d="M210,26L274.8,188L557.2,188" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Single line"><path d="M204.4,57L222.4,57" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Old signals"><path d="M226,111L244,111" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/No spare parts"><path d="M143,111L125,111L125,93L107,93" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Late inspection"><path d="M143,111L125,111L125,129L107,129" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Speed limits"><path d="M247.6,165L265.6,165" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Trains"><path d="M238.8,278L274.8,188" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Door faults"><path d="M233.2,247L251.2,247" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Few spares"><path d="M247.6,211L265.6,211" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/People"><path d="M506.8,62L557.2,188L807.4,188" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Driver shortage"><path d="M508.4,111L526.4,111" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Sick leave"><path d="M399.4,111L381.4,111L381.4,93L363.4,93" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Long training"><path d="M399.4,111L381.4,111L381.4,129L363.4,129" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Unclear handover"><path d="M530,165L548,165" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Weather"><path d="M521.2,278L557.2,188" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Leaves on the line"><path d="M515.6,247L533.6,247" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Ice on wires"><path d="M530,211L548,211" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Timetable"><path d="M771.4,98L807.4,188L834.4,188" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Short stops"><path d="M765.8,129L783.8,129" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/No buffer"><path d="M780.2,165L798.2,165" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Tight schedule"><path d="M706.2,165L670.2,165" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Timetable"><path d="M843.4,188L834.4,191.5L834.4,184.5Z" fill="#6c6c70"/></g>
+<g class="node" data-id="Trains arrive late"><title>Trains arrive late</title><rect x="843.4" y="175" width="115" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Track"><title>Track</title><rect x="184" y="0" width="52" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Single line"><title>Single line</title><rect x="125.4" y="44" width="79" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Old signals"><title>Old signals</title><rect x="143" y="98" width="83" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="No spare parts"><title>No spare parts</title><rect x="3" y="80" width="104" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Late inspection"><title>Late inspection</title><rect x="0" y="116" width="107" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Speed limits"><title>Speed limits</title><rect x="157.6" y="152" width="90" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Trains"><title>Trains</title><rect x="211.3" y="278" width="55" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Door faults"><title>Door faults</title><rect x="150.2" y="234" width="83" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Few spares"><title>Few spares</title><rect x="162.6" y="198" width="85" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="People"><title>People</title><rect x="476.8" y="36" width="60" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Driver shortage"><title>Driver shortage</title><rect x="399.4" y="98" width="109" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Sick leave"><title>Sick leave</title><rect x="285.4" y="80" width="78" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Long training"><title>Long training</title><rect x="268.4" y="116" width="95" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Unclear handover"><title>Unclear handover</title><rect x="409" y="152" width="121" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Weather"><title>Weather</title><rect x="487.2" y="278" width="68" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Leaves on the line"><title>Leaves on the line</title><rect x="392.6" y="234" width="123" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Ice on wires"><title>Ice on wires</title><rect x="441" y="198" width="89" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Timetable"><title>Timetable</title><rect x="732.9" y="72" width="77" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Short stops"><title>Short stops</title><rect x="679.8" y="116" width="86" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="No buffer"><title>No buffer</title><rect x="706.2" y="152" width="74" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Tight schedule"><title>Tight schedule</title><rect x="565.2" y="152" width="105" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="Trains arrive late" x="900.9" y="192.2" text-anchor="middle" fill="#1c1c1e">Trains arrive late</text>
+<text class="node-label" data-id="Track" x="210" y="17.2" text-anchor="middle" fill="#1c1c1e">Track</text>
+<text class="node-label" data-id="Single line" x="164.9" y="61.2" text-anchor="middle" fill="#1c1c1e">Single line</text>
+<text class="node-label" data-id="Old signals" x="184.5" y="115.2" text-anchor="middle" fill="#1c1c1e">Old signals</text>
+<text class="node-label" data-id="No spare parts" x="55" y="97.2" text-anchor="middle" fill="#1c1c1e">No spare parts</text>
+<text class="node-label" data-id="Late inspection" x="53.5" y="133.2" text-anchor="middle" fill="#1c1c1e">Late inspection</text>
+<text class="node-label" data-id="Speed limits" x="202.6" y="169.2" text-anchor="middle" fill="#1c1c1e">Speed limits</text>
+<text class="node-label" data-id="Trains" x="238.8" y="295.2" text-anchor="middle" fill="#1c1c1e">Trains</text>
+<text class="node-label" data-id="Door faults" x="191.7" y="251.2" text-anchor="middle" fill="#1c1c1e">Door faults</text>
+<text class="node-label" data-id="Few spares" x="205.1" y="215.2" text-anchor="middle" fill="#1c1c1e">Few spares</text>
+<text class="node-label" data-id="People" x="506.8" y="53.2" text-anchor="middle" fill="#1c1c1e">People</text>
+<text class="node-label" data-id="Driver shortage" x="453.9" y="115.2" text-anchor="middle" fill="#1c1c1e">Driver shortage</text>
+<text class="node-label" data-id="Sick leave" x="324.4" y="97.2" text-anchor="middle" fill="#1c1c1e">Sick leave</text>
+<text class="node-label" data-id="Long training" x="315.9" y="133.2" text-anchor="middle" fill="#1c1c1e">Long training</text>
+<text class="node-label" data-id="Unclear handover" x="469.5" y="169.2" text-anchor="middle" fill="#1c1c1e">Unclear handover</text>
+<text class="node-label" data-id="Weather" x="521.2" y="295.2" text-anchor="middle" fill="#1c1c1e">Weather</text>
+<text class="node-label" data-id="Leaves on the line" x="454.1" y="251.2" text-anchor="middle" fill="#1c1c1e">Leaves on the line</text>
+<text class="node-label" data-id="Ice on wires" x="485.5" y="215.2" text-anchor="middle" fill="#1c1c1e">Ice on wires</text>
+<text class="node-label" data-id="Timetable" x="771.4" y="89.2" text-anchor="middle" fill="#1c1c1e">Timetable</text>
+<text class="node-label" data-id="Short stops" x="722.8" y="133.2" text-anchor="middle" fill="#1c1c1e">Short stops</text>
+<text class="node-label" data-id="No buffer" x="743.2" y="169.2" text-anchor="middle" fill="#1c1c1e">No buffer</text>
+<text class="node-label" data-id="Tight schedule" x="617.7" y="169.2" text-anchor="middle" fill="#1c1c1e">Tight schedule</text>
+</g>
+</svg>

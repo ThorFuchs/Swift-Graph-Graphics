@@ -1,0 +1,173 @@
+{
+  "people": [
+    {
+      "id": "Karl",
+      "label": "Karl\n1931–2004",
+      "width": 81,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Greta",
+      "label": "Greta\n1935–2019",
+      "width": 81,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Hans",
+      "label": "Hans\n1929–1998",
+      "width": 81,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Lotte",
+      "label": "Lotte\n1933–2011",
+      "width": 78,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Paul",
+      "label": "Paul\n1958",
+      "width": 48,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Anna",
+      "label": "Anna\n1961",
+      "width": 50,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Ruth",
+      "label": "Ruth\n1964",
+      "width": 48,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Jens",
+      "label": "Jens\n1960",
+      "width": 48,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Mia",
+      "label": "Mia\n1986",
+      "width": 48,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Tim",
+      "label": "Tim\n1989",
+      "width": 48,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Lena",
+      "label": "Lena\n1992",
+      "width": 48,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Omar",
+      "label": "Omar\n1984",
+      "width": 51,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Noah",
+      "label": "Noah\n2015",
+      "width": 51,
+      "height": 44,
+      "detailLines": 1
+    },
+    {
+      "id": "Ella",
+      "label": "Ella\n2018",
+      "width": 48,
+      "height": 44,
+      "detailLines": 1
+    }
+  ],
+  "families": [
+    {
+      "partners": [
+        "Karl",
+        "Greta"
+      ],
+      "union": {
+        "id": "u1",
+        "label": "⚭ 1956",
+        "width": 57,
+        "height": 24,
+        "shape": "capsule"
+      },
+      "children": [
+        "Paul",
+        "Ruth"
+      ]
+    },
+    {
+      "partners": [
+        "Hans",
+        "Lotte"
+      ],
+      "union": {
+        "id": "u2",
+        "label": "⚭ 1955",
+        "width": 57,
+        "height": 24,
+        "shape": "capsule"
+      },
+      "children": [
+        "Jens",
+        "Anna"
+      ]
+    },
+    {
+      "partners": [
+        "Paul",
+        "Anna"
+      ],
+      "union": {
+        "id": "u3",
+        "label": "⚭ 1984",
+        "width": 57,
+        "height": 24,
+        "shape": "capsule"
+      },
+      "children": [
+        "Mia",
+        "Tim",
+        "Lena"
+      ]
+    },
+    {
+      "partners": [
+        "Mia",
+        "Omar"
+      ],
+      "union": {
+        "id": "u4",
+        "label": "⚭ 2013",
+        "width": 57,
+        "height": 24,
+        "shape": "capsule"
+      },
+      "children": [
+        "Noah",
+        "Ella"
+      ]
+    }
+  ]
+}

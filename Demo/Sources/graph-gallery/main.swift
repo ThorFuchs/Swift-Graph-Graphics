@@ -24,6 +24,15 @@ func images(in folder: URL) throws {
         ("radial-node-tree", try RadialTreeLayout().layout(tree)),
         ("mindmap", try MindMapLayout().layout(tree)),
         ("work-breakdown", try WorkBreakdownLayout().layout(read([TreeItem].self, "work-breakdown"))),
+        ("cause-effect", try CauseEffectLayout().layout(read([TreeItem].self, "cause-effect"))),
+        ("containment", try ContainmentLayout().layout(read([TreeItem].self, "containment"))),
+        ("structured-data", try StructuredDataLayout().layout(read([DataPart].self, "structured-data"))),
+        ("tournament-bracket", try TournamentBracketLayout().layout(read([TournamentMatch].self, "tournament-bracket"))),
+        ("organization-chart", try OrganizationChartLayout().layout(read(OrganizationChart.self, "organization-chart"))),
+        ("organization-chart-stacked", try OrganizationChartLayout(stacksTeams: true).layout(read(OrganizationChart.self, "organization-chart"))),
+        ("family-tree", try FamilyTreeLayout().layout(read(FamilyTree.self, "family-tree"))),
+        ("process-cycle", try ProcessCycleLayout().layout(read(MeasuredGraph.self, "process-cycle"))),
+        ("line-styles", try RankedNetworkLayout().layout(read(RankedGraph.self, "line-styles"))),
         ("circular-network", try CircularNetworkLayout().layout(read(MeasuredGraph.self, "circular-network"))),
         ("force-network", try ForceNetworkLayout().layout(read(MeasuredGraph.self, "force-network"))),
         ("clustered-network", try ClusteredNetworkLayout().layout(read(MeasuredGraph.self, "clustered-network"))),
@@ -35,13 +44,17 @@ func images(in folder: URL) throws {
         ("swimlane", try SwimlaneLayout().layout(read(MeasuredGraph.self, "swimlane"))),
         ("control-flow", try GraphvizGraphLayout().layout(flow)),
         ("control-flow-groups", try GraphvizGraphLayout().layout(grouped)),
+        ("grouped-flowchart", try GraphvizGraphLayout().layout(read(MeasuredGraph.self, "grouped-flowchart"))),
     ]
     for engine in GraphvizGraphLayout.Engine.allCases where engine != .dot {
         scenes.append(("network-\(engine.rawValue)", try GraphvizGraphLayout(engine).layout(network)))
     }
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     for (name, scene) in scenes {
-        for (suffix, style) in [("", GraphStyle.light), ("-dark", .dark)] {
+        for (suffix, colors) in [("", GraphStyle.light), ("-dark", .dark)] {
+            var style = colors
+            // Rows of a card read like a table.
+            if ["structured-data", "tournament-bracket"].contains(name) { style.nodeAlignment = .leading }
             let svg = SVGExporter(style: style, title: name).svg(scene)
             try Data(svg.utf8).write(to: folder.appendingPathComponent("\(name)\(suffix).svg"))
         }

@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
-/// The kind of a device or service, drawn as a small line icon before the label of its node.
+/// The kind of a device or service, or the winner of a match, drawn as a small line icon before the label of its node.
 ///
 /// The icons are original and plain. They follow no vendor's stencil. The kind is also announced
 /// to assistive technologies, so it is never carried by the icon alone.
 public enum GraphSymbol: String, Hashable, Sendable, Codable, CaseIterable {
     case cloud, router, networkSwitch = "switch", firewall, accessPoint, loadBalancer
     case server, database, storage, computer, phone, printer
+    case trophy
 
     /// Side of the square an icon fills, and the space between icon and label.
     public static let size = 18.0, spacing = 7.0
@@ -74,6 +75,12 @@ public enum GraphSymbol: String, Hashable, Sendable, Codable, CaseIterable {
         case .printer:
             return [line((0.25, 0.36), (0.25, 0.1), (0.75, 0.1), (0.75, 0.36)), line((0.25, 0.72), (0.08, 0.72), (0.08, 0.36), (0.92, 0.36), (0.92, 0.72), (0.75, 0.72)),
                     box(0.25, 0.56, 0.5, 0.34)]
+        case .trophy:
+            func p(_ x: Double, _ y: Double) -> GraphPoint { .init(x: x, y: y) }
+            return [.init(start: p(0.28, 0.1), segments: [.line(to: p(0.72, 0.1)), .line(to: p(0.72, 0.36)), .cubic(p(0.72, 0.68), p(0.28, 0.68), to: p(0.28, 0.36)), .line(to: p(0.28, 0.1))]),
+                    .init(start: p(0.28, 0.19), segments: [.cubic(p(0.02, 0.15), p(0.04, 0.46), to: p(0.31, 0.47))]),
+                    .init(start: p(0.72, 0.19), segments: [.cubic(p(0.98, 0.15), p(0.96, 0.46), to: p(0.69, 0.47))]),
+                    line((0.5, 0.6), (0.5, 0.88)), line((0.28, 0.88), (0.72, 0.88))]
         }
     }
 }

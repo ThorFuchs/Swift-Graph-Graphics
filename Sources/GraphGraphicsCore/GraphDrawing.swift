@@ -25,6 +25,8 @@ public struct GraphDrawing: Sendable {
         public let shape: Shape
         /// A quiet line of a node, drawn with ``GraphStyle/nodeDetail``.
         public var isDetail = false
+        /// How a route is stroked, and the color of a marker, or `nil` for the line of the style.
+        public var line: GraphLine?
     }
 
     public let items: [Item]
@@ -33,17 +35,21 @@ public struct GraphDrawing: Sendable {
 
     public init(_ scene: GraphScene, style: GraphStyle) {
         let style = style.usable
-        var routes: [Item] = [], markers: [Item] = [], labels: [Item] = []
+        var routes: [Item] = [], markers: [Item] = [], labels: [Item] = [], widest = style.markerWidth / 2
         for group in scene.groups {
             if let label = group.label { labels.append(.init(element: .group(group.id), role: .group, shape: .text(label.text, label.frame, .center))) }
         }
         for edge in scene.edges where !edge.isConstraint {
             let id = GraphElementID.edge(edge.id)
-            for section in edge.sections.withTips(edge.arrows, length: style.markerLength) {
-                routes.append(.init(element: id, role: .edge, shape: .route(section.rounded(style.lineRadius ?? 0))))
+            // An arrowhead stays clearly wider than its line.
+            let scale = style.markerWidth > 0 ? edge.line.map { max(1, style.lineWidth * $0.width * 2.8 / style.markerWidth) } ?? 1 : 1
+            let width = style.markerWidth * scale, length = style.markerLength * scale
+            widest = max(widest, width / 2)
+            for section in edge.sections.withTips(edge.arrows, length: length) {
+                routes.append(.init(element: id, role: .edge, shape: .route(section.rounded(style.lineRadius ?? 0)), line: edge.line))
                 for (tip, base) in [(section.startTip, section.start), (section.endTip, section.end)] {
-                    guard let tip, let marker = Shape.arrowhead(tip: tip, base: base, width: style.markerWidth) else { continue }
-                    markers.append(.init(element: id, role: .edge, shape: marker))
+                    guard let tip, let marker = Shape.arrowhead(tip: tip, base: base, width: width) else { continue }
+                    markers.append(.init(element: id, role: .edge, shape: marker, line: edge.line))
                 }
             }
             if let label = edge.label { labels.append(.init(element: id, role: .edge, shape: .text(label.text, label.frame, .center))) }
@@ -76,7 +82,7 @@ public struct GraphDrawing: Sendable {
         }
         let groups = scene.groups.map { Item(element: .group($0.id), role: .group, shape: .box($0.frame)) }
         items = groups + routes + markers + boxes + symbols + labels
-        canvas = scene.bounds.insetBy(-max(style.margin, style.lineWidth, style.borderWidth(.node), style.markerWidth / 2))
+        canvas = scene.bounds.insetBy(-max(style.margin, style.lineWidth, style.borderWidth(.node), widest))
     }
 }
 

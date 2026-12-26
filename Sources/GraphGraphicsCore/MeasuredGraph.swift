@@ -140,15 +140,18 @@ public struct MeasuredEdge: Hashable, Sendable, Identifiable, Codable {
     public let label: MeasuredLabel?
     /// Orders the layout but is never drawn, hit or announced.
     public let isConstraint: Bool
+    /// How the edge is drawn, or `nil` for the line of the style.
+    public let line: GraphLine?
 
     public init(id: EdgeID, source: GraphEndpoint, target: GraphEndpoint, arrows: GraphArrows = .forward,
-                label: MeasuredLabel? = nil, isConstraint: Bool = false) {
+                label: MeasuredLabel? = nil, isConstraint: Bool = false, line: GraphLine? = nil) {
         self.id = id
         self.source = source
         self.target = target
         self.arrows = arrows
         self.label = label
         self.isConstraint = isConstraint
+        self.line = line
     }
 
     public init(from decoder: any Decoder) throws {
@@ -159,7 +162,8 @@ public struct MeasuredEdge: Hashable, Sendable, Identifiable, Codable {
             target: values.decode(GraphEndpoint.self, forKey: .target),
             arrows: values.decodeIfPresent(GraphArrows.self, forKey: .arrows) ?? .forward,
             label: values.decodeIfPresent(MeasuredLabel.self, forKey: .label),
-            isConstraint: values.decodeIfPresent(Bool.self, forKey: .isConstraint) ?? false)
+            isConstraint: values.decodeIfPresent(Bool.self, forKey: .isConstraint) ?? false,
+            line: values.decodeIfPresent(GraphLine.self, forKey: .line))
     }
 }
 
@@ -183,7 +187,7 @@ public struct MeasuredGraph: Hashable, Sendable, Codable {
         try validateTopology(
             nodes: nodes, groups: groups.map { ($0.id, $0.parent) },
             edges: edges.map { ($0.id, $0.source, $0.target) })
-        guard groups.allSatisfy({ $0.label?.isValid ?? true }), edges.allSatisfy({ $0.label?.isValid ?? true }) else {
+        guard groups.allSatisfy({ $0.label?.isValid ?? true }), edges.allSatisfy({ $0.label?.isValid ?? true && $0.line?.isValid ?? true }) else {
             throw GraphIssue.invalidGeometry
         }
         self.name = name

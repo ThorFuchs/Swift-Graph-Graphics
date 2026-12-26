@@ -45,8 +45,28 @@ struct DotPlan {
         func statement(node index: Int) throws -> String {
             let node = graph.nodes[index]
             var attributes = "width=\(inches(node.width)), height=\(inches(node.height))"
+            // The other outlines aren't the same in Graphviz: it routes to the box, and the way back closes the gap.
+            if node.shape == .diamond, node.ports.isEmpty { attributes += ", shape=diamond" }
             if !node.ports.isEmpty { attributes += ", label=<\(try Self.portTable(node))>" }
             return "n\(index) [\(attributes)];"
+        }
+        /// The groups around an endpoint, the endpoint itself included if it is a group.
+        func surrounding(_ endpoint: GraphEndpoint) -> Set<Int> {
+            var result = Set<Int>()
+            var current: Int? = switch endpoint {
+            case .group(let id): groupIndex[id]
+            case .node(let id, _): graph.nodes[nodeIndex[id]!].group.flatMap { groupIndex[$0] }
+            }
+            while let group = current {
+                result.insert(group)
+                current = parents[group]
+            }
+            return result
+        }
+        // From above and below, lines enter a group where its title is. More width leaves the title a place beside them.
+        var entered = Set<Int>()
+        if isDot, graph.direction == .down || graph.direction == .up {
+            for edge in graph.edges where !edge.isConstraint { entered.formUnion(surrounding(edge.source).symmetricDifference(surrounding(edge.target))) }
         }
         /// The first node inside, for dot's edges to clusters. An empty group gets a placeholder.
         var representatives: [Int: String] = [:]
@@ -56,7 +76,9 @@ struct DotPlan {
             switch step {
             case .open(let group):
                 lines.append("subgraph cluster_\(group) {")
-                let label = graph.groups[group].label.map { "<\(Self.space($0))>" } ?? "\"\""
+                let label = graph.groups[group].label.map { label in
+                    "<\(Self.space(label, padding: 0, width: entered.contains(group) ? 2 * label.width + 70 : label.width))>"
+                } ?? "\"\""
                 lines.append("graph [margin=\(Self.number(options.groupPadding)), label=\(label)];")
                 let own = members[group] ?? [], nested = children[group] ?? []
                 for index in own { lines.append(try statement(node: index)) }
@@ -71,19 +93,6 @@ struct DotPlan {
         }
         for index in members[nil] ?? [] { lines.append(try statement(node: index)) }
 
-        /// The groups around an endpoint, the endpoint itself included if it is a group.
-        func surrounding(_ endpoint: GraphEndpoint) -> Set<Int> {
-            var result = Set<Int>()
-            var current: Int? = switch endpoint {
-            case .group(let id): groupIndex[id]
-            case .node(let id, _): graph.nodes[nodeIndex[id]!].group.flatMap { groupIndex[$0] }
-            }
-            while let group = current {
-                result.insert(group)
-                current = parents[group]
-            }
-            return result
-        }
         func contains(_ endpoint: GraphEndpoint, _ other: GraphEndpoint) -> Bool {
             guard case .group(let id) = endpoint else { return false }
             return surrounding(other).contains(groupIndex[id]!)
@@ -129,8 +138,8 @@ struct DotPlan {
     private static let table = "TABLE BORDER=\"0\" CELLBORDER=\"0\" CELLSPACING=\"0\" CELLPADDING=\"0\" FIXEDSIZE=\"TRUE\""
 
     /// Empty space for a label. Graphviz takes whole points here. The padding keeps a route off the text.
-    private static func space(_ label: MeasuredLabel, padding: Double = 0) -> String {
-        "<\(table) WIDTH=\"\(Int((label.width + 2 * padding).rounded(.up)))\" HEIGHT=\"\(Int((label.height + 2 * padding).rounded(.up)))\"><TR><TD></TD></TR></TABLE>"
+    private static func space(_ label: MeasuredLabel, padding: Double, width: Double? = nil) -> String {
+        "<\(table) WIDTH=\"\(Int(((width ?? label.width) + 2 * padding).rounded(.up)))\" HEIGHT=\"\(Int((label.height + 2 * padding).rounded(.up)))\"><TR><TD></TD></TR></TABLE>"
     }
 
     /// Ports are cells of one point on the border: `t12` starts 12 points from the left of the top side.
@@ -225,10 +234,14 @@ extension DotPlan {
                       route.isInvisible == edge.isConstraint else { throw broken("edge \(edge.id) changed") }
                 if !edge.isConstraint {
                     sections = route.sections.map(GraphSection.init)
+                    for (endpoint, atStart) in [(edge.source, true), (edge.target, false)] {
+                        guard case .node(let id, nil) = endpoint, let node = placed[id], node.value.shape != .box else { continue }
+                        sections.reach(node, atStart: atStart)
+                    }
                     // circo leaves routes in the air when it can't separate two nodes.
                     for (endpoint, atStart) in [(edge.source, true), (edge.target, false)] {
                         guard let point = sections.tip(atStart: atStart), let frame = placedFrames[endpoint.element],
-                              frame.distanceToBorder(from: point) > Self.borderTolerance else { continue }
+                              endpoint.nodeID.flatMap({ placed[$0] })?.value.shape ?? .box == .box, frame.distanceToBorder(from: point) > Self.borderTolerance else { continue }
                         diagnostics.append(.init(.approximated, element: .edge(edge.id), message: "The route misses the border of \(endpoint.element)"))
                     }
                     for (endpoint, atStart) in [(edge.source, true), (edge.target, false)] {
@@ -249,14 +262,39 @@ extension DotPlan {
                     ? "Graphviz can't route between a group and its own content" : "Graphviz found no route"))
             }
             edges.append(.init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows,
-                               sections: sections, label: label, isConstraint: edge.isConstraint))
+                               sections: sections, label: label, isConstraint: edge.isConstraint, line: edge.line))
         }
         guard routes.isEmpty else { throw broken("unknown edges \(routes.keys.sorted())") }
 
         diagnostics += Self.overlaps(nodes)
         // Missing routes are reported above, with the caller's identifiers.
         diagnostics += result.warnings.filter { !$0.contains("has no route in the layout") }.map { .init(.providerWarning, message: named($0)) }
-        return try GraphScene(nodes: nodes, groups: groups, edges: edges, diagnostics: diagnostics)
+        return try GraphScene(nodes: nodes, groups: Self.freeTitles(groups, edges), edges: edges, diagnostics: diagnostics)
+    }
+
+    /// Graphviz routes lines through the titles of groups. A title that is hit moves to the side, as little as possible.
+    /// It stays where it is if there is no free place on its height.
+    private static func freeTitles(_ groups: [GraphScene.Group], _ edges: [GraphScene.Edge]) -> [GraphScene.Group] {
+        let lines = edges.flatMap { edge in
+            edge.sections.map { section in [section.startTip].compactMap { $0 } + section.flattened() + [section.endTip].compactMap { $0 } }
+        }
+        let labels = edges.compactMap(\.label?.frame)
+        return groups.map { group in
+            guard let label = group.label else { return group }
+            let box = label.frame, room = (group.frame.width - box.width) / 2 - 6
+            func isFree(_ frame: GraphRect) -> Bool {
+                let wide = frame.insetBy(-2)
+                return !labels.contains { $0.intersects(wide) } && !lines.contains { line in zip(line, line.dropFirst()).contains { wide.crosses($0, $1) } }
+            }
+            let center = group.frame.center.x
+            for step in stride(from: 0, through: Swift.max(room, 0), by: 4) {
+                for shift in step == 0 ? [box.center.x - center] : [-step, step] {
+                    let frame = GraphRect(center: .init(x: center + shift, y: box.center.y), width: box.width, height: box.height)
+                    if isFree(frame) { return .init(id: group.id, parent: group.parent, frame: group.frame, label: .init(label.text, frame: frame)) }
+                }
+            }
+            return group
+        }
     }
 
     /// Replaces the generated names in a message of Graphviz by the caller's identifiers.
@@ -311,10 +349,44 @@ extension GraphRect {
     }
 }
 
+private extension GraphSegment {
+    var firstPoint: GraphPoint {
+        switch self { case .line(let end): end; case .cubic(let a, _, _): a }
+    }
+
+    var lastControl: GraphPoint? {
+        switch self { case .line: nil; case .cubic(_, let b, _): b }
+    }
+}
+
 extension [GraphSection] {
     /// Where the route visibly starts or ends.
     func tip(atStart: Bool) -> GraphPoint? {
         atStart ? first.map { $0.startTip ?? $0.start } : last.map { $0.endTip ?? $0.end }
+    }
+
+    /// Goes straight on to the outline of a node whose frame the route ends at.
+    mutating func reach(_ node: GraphScene.Node, atStart: Bool) {
+        guard let tip = tip(atStart: atStart), !node.outline.contains(tip) else { return }
+        let index = atStart ? 0 : count - 1, section = self[index]
+        let inner: GraphPoint = if atStart { section.startTip == nil ? section.segments[0].firstPoint : section.start }
+            else { section.endTip == nil ? section.segments[section.segments.count - 1].lastControl ?? section.start : section.end }
+        let frame = node.frame, length = hypot(tip.x - inner.x, tip.y - inner.y)
+        /// The first point inside on a way of at most the size of the node, or `nil` if it passes by.
+        func hit(_ dx: Double, _ dy: Double) -> GraphPoint? {
+            let steps = Int((frame.width + frame.height) * 2)
+            return (1...Swift.max(steps, 1)).lazy.map { GraphPoint(x: tip.x + dx * Double($0) / 2, y: tip.y + dy * Double($0) / 2) }.first { node.outline.contains($0) }
+        }
+        let away = hypot(frame.center.x - tip.x, frame.center.y - tip.y)
+        guard away > 0, let end = (length > 1e-6 ? hit((tip.x - inner.x) / length, (tip.y - inner.y) / length) : nil)
+            ?? hit((frame.center.x - tip.x) / away, (frame.center.y - tip.y) / away) else { return }
+        let dx = end.x - tip.x, dy = end.y - tip.y
+        func moved(_ point: GraphPoint) -> GraphPoint { .init(x: point.x + dx, y: point.y + dy) }
+        if atStart {
+            self[index] = .init(start: moved(section.start), segments: [.line(to: section.start)] + section.segments, startTip: section.startTip.map(moved), endTip: section.endTip)
+        } else {
+            self[index] = .init(start: section.start, segments: section.segments + [.line(to: moved(section.end))], startTip: section.startTip, endTip: section.endTip.map(moved))
+        }
     }
 
     /// Moves the first or last visible point onto `anchor` if it is closer than `tolerance`.

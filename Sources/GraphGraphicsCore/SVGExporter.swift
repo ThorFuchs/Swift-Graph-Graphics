@@ -76,10 +76,14 @@ public struct SVGExporter: Sendable {
                     + fill
                     + (width > 0 ? "\(paint("stroke", stroke)) stroke-width=\"\(number(width))\"/>" : "/>")
             case .route(let section):
-                out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", item.role == .node ? style.nodeLabel : style.edge)) "
-                    + "stroke-width=\"\(number(item.role == .node ? min(style.lineWidth, 1.1) : style.lineWidth))\"/>"
+                let width = item.role == .node ? min(style.lineWidth, 1.1) : style.lineWidth * (item.line?.width ?? 1)
+                let dashes = item.line?.dashes(width: width) ?? []
+                out += "<path d=\"\(path(section))\" fill=\"none\"\(paint("stroke", item.role == .node ? style.nodeLabel : item.line?.color ?? style.edge)) "
+                    + "stroke-width=\"\(number(width))\""
+                    + (dashes.isEmpty ? "" : " stroke-dasharray=\"\(dashes.map(number).joined(separator: " "))\"")
+                    + (dashes.first == 0 ? " stroke-linecap=\"round\"/>" : "/>")
             case .marker(let a, let b, let c):
-                out += "<path d=\"M\(pair(a))L\(pair(b))L\(pair(c))Z\"\(paint("fill", style.edge))/>"
+                out += "<path d=\"M\(pair(a))L\(pair(b))L\(pair(c))Z\"\(paint("fill", item.line?.color ?? style.edge))/>"
             case .text: break
             }
             out += "</g>\n"

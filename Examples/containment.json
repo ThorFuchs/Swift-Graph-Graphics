@@ -1,0 +1,172 @@
+[
+  {
+    "node": {
+      "id": "Shop",
+      "label": "Shop",
+      "width": 50,
+      "height": 26
+    }
+  },
+  {
+    "node": {
+      "id": "Sources",
+      "label": "Sources",
+      "width": 67,
+      "height": 26
+    },
+    "parent": "Shop"
+  },
+  {
+    "node": {
+      "id": "Catalog",
+      "label": "Catalog",
+      "width": 64,
+      "height": 26
+    },
+    "parent": "Sources"
+  },
+  {
+    "node": {
+      "id": "Product.swift",
+      "label": "Product.swift",
+      "width": 95,
+      "height": 26
+    },
+    "parent": "Catalog"
+  },
+  {
+    "node": {
+      "id": "Price.swift",
+      "label": "Price.swift",
+      "width": 80,
+      "height": 26
+    },
+    "parent": "Catalog"
+  },
+  {
+    "node": {
+      "id": "Search.swift",
+      "label": "Search.swift",
+      "width": 91,
+      "height": 26
+    },
+    "parent": "Catalog"
+  },
+  {
+    "node": {
+      "id": "Checkout",
+      "label": "Checkout",
+      "width": 75,
+      "height": 26
+    },
+    "parent": "Sources"
+  },
+  {
+    "node": {
+      "id": "Cart.swift",
+      "label": "Cart.swift",
+      "width": 75,
+      "height": 26
+    },
+    "parent": "Checkout"
+  },
+  {
+    "node": {
+      "id": "Payment.swift",
+      "label": "Payment.swift",
+      "width": 100,
+      "height": 26
+    },
+    "parent": "Checkout"
+  },
+  {
+    "node": {
+      "id": "App.swift",
+      "label": "App.swift",
+      "width": 74,
+      "height": 26
+    },
+    "parent": "Sources"
+  },
+  {
+    "node": {
+      "id": "Tests",
+      "label": "Tests",
+      "width": 51,
+      "height": 26
+    },
+    "parent": "Shop"
+  },
+  {
+    "node": {
+      "id": "CatalogTests.swift",
+      "label": "CatalogTests.swift",
+      "width": 124,
+      "height": 26
+    },
+    "parent": "Tests"
+  },
+  {
+    "node": {
+      "id": "CheckoutTests.swift",
+      "label": "CheckoutTests.swift",
+      "width": 135,
+      "height": 26
+    },
+    "parent": "Tests"
+  },
+  {
+    "node": {
+      "id": "Resources",
+      "label": "Resources",
+      "width": 80,
+      "height": 26
+    },
+    "parent": "Shop"
+  },
+  {
+    "node": {
+      "id": "Colors",
+      "label": "Colors",
+      "width": 57,
+      "height": 26
+    },
+    "parent": "Resources"
+  },
+  {
+    "node": {
+      "id": "Icons",
+      "label": "Icons",
+      "width": 51,
+      "height": 26
+    },
+    "parent": "Resources"
+  },
+  {
+    "node": {
+      "id": "Texts",
+      "label": "Texts",
+      "width": 51,
+      "height": 26
+    },
+    "parent": "Resources"
+  },
+  {
+    "node": {
+      "id": "README.md",
+      "label": "README.md",
+      "width": 92,
+      "height": 26
+    },
+    "parent": "Shop"
+  },
+  {
+    "node": {
+      "id": "Package.swift",
+      "label": "Package.swift",
+      "width": 100,
+      "height": 26
+    },
+    "parent": "Shop"
+  }
+]

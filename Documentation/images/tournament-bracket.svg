@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="545" height="408" viewBox="-8 -8 545 408" role="img">
+<title>tournament-bracket</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="Q1"><title>Quarter-final 1 · 3 : 1</title><rect x="1" y="0" width="130" height="83" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Q2"><title>Quarter-final 2 · 2 : 0</title><rect x="0" y="103" width="131" height="83" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Q3"><title>Quarter-final 3 · 1 : 2</title><rect x="1" y="206" width="130" height="83" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Q4"><title>Quarter-final 4 · 4 : 3</title><rect x="0" y="309" width="131" height="83" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="S1"><title>Semi-final 1 · 2 : 1</title><rect x="179" y="51.5" width="130" height="83" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="S2"><title>Semi-final 2</title><rect x="179" y="257.5" width="130" height="83" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="F"><title>Final</title><rect x="357" y="154.5" width="172" height="83" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="next/Q1"><path d="M125,38L155,38L155,89.5L185,89.5" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="next/Q2"><path d="M124.5,141L155,141L155,115.5L185,115.5" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="next/Q3"><path d="M125,270L155,270L155,295.5L185,295.5" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="next/Q4"><path d="M124.5,347L155,347L155,321.5L185,321.5" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="next/S1"><path d="M303,89.5L333,89.5L333,192.5L363,192.5" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="next/S2"><path d="M309,299L333,299L333,218.5L363,218.5" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="Q1/first"><title>Otters</title><rect x="7" y="25" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Q1/second"><title>Badgers</title><rect x="7" y="51" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Q2/first"><title>Comets</title><rect x="6.5" y="128" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Q2/second"><title>Herons</title><rect x="6.5" y="154" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Q3/first"><title>Owls</title><rect x="7" y="231" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Q3/second"><title>Lynxes</title><rect x="7" y="257" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Q4/first"><title>Foxes</title><rect x="6.5" y="334" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Q4/second"><title>Kestrels</title><rect x="6.5" y="360" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="S1/first"><title>Otters</title><rect x="185" y="76.5" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="S1/second"><title>Comets</title><rect x="185" y="102.5" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="S2/first"><title>Lynxes</title><rect x="185" y="282.5" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="S2/second"><title>Foxes</title><rect x="185" y="308.5" width="118" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="F/first"><title>Otters</title><rect x="363" y="179.5" width="160" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="F/second"><title>Winner of semi-final 2</title><rect x="363" y="205.5" width="160" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="symbol" data-id="Q1/first"><path d="M20.04,30.8L27.96,30.8L27.96,35.48C27.96,41.24 20.04,41.24 20.04,35.48L20.04,30.8" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q1/first"><path d="M20.04,32.42C15.36,31.7 15.72,37.28 20.58,37.46" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q1/first"><path d="M27.96,32.42C32.64,31.7 32.28,37.28 27.42,37.46" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q1/first"><path d="M24,39.8L24,44.84" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q1/first"><path d="M20.04,44.84L27.96,44.84" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q2/first"><path d="M19.54,133.8L27.46,133.8L27.46,138.48C27.46,144.24 19.54,144.24 19.54,138.48L19.54,133.8" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q2/first"><path d="M19.54,135.42C14.86,134.7 15.22,140.28 20.08,140.46" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q2/first"><path d="M27.46,135.42C32.14,134.7 31.78,140.28 26.92,140.46" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q2/first"><path d="M23.5,142.8L23.5,147.84" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q2/first"><path d="M19.54,147.84L27.46,147.84" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q3/second"><path d="M20.04,262.8L27.96,262.8L27.96,267.48C27.96,273.24 20.04,273.24 20.04,267.48L20.04,262.8" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q3/second"><path d="M20.04,264.42C15.36,263.7 15.72,269.28 20.58,269.46" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q3/second"><path d="M27.96,264.42C32.64,263.7 32.28,269.28 27.42,269.46" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q3/second"><path d="M24,271.8L24,276.84" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q3/second"><path d="M20.04,276.84L27.96,276.84" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q4/first"><path d="M19.54,339.8L27.46,339.8L27.46,344.48C27.46,350.24 19.54,350.24 19.54,344.48L19.54,339.8" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q4/first"><path d="M19.54,341.42C14.86,340.7 15.22,346.28 20.08,346.46" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q4/first"><path d="M27.46,341.42C32.14,340.7 31.78,346.28 26.92,346.46" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q4/first"><path d="M23.5,348.8L23.5,353.84" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="Q4/first"><path d="M19.54,353.84L27.46,353.84" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="S1/first"><path d="M198.04,82.3L205.96,82.3L205.96,86.98C205.96,92.74 198.04,92.74 198.04,86.98L198.04,82.3" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="S1/first"><path d="M198.04,83.92C193.36,83.2 193.72,88.78 198.58,88.96" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="S1/first"><path d="M205.96,83.92C210.64,83.2 210.28,88.78 205.42,88.96" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="S1/first"><path d="M202,91.3L202,96.34" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<g class="symbol" data-id="S1/first"><path d="M198.04,96.34L205.96,96.34" fill="none" stroke="#1c1c1e" stroke-width="1.1"/></g>
+<text class="group-label" data-id="Q1" x="66" y="17.7" text-anchor="middle" fill="#1c1c1e">Quarter-final 1 · 3 : 1</text>
+<text class="group-label" data-id="Q2" x="65.5" y="120.7" text-anchor="middle" fill="#1c1c1e">Quarter-final 2 · 2 : 0</text>
+<text class="group-label" data-id="Q3" x="66" y="223.7" text-anchor="middle" fill="#1c1c1e">Quarter-final 3 · 1 : 2</text>
+<text class="group-label" data-id="Q4" x="65.5" y="326.7" text-anchor="middle" fill="#1c1c1e">Quarter-final 4 · 4 : 3</text>
+<text class="group-label" data-id="S1" x="244" y="69.2" text-anchor="middle" fill="#1c1c1e">Semi-final 1 · 2 : 1</text>
+<text class="group-label" data-id="S2" x="244" y="275.2" text-anchor="middle" fill="#1c1c1e">Semi-final 2</text>
+<text class="group-label" data-id="F" x="443" y="172.2" text-anchor="middle" fill="#1c1c1e">Final</text>
+<text class="node-label" data-id="Q1/first" x="40" y="42.2" text-anchor="start" fill="#1c1c1e">Otters</text>
+<text class="node-label" data-id="Q1/second" x="15" y="68.2" text-anchor="start" fill="#1c1c1e">Badgers</text>
+<text class="node-label" data-id="Q2/first" x="39.5" y="145.2" text-anchor="start" fill="#1c1c1e">Comets</text>
+<text class="node-label" data-id="Q2/second" x="14.5" y="171.2" text-anchor="start" fill="#1c1c1e">Herons</text>
+<text class="node-label" data-id="Q3/first" x="15" y="248.2" text-anchor="start" fill="#1c1c1e">Owls</text>
+<text class="node-label" data-id="Q3/second" x="40" y="274.2" text-anchor="start" fill="#1c1c1e">Lynxes</text>
+<text class="node-label" data-id="Q4/first" x="39.5" y="351.2" text-anchor="start" fill="#1c1c1e">Foxes</text>
+<text class="node-label" data-id="Q4/second" x="14.5" y="377.2" text-anchor="start" fill="#1c1c1e">Kestrels</text>
+<text class="node-label" data-id="S1/first" x="218" y="93.7" text-anchor="start" fill="#1c1c1e">Otters</text>
+<text class="node-label" data-id="S1/second" x="193" y="119.7" text-anchor="start" fill="#1c1c1e">Comets</text>
+<text class="node-label" data-id="S2/first" x="193" y="299.7" text-anchor="start" fill="#1c1c1e">Lynxes</text>
+<text class="node-label" data-id="S2/second" x="193" y="325.7" text-anchor="start" fill="#1c1c1e">Foxes</text>
+<text class="node-label" data-id="F/first" x="371" y="196.7" text-anchor="start" fill="#1c1c1e">Otters</text>
+<text class="node-label" data-id="F/second" x="371" y="222.7" text-anchor="start" fill="#1c1c1e">Winner of semi-final 2</text>
+</g>
+</svg>

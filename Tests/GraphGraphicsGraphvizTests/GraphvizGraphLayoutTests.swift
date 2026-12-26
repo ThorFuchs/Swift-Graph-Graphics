@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #if Graphviz
 import Foundation
-import GraphGraphicsCore
+@testable import GraphGraphicsCore
 @testable import GraphGraphicsGraphviz
 import GraphViz
 import Testing
@@ -50,6 +50,43 @@ private func distanceToBorder(_ point: GraphPoint, _ frame: GraphRect) -> Double
             #expect(edge.sections.last?.endTip != nil && edge.sections.first?.startTip == nil)
         }
         #expect(try provider.layout(plain) == scene, "repeated layouts are identical")
+    }
+
+    /// Whether a line touches the box.
+    private func passes(_ edge: GraphScene.Edge, _ box: GraphRect) -> Bool {
+        edge.sections.contains { section in
+            let points = section.flattened()
+            return zip(points, points.dropFirst()).contains { box.crosses($0, $1) }
+        }
+    }
+
+    @Test func flowchartWithGroupsAndOutlines() throws {
+        let graph = try example("grouped-flowchart"), scene = try GraphvizGraphLayout().layout(graph)
+        expectSameTopology(scene, graph)
+        #expect(scene.diagnostics.isEmpty, "\(scene.diagnostics)")
+        #expect(scene.edges.map(\.line) == graph.edges.map(\.line))
+        for group in scene.groups {
+            let title = try #require(group.label).frame
+            #expect(!scene.edges.contains { passes($0, title) }, "a line runs through the title of \(group.id)")
+            for node in scene.nodes where node.value.group == group.id { #expect(!node.frame.intersects(title) && group.frame.contains(node.frame.center)) }
+        }
+    }
+
+    @Test(arguments: GraphvizGraphLayout.Engine.allCases, [GraphDirection.down, .right]) func linesEndAtTheOutline(engine: GraphvizGraphLayout.Engine, direction: GraphDirection) throws {
+        let shapes = GraphNodeShape.allCases
+        let nodes = try (0..<12).map { try MeasuredNode(id: .init("n\($0)"), label: "", width: Double(60 + $0 * 17 % 80), height: Double(30 + $0 * 11 % 50), shape: shapes[$0 % 4]) }
+        let edges = (0..<18).map { MeasuredEdge(id: .init("e\($0)"), source: .node(.init("n\($0 * 5 % 12)")), target: .node(.init("n\(($0 * 7 + 3) % 12)")), arrows: $0 % 3 == 0 ? .both : .forward) }
+        let graph = try MeasuredGraph(direction: engine == .dot ? direction : .down, nodes: nodes, edges: edges), scene = try GraphvizGraphLayout(engine).layout(graph)
+        for edge in scene.edges where !scene.diagnostics.contains(where: { $0.element == "edge \(edge.id)" }) {
+            for (endpoint, start) in [(edge.source, true), (edge.target, false)] {
+                let node = try #require(scene.nodes.first { $0.id == endpoint.nodeID }), point = try tip(edge, start: start), center = node.frame.center
+                func moved(_ distance: Double) -> GraphPoint {
+                    let length = max(1, hypot(center.x - point.x, center.y - point.y))
+                    return .init(x: point.x + (center.x - point.x) / length * distance, y: point.y + (center.y - point.y) / length * distance)
+                }
+                #expect(node.outline.contains(moved(3)) && !node.outline.contains(moved(-3)), "\(engine) \(edge.id) at \(node.id), \(node.value.shape)")
+            }
+        }
     }
 
     @Test func groupsPortsLabelsAndConstraints() throws {

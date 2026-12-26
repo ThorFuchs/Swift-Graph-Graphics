@@ -3,7 +3,8 @@
 /// Placed and routed geometry, ready to draw. The same value feeds SwiftUI, PDF and SVG.
 ///
 /// Coordinates are points with y down. They may be negative. ``bounds`` covers all content.
-/// A scene holds no colors, fonts or selection, so changing those never needs a layout.
+/// A scene holds no fonts, no selection and no colors but those that the caller gives an edge, so changing the style
+/// never needs a layout.
 public struct GraphScene: Hashable, Sendable {
     public struct Node: Hashable, Sendable, Identifiable, Codable {
         public let value: MeasuredNode
@@ -54,9 +55,11 @@ public struct GraphScene: Hashable, Sendable {
         public let sections: [GraphSection]
         public let label: Label?
         public let isConstraint: Bool
+        /// How the edge is drawn, or `nil` for the line of the style.
+        public let line: GraphLine?
 
         public init(id: EdgeID, source: GraphEndpoint, target: GraphEndpoint, arrows: GraphArrows = .none,
-                    sections: [GraphSection], label: Label? = nil, isConstraint: Bool = false) {
+                    sections: [GraphSection], label: Label? = nil, isConstraint: Bool = false, line: GraphLine? = nil) {
             self.id = id
             self.source = source
             self.target = target
@@ -64,12 +67,13 @@ public struct GraphScene: Hashable, Sendable {
             self.sections = sections
             self.label = label
             self.isConstraint = isConstraint
+            self.line = line
         }
 
         /// A prepared polyline between two nodes.
-        public init(id: EdgeID, source: NodeID, target: NodeID, arrows: GraphArrows = .none, points: [GraphPoint]) {
+        public init(id: EdgeID, source: NodeID, target: NodeID, arrows: GraphArrows = .none, points: [GraphPoint], line: GraphLine? = nil) {
             self.init(id: id, source: .node(source), target: .node(target), arrows: arrows,
-                      sections: GraphSection(polyline: points).map { [$0] } ?? [])
+                      sections: GraphSection(polyline: points).map { [$0] } ?? [], line: line)
         }
     }
 
@@ -104,6 +108,7 @@ public struct GraphScene: Hashable, Sendable {
         let reported = Set(diagnostics.filter { $0.code == .missingRoute }.compactMap(\.element))
         var remaining = GraphLimits.routePoints
         for edge in edges {
+            guard edge.line?.isValid ?? true else { throw GraphIssue.invalidGeometry }
             if edge.sections.isEmpty {
                 guard edge.isConstraint || reported.contains(GraphElementID.edge(edge.id).description) else {
                     throw GraphIssue.invalidGeometry

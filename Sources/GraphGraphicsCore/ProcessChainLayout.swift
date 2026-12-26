@@ -80,7 +80,7 @@ public struct ProcessChainLayout: GraphLayoutProvider {
                     : GraphScene.Label(label, center: .init(x: middle.x + label.width / 2 + 5, y: middle.y))
             }
             return GraphScene.Edge(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows,
-                                   sections: [.init(start: start, segments: [.line(to: end)])], label: label)
+                                   sections: [.init(start: start, segments: [.line(to: end)])], label: label, line: edge.line)
         }
         return try GraphScene(nodes: placed, edges: edges).movedToOrigin()
     }

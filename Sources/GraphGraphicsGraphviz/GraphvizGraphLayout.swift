@@ -56,7 +56,7 @@ public struct GraphvizGraphLayout: GraphLayoutProvider {
     }
 
     public var capabilities: Set<GraphFeature> {
-        var result: Set<GraphFeature> = [.measuredSizes, .ports, .edgeLabels, .parallelEdges, .selfLoops, .cycles]
+        var result: Set<GraphFeature> = [.measuredSizes, .ports, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .nodeShapes]
         if engine == .dot || engine == .fdp { result.formUnion([.groups, .nestedGroups, .groupLabels, .groupEndpoints]) }
         if engine == .dot { result.formUnion([.constraints, .direction]) }
         return result

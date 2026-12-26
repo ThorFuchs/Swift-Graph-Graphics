@@ -137,7 +137,7 @@ public struct RadialTreeLayout: GraphLayoutProvider {
         return try GraphScene(
             nodes: zip(tree.nodes, frames).map { .init($0, origin: .init(x: $1.x - left, y: $1.y - top)) },
             edges: edges.map { edge in
-                .init(id: edge.id, source: edge.source, target: edge.target, sections: edge.sections.map { $0.translated(x: -left, y: -top) })
+                .init(id: edge.id, source: edge.source, target: edge.target, sections: edge.sections.map { $0.translated(x: -left, y: -top) }, line: edge.line)
             })
     }
 

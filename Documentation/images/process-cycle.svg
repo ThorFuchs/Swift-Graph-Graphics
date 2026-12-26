@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438.994" height="268.118" viewBox="-8 -8 438.994 268.118" role="img">
+<title>process-cycle</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="e1"><title>vapour rises and cools</title><path d="M245.404,27.566C264.991,36.449 281.364,51.02 292.457,69.283" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e2"><title>droplets grow heavy</title><path d="M306.331,106.166C309.143,122.183 308.251,138.631 303.722,154.25C300.032,166.98 294.006,178.884 285.978,189.365" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e3"><title>water flows downhill</title><path d="M236.208,225.272C216.506,232.083 195.304,232.942 175.223,227.851" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e4"><title>part of it sinks in</title><path d="M122.6,196.272C111.657,184.243 103.614,169.868 99.086,154.25C95.395,141.519 94.12,128.238 95.297,115.088" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e5"><title>springs feed the sea</title><path d="M106.009,77.166C115.582,57.907 130.725,42.062 149.372,31.626" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="e1"><path d="M296.8,77.166L289.391,70.972L295.522,67.594Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e2"><path d="M280.208,196.272L283.292,187.121L288.664,191.608Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e3"><path d="M166.6,225.272L176.225,224.497L174.22,231.204Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e4"><path d="M96.477,106.166L98.767,115.547L91.827,114.629Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="e5"><path d="M157.404,27.566L150.951,34.749L147.793,28.502Z" fill="#6c6c70"/></g>
+<g class="node" data-id="Evaporation"><title>Evaporation</title><rect x="157.404" y="3.555" width="88" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Condensation"><title>Condensation</title><rect x="253.222" y="77.166" width="99" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Precipitation"><title>Precipitation</title><rect x="218.522" y="196.272" width="91" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Runoff"><title>Runoff</title><rect x="109.786" y="196.272" width="58" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Seepage"><title>Seepage</title><rect x="64.587" y="77.166" width="71" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="edge-label" data-id="e1" x="314.401" y="11.7" text-anchor="middle" fill="#1c1c1e">vapour rises and cools</text>
+<text class="edge-label" data-id="e2" x="364.994" y="176.213" text-anchor="middle" fill="#1c1c1e">droplets grow heavy</text>
+<text class="edge-label" data-id="e3" x="201.404" y="248.818" text-anchor="middle" fill="#1c1c1e">water flows downhill</text>
+<text class="edge-label" data-id="e4" x="47.5" y="173.405" text-anchor="middle" fill="#1c1c1e">part of it sinks in</text>
+<text class="edge-label" data-id="e5" x="91.542" y="14.948" text-anchor="middle" fill="#1c1c1e">springs feed the sea</text>
+<text class="node-label" data-id="Evaporation" x="201.404" y="22.255" text-anchor="middle" fill="#1c1c1e">Evaporation</text>
+<text class="node-label" data-id="Condensation" x="302.722" y="95.866" text-anchor="middle" fill="#1c1c1e">Condensation</text>
+<text class="node-label" data-id="Precipitation" x="264.022" y="214.972" text-anchor="middle" fill="#1c1c1e">Precipitation</text>
+<text class="node-label" data-id="Runoff" x="138.786" y="214.972" text-anchor="middle" fill="#1c1c1e">Runoff</text>
+<text class="node-label" data-id="Seepage" x="100.087" y="95.866" text-anchor="middle" fill="#1c1c1e">Seepage</text>
+</g>
+</svg>

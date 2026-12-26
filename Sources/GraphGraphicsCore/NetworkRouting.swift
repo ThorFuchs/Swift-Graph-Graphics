@@ -78,7 +78,7 @@ struct NetworkRouter {
         return (edges.indices.map { index in
             let edge = edges[index]
             return .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: sections[index].map { [$0] } ?? [],
-                         label: labels[index], isConstraint: edge.isConstraint)
+                         label: labels[index], isConstraint: edge.isConstraint, line: edge.line)
         }, diagnostics)
     }
 
@@ -181,7 +181,7 @@ struct NetworkRouter {
                 for side in [-1.0, 1.0] {
                     // The box touches the line's tangent at a distance of 4 points.
                     let nx = direction.y * side, ny = -direction.x * side
-                    let distance = abs(nx) * label.width / 2 + abs(ny) * label.height / 2 + 4
+                    let distance = abs(nx) * label.width / 2 + abs(ny) * label.height / 2 + 4 + max(0, (edges[index].line?.width ?? 1) - 1)
                     let frame = GraphRect(center: .init(x: point.x + nx * distance, y: point.y + ny * distance), width: label.width, height: label.height)
                     var cost = Double(order) * 0.4 + (side > 0 ? 0.1 : 0)
                     cost += 40 * Double(obstacles.count { $0.frame.intersects(frame) })
@@ -251,7 +251,7 @@ extension GraphRect {
     }
 
     /// Whether a straight line touches the inside of the box.
-    func crosses(_ a: GraphPoint, _ b: GraphPoint) -> Bool {
+    package func crosses(_ a: GraphPoint, _ b: GraphPoint) -> Bool {
         var low = 0.0, high = 1.0
         for (start, delta, minimum, maximum) in [(a.x, b.x - a.x, x, maxX), (a.y, b.y - a.y, y, maxY)] {
             if abs(delta) < 1e-12 {
@@ -286,7 +286,7 @@ extension GraphScene {
             groups: groups.map { .init(id: $0.id, parent: $0.parent, frame: $0.frame.translated(x: dx, y: dy), label: moved($0.label)) },
             edges: edges.map {
                 .init(id: $0.id, source: $0.source, target: $0.target, arrows: $0.arrows, sections: $0.sections.map { $0.translated(x: dx, y: dy) },
-                      label: moved($0.label), isConstraint: $0.isConstraint)
+                      label: moved($0.label), isConstraint: $0.isConstraint, line: $0.line)
             }, diagnostics: diagnostics)
     }
 }

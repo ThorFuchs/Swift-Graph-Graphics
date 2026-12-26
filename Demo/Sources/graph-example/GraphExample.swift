@@ -25,6 +25,7 @@ import UniformTypeIdentifiers
 enum Profile: String, CaseIterable, Identifiable {
     case controlFlow = "Control flow (dot)", network = "Network (force)", topology = "Network topology"
     case indented = "Indented tree", tidy = "Tidy tree", radial = "Radial tree", mindMap = "Mind map"
+    case organization = "Organization chart", family = "Family tree"
     var id: Self { self }
 
     /// Measures the text, then places it. The app chooses the layout, nothing falls back to another one.
@@ -60,6 +61,20 @@ enum Profile: String, CaseIterable, Identifiable {
         case .tidy: return try TidyTreeLayout().layout(Self.tree(text))
         case .radial: return try RadialTreeLayout().layout(Self.tree(text))
         case .mindMap: return try MindMapLayout().layout(Self.tree(text))
+        case .organization:
+            let people = [("Mira", nil, false), ("Ole", "Mira", true), ("Jon", "Mira", false), ("Lea", "Mira", false), ("Ana", "Jon", false), ("Max", "Lea", false),
+                          ("Eva", "Lea", false)] as [(String, String?, Bool)]
+            return try OrganizationChartLayout().layout(.init(
+                people.map { .init(try text.node(id: .init($0.0), label: $0.0), manager: $0.1.map { NodeID($0) }, isAssistant: $0.2) },
+                secondLines: [.init(id: "second", source: .node("Lea"), target: .node("Ana"), arrows: .none)]))
+        case .family:
+            let names = ["Karl", "Greta", "Hans", "Lotte", "Paul", "Anna", "Ruth", "Mia", "Tim"]
+            func union(_ id: NodeID, _ year: String) throws -> MeasuredNode { try text.node(id: id, label: year, shape: .capsule) }
+            return try FamilyTreeLayout().layout(.init(people: names.map { try text.node(id: .init($0), label: $0) }, families: [
+                .init("Karl", "Greta", union: union("u1", "1956"), children: ["Paul", "Ruth"]),
+                .init("Hans", "Lotte", union: union("u2", "1955"), children: ["Anna"]),
+                .init("Paul", "Anna", union: union("u3", "1984"), children: ["Mia", "Tim"]),
+            ]))
         }
     }
 

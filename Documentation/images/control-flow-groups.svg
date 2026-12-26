@@ -27,7 +27,7 @@
 <g class="node" data-id="draw"><title>描画 Draw</title><rect x="617" y="126.53" width="104" height="36" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
 <g class="node" data-id="log"><title>Log</title><rect x="637" y="70.53" width="64" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
 <g class="node" data-id="idle"><title>Isolated</title><rect x="0" y="114.53" width="80" height="32" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
-<text class="group-label" data-id="service" x="364" y="36.23" text-anchor="middle" fill="#1c1c1e">Dienst</text>
+<text class="group-label" data-id="service" x="416" y="36.23" text-anchor="middle" fill="#1c1c1e">Dienst</text>
 <text class="group-label" data-id="checks" x="440" y="71.23" text-anchor="middle" fill="#1c1c1e">Prüfungen</text>
 <text class="group-label" data-id="output" x="669" y="51.23" text-anchor="middle" fill="#1c1c1e">Output</text>
 <text class="edge-label" data-id="read" x="115" y="139.038" text-anchor="middle" fill="#1c1c1e">DOT</text>
