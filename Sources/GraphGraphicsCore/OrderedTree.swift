@@ -3,10 +3,13 @@
 public struct TreeItem: Hashable, Sendable, Codable {
     public let node: MeasuredNode
     public let parent: NodeID?
+    /// How the line from the parent is drawn, or `nil` for the line of the style.
+    public let line: GraphLine?
 
-    public init(_ node: MeasuredNode, parent: NodeID? = nil) {
+    public init(_ node: MeasuredNode, parent: NodeID? = nil, line: GraphLine? = nil) {
         self.node = node
         self.parent = parent
+        self.line = line
     }
 }
 
@@ -21,6 +24,8 @@ struct OrderedTree {
     let parent: [Int]
     let children: [[Int]]
     let depth: [Int]
+    /// How the line that leads to each node is drawn.
+    let lines: [GraphLine?]
 
     init(_ items: [TreeItem]) throws {
         guard items.count <= GraphLimits.nodes else { throw GraphIssue.tooLarge }
@@ -44,13 +49,14 @@ struct OrderedTree {
             guard let parent = indices[id] else { throw GraphIssue.missingNode(id) }
             itemChildren[parent].append(index)
         }
-        var nodes: [MeasuredNode] = [], parent: [Int] = [], children: [[Int]] = [], depth: [Int] = []
+        var nodes: [MeasuredNode] = [], parent: [Int] = [], children: [[Int]] = [], depth: [Int] = [], lines: [GraphLine?] = []
         var visited = [Bool](repeating: false, count: items.count)
         var pending: [(item: Int, parent: Int, depth: Int)] = root.map { [($0, -1, 0)] } ?? []
         while let next = pending.popLast() {
             let index = nodes.count
             visited[next.item] = true
             nodes.append(items[next.item].node)
+            lines.append(items[next.item].line)
             parent.append(next.parent)
             depth.append(next.depth)
             children.append([])
@@ -63,13 +69,15 @@ struct OrderedTree {
         self.parent = parent
         self.children = children
         self.depth = depth
+        self.lines = lines
     }
 
-    private init(nodes: [MeasuredNode], parent: [Int], children: [[Int]], depth: [Int]) {
+    private init(nodes: [MeasuredNode], parent: [Int], children: [[Int]], depth: [Int], lines: [GraphLine?]) {
         self.nodes = nodes
         self.parent = parent
         self.children = children
         self.depth = depth
+        self.lines = lines
     }
 
     /// The root with only the given branches, and the index each node has in this tree.
@@ -86,8 +94,20 @@ struct OrderedTree {
             nodes: kept.map { nodes[$0] },
             parent: kept.map { parent[$0] < 0 ? -1 : renamed[parent[$0]] },
             children: kept.map { children[$0].map { renamed[$0] }.filter { $0 >= 0 } },
-            depth: kept.map { depth[$0] })
+            depth: kept.map { depth[$0] },
+            lines: kept.map { lines[$0] })
         return (tree, kept)
+    }
+
+    /// A node with everything below it, and the index each node has in this tree.
+    func subtree(at root: Int) -> (tree: OrderedTree, indices: Range<Int>) {
+        var end = root + 1
+        while end < nodes.count, depth[end] > depth[root] { end += 1 }
+        let range = root..<end
+        let tree = OrderedTree(
+            nodes: Array(nodes[range]), parent: range.map { $0 == root ? -1 : parent[$0] - root },
+            children: range.map { children[$0].map { $0 - root } }, depth: range.map { depth[$0] - depth[root] }, lines: Array(lines[range]))
+        return (tree, range)
     }
 
     /// Children before parents and siblings in order.
@@ -107,7 +127,7 @@ struct OrderedTree {
     func edgeID(to child: Int) -> EdgeID { .init("parent/" + nodes[child].id.rawValue) }
 
     func edge(to child: Int, sections: [GraphSection]) -> GraphScene.Edge {
-        .init(id: edgeID(to: child), source: .node(nodes[parent[child]].id), target: .node(nodes[child].id), sections: sections)
+        .init(id: edgeID(to: child), source: .node(nodes[parent[child]].id), target: .node(nodes[child].id), sections: sections, line: lines[child])
     }
 
     static let capabilities: Set<GraphFeature> = [.measuredSizes, .direction]

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="665" height="344" viewBox="-8 -8 665 344" role="img">
+<title>organization-chart</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="parent/Ole Brandt"><path d="M327.5,44L327.5,80L313.5,80" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Ida Voss"><path d="M327.5,44L327.5,80L341.5,80" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Jon Reyes"><path d="M327.5,44L327.5,122L81.75,122L81.75,142" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Ana Lind"><path d="M81.75,186L81.75,264L35,264L35,284" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Tom Beck"><path d="M81.75,186L81.75,264L128.5,264L128.5,284" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Lea Horn"><path d="M327.5,44L327.5,142" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Kim Sato"><path d="M327.5,186L327.5,222L313.5,222" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Max Roth"><path d="M327.5,186L327.5,264L232,264L232,284" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Eva Stone"><path d="M327.5,186L327.5,284" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Ben Ode"><path d="M327.5,186L327.5,264L420.5,264L420.5,284" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Sam Wells"><path d="M327.5,44L327.5,122L566.5,122L566.5,142" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Nora Falk"><path d="M566.5,186L566.5,264L520,264L520,284" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/Pia Moss"><path d="M566.5,186L566.5,264L613,264L613,284" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="design-apps"><path d="M283.5,173.839C211.25,194.658 118.928,240.218 61.154,284" fill="none" stroke="#6c6c70" stroke-width="1.25" stroke-dasharray="5 3.5"/></g>
+<g class="node" data-id="Mira Sand"><title>Mira Sand&#10;Management</title><rect x="280" y="0" width="95" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Ole Brandt"><title>Ole Brandt&#10;Assistant</title><rect x="232.5" y="58" width="81" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Ida Voss"><title>Ida Voss&#10;Legal</title><rect x="341.5" y="58" width="69" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Jon Reyes"><title>Jon Reyes&#10;Product</title><rect x="42.25" y="142" width="79" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Ana Lind"><title>Ana Lind&#10;Design</title><rect x="0" y="284" width="70" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Tom Beck"><title>Tom Beck&#10;Research</title><rect x="90" y="284" width="77" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Lea Horn"><title>Lea Horn&#10;Engineering</title><rect x="283.5" y="142" width="88" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Kim Sato"><title>Kim Sato&#10;Assistant</title><rect x="241.5" y="200" width="72" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Max Roth"><title>Max Roth&#10;Apps</title><rect x="195" y="284" width="74" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Eva Stone"><title>Eva Stone&#10;Platform</title><rect x="289" y="284" width="77" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Ben Ode"><title>Ben Ode&#10;Quality</title><rect x="386" y="284" width="69" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Sam Wells"><title>Sam Wells&#10;Sales</title><rect x="527" y="142" width="79" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Nora Falk"><title>Nora Falk&#10;North</title><rect x="483" y="284" width="74" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Pia Moss"><title>Pia Moss&#10;South</title><rect x="577" y="284" width="72" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="Mira Sand" x="327.5" y="18.7" text-anchor="middle" fill="#1c1c1e">Mira Sand</text>
+<text class="node-label" data-id="Mira Sand" x="327.5" y="33.7" text-anchor="middle" fill="#1c1c1e">Management</text>
+<text class="node-label" data-id="Ole Brandt" x="273" y="76.7" text-anchor="middle" fill="#1c1c1e">Ole Brandt</text>
+<text class="node-label" data-id="Ole Brandt" x="273" y="91.7" text-anchor="middle" fill="#1c1c1e">Assistant</text>
+<text class="node-label" data-id="Ida Voss" x="376" y="76.7" text-anchor="middle" fill="#1c1c1e">Ida Voss</text>
+<text class="node-label" data-id="Ida Voss" x="376" y="91.7" text-anchor="middle" fill="#1c1c1e">Legal</text>
+<text class="node-label" data-id="Jon Reyes" x="81.75" y="160.7" text-anchor="middle" fill="#1c1c1e">Jon Reyes</text>
+<text class="node-label" data-id="Jon Reyes" x="81.75" y="175.7" text-anchor="middle" fill="#1c1c1e">Product</text>
+<text class="node-label" data-id="Ana Lind" x="35" y="302.7" text-anchor="middle" fill="#1c1c1e">Ana Lind</text>
+<text class="node-label" data-id="Ana Lind" x="35" y="317.7" text-anchor="middle" fill="#1c1c1e">Design</text>
+<text class="node-label" data-id="Tom Beck" x="128.5" y="302.7" text-anchor="middle" fill="#1c1c1e">Tom Beck</text>
+<text class="node-label" data-id="Tom Beck" x="128.5" y="317.7" text-anchor="middle" fill="#1c1c1e">Research</text>
+<text class="node-label" data-id="Lea Horn" x="327.5" y="160.7" text-anchor="middle" fill="#1c1c1e">Lea Horn</text>
+<text class="node-label" data-id="Lea Horn" x="327.5" y="175.7" text-anchor="middle" fill="#1c1c1e">Engineering</text>
+<text class="node-label" data-id="Kim Sato" x="277.5" y="218.7" text-anchor="middle" fill="#1c1c1e">Kim Sato</text>
+<text class="node-label" data-id="Kim Sato" x="277.5" y="233.7" text-anchor="middle" fill="#1c1c1e">Assistant</text>
+<text class="node-label" data-id="Max Roth" x="232" y="302.7" text-anchor="middle" fill="#1c1c1e">Max Roth</text>
+<text class="node-label" data-id="Max Roth" x="232" y="317.7" text-anchor="middle" fill="#1c1c1e">Apps</text>
+<text class="node-label" data-id="Eva Stone" x="327.5" y="302.7" text-anchor="middle" fill="#1c1c1e">Eva Stone</text>
+<text class="node-label" data-id="Eva Stone" x="327.5" y="317.7" text-anchor="middle" fill="#1c1c1e">Platform</text>
+<text class="node-label" data-id="Ben Ode" x="420.5" y="302.7" text-anchor="middle" fill="#1c1c1e">Ben Ode</text>
+<text class="node-label" data-id="Ben Ode" x="420.5" y="317.7" text-anchor="middle" fill="#1c1c1e">Quality</text>
+<text class="node-label" data-id="Sam Wells" x="566.5" y="160.7" text-anchor="middle" fill="#1c1c1e">Sam Wells</text>
+<text class="node-label" data-id="Sam Wells" x="566.5" y="175.7" text-anchor="middle" fill="#1c1c1e">Sales</text>
+<text class="node-label" data-id="Nora Falk" x="520" y="302.7" text-anchor="middle" fill="#1c1c1e">Nora Falk</text>
+<text class="node-label" data-id="Nora Falk" x="520" y="317.7" text-anchor="middle" fill="#1c1c1e">North</text>
+<text class="node-label" data-id="Pia Moss" x="613" y="302.7" text-anchor="middle" fill="#1c1c1e">Pia Moss</text>
+<text class="node-label" data-id="Pia Moss" x="613" y="317.7" text-anchor="middle" fill="#1c1c1e">South</text>
+</g>
+</svg>

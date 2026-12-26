@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="619" height="240" viewBox="-8 -8 619 240" role="img">
+<title>structured-data</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="book"><rect x="93" y="18" width="175" height="176" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="author"><rect x="312" y="0" width="124" height="56" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="publisher"><rect x="312" y="72" width="124" height="56" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="address"><rect x="480" y="72" width="123" height="56" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="tags"><rect x="312" y="144" width="63" height="80" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="content/book"><path d="M49,106L93,106" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="content/author"><path d="M264,106L268,106C290,106 290,28 312,28" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="content/publisher"><path d="M264,130L268,130C290,130 290,100 312,100" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="content/address"><path d="M432,112L436,112C458,112 458,100 480,100" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="content/tags"><path d="M264,154L268,154C290,154 290,184 312,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="book"><title>book</title><rect x="0" y="94" width="49" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="title"><title>title: The Long Way Home</title><rect x="97" y="22" width="167" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="year"><title>year: 2021</title><rect x="97" y="46" width="167" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="available"><title>available: true</title><rect x="97" y="70" width="167" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="author"><title>author { 2 }</title><rect x="97" y="94" width="167" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="name"><title>name: Mira Sand</title><rect x="316" y="4" width="116" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="born"><title>born: 1984</title><rect x="316" y="28" width="116" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="publisher"><title>publisher { 2 }</title><rect x="97" y="118" width="167" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="pname"><title>name: North Pier</title><rect x="316" y="76" width="116" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="address"><title>address { 2 }</title><rect x="316" y="100" width="116" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="city"><title>city: Bergen</title><rect x="484" y="76" width="115" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="country"><title>country: Norway</title><rect x="484" y="100" width="115" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="tags"><title>tags [ 3 ]</title><rect x="97" y="142" width="167" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="t1"><title>travel</title><rect x="316" y="148" width="55" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="t2"><title>family</title><rect x="316" y="172" width="55" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="t3"><title>sea</title><rect x="316" y="196" width="55" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="reviews"><title>reviews [ ]</title><rect x="97" y="166" width="167" height="24" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="book" x="8" y="110.2" text-anchor="start" fill="#1c1c1e">book</text>
+<text class="node-label" data-id="title" x="105" y="38.2" text-anchor="start" fill="#1c1c1e">title: The Long Way Home</text>
+<text class="node-label" data-id="year" x="105" y="62.2" text-anchor="start" fill="#1c1c1e">year: 2021</text>
+<text class="node-label" data-id="available" x="105" y="86.2" text-anchor="start" fill="#1c1c1e">available: true</text>
+<text class="node-label" data-id="author" x="105" y="110.2" text-anchor="start" fill="#1c1c1e">author { 2 }</text>
+<text class="node-label" data-id="name" x="324" y="20.2" text-anchor="start" fill="#1c1c1e">name: Mira Sand</text>
+<text class="node-label" data-id="born" x="324" y="44.2" text-anchor="start" fill="#1c1c1e">born: 1984</text>
+<text class="node-label" data-id="publisher" x="105" y="134.2" text-anchor="start" fill="#1c1c1e">publisher { 2 }</text>
+<text class="node-label" data-id="pname" x="324" y="92.2" text-anchor="start" fill="#1c1c1e">name: North Pier</text>
+<text class="node-label" data-id="address" x="324" y="116.2" text-anchor="start" fill="#1c1c1e">address { 2 }</text>
+<text class="node-label" data-id="city" x="492" y="92.2" text-anchor="start" fill="#1c1c1e">city: Bergen</text>
+<text class="node-label" data-id="country" x="492" y="116.2" text-anchor="start" fill="#1c1c1e">country: Norway</text>
+<text class="node-label" data-id="tags" x="105" y="158.2" text-anchor="start" fill="#1c1c1e">tags [ 3 ]</text>
+<text class="node-label" data-id="t1" x="324" y="164.2" text-anchor="start" fill="#1c1c1e">travel</text>
+<text class="node-label" data-id="t2" x="324" y="188.2" text-anchor="start" fill="#1c1c1e">family</text>
+<text class="node-label" data-id="t3" x="324" y="212.2" text-anchor="start" fill="#1c1c1e">sea</text>
+<text class="node-label" data-id="reviews" x="105" y="182.2" text-anchor="start" fill="#1c1c1e">reviews [ ]</text>
+</g>
+</svg>

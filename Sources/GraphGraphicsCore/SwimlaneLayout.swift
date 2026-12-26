@@ -559,7 +559,7 @@ private struct LaneGeometry {
         }
         let labels = place(lines, obstacles: placed.map(\.frame) + groups.compactMap { $0.label?.frame })
         return try GraphScene(nodes: placed, groups: groups, edges: plan.input.edges.enumerated().map { index, edge in
-            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: GraphSection(polyline: lines[index]).map { [$0] } ?? [], label: labels[index])
+            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: GraphSection(polyline: lines[index]).map { [$0] } ?? [], label: labels[index], line: edge.line)
         })
     }
 

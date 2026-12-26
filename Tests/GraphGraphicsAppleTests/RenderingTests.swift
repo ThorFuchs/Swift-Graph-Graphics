@@ -31,6 +31,7 @@ import Testing
             ("indented-tree", try IndentedTreeLayout().layout(tree)), ("tidy-tree", try TidyTreeLayout().layout(tree)),
             ("radial-node-tree", try RadialTreeLayout().layout(tree)), ("mindmap", try MindMapLayout().layout(tree)),
             ("prepared-directed-network", try network()), ("swimlane", try swimlane()),
+            ("line-styles", try lines()),
         ]
     }
 
@@ -42,6 +43,15 @@ import Testing
         return try SwimlaneLayout().layout(MeasuredGraph(direction: .right, nodes: nodes, groups: [
             .init(id: "a", label: text.measure("Büro")), .init(id: "b", label: text.measure("Lager")),
         ], edges: zip(nodes, nodes.dropFirst()).map { .init(id: .init("to-" + $1.id.rawValue), source: .node($0.id), target: .node($1.id), label: text.measure("ja")) }))
+    }
+
+    /// Dashed, dotted, thick and colored lines, and a solid one after them that must not inherit anything.
+    static func lines() throws -> GraphScene {
+        let ids = ["a", "b", "c", "d", "e", "f"], nodes = try ids.map { try text.node(id: .init($0), label: "Schritt \($0)") }
+        let lines: [GraphLine?] = [.dashed, .dotted, .thick, GraphLine(.dashed, width: 2, color: .init(hex: 0xC6283C)), nil]
+        return try ProcessChainLayout(stepGap: 60).layout(MeasuredGraph(direction: .right, nodes: nodes, edges: zip(ids, ids.dropFirst()).enumerated().map {
+            .init(id: .init("e\($0)"), source: .node(.init($1.0)), target: .node(.init($1.1)), arrows: $0 % 2 == 0 ? .forward : .both, line: lines[$0])
+        }))
     }
 
     static func network() throws -> GraphScene {
@@ -139,7 +149,7 @@ private struct Part {
             return try GraphScene(nodes: nodes ?? scene.nodes, groups: groups ?? scene.groups, edges: edges, diagnostics: missing)
         }
         func edge(_ edge: GraphScene.Edge, sections: [GraphSection], label: GraphScene.Label?) -> GraphScene.Edge {
-            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: sections, label: label)
+            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: sections, label: label, line: edge.line)
         }
         var parts: [Part] = []
         for (index, node) in scene.nodes.enumerated() where !node.value.label.isEmpty {

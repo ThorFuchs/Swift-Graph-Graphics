@@ -180,12 +180,12 @@ public struct GraphVocabulary: Hashable, Sendable {
 
     public static let english = GraphVocabulary(connectsTo: "Connects to", inGroup: "In group", group: "Group", to: "to", noRoute: "Not drawn", symbols: [
         .cloud: "Cloud", .router: "Router", .networkSwitch: "Switch", .firewall: "Firewall", .accessPoint: "Access point", .loadBalancer: "Load balancer",
-        .server: "Server", .database: "Database", .storage: "Storage", .computer: "Computer", .phone: "Phone", .printer: "Printer",
+        .server: "Server", .database: "Database", .storage: "Storage", .computer: "Computer", .phone: "Phone", .printer: "Printer", .trophy: "Winner",
     ], shapes: [.capsule: "Start or end", .diamond: "Decision", .parallelogram: "Data"])
     public static let german = GraphVocabulary(connectsTo: "Verbunden mit", inGroup: "In Gruppe", group: "Gruppe", to: "nach", noRoute: "Nicht gezeichnet",
                                                select: "Auswählen", open: "Öffnen", symbols: [
         .cloud: "Cloud", .router: "Router", .networkSwitch: "Switch", .firewall: "Firewall", .accessPoint: "Access Point", .loadBalancer: "Lastverteiler",
-        .server: "Server", .database: "Datenbank", .storage: "Speicher", .computer: "Computer", .phone: "Telefon", .printer: "Drucker",
+        .server: "Server", .database: "Datenbank", .storage: "Speicher", .computer: "Computer", .phone: "Telefon", .printer: "Drucker", .trophy: "Sieger",
     ], shapes: [.capsule: "Start oder Ende", .diamond: "Entscheidung", .parallelogram: "Daten"])
 }
 

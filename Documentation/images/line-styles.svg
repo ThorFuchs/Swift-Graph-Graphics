@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206.75" height="288" viewBox="-8 -8 206.75 288" role="img">
+<title>line-styles</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="main"><title>main path</title><path d="M79.25,29C79.25,50.731 104.923,54.299 113.353,70.066" fill="none" stroke="#6c6c70" stroke-width="3.125"/></g>
+<g class="edge" data-id="hit"><title>if stored</title><path d="M65.25,29C65.25,51.659 37.337,54.571 30.164,72.155" fill="none" stroke="#6c6c70" stroke-width="1.25" stroke-dasharray="5 3.5"/></g>
+<g class="edge" data-id="order"><path d="M109,110C109,131.724 84.042,135.297 75.833,151.05" fill="none" stroke="#6c6c70" stroke-width="3.125"/></g>
+<g class="edge" data-id="report"><path d="M123,110C123,132.656 150.145,135.57 157.128,153.147" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="save"><path d="M80.25,191C80.25,212.775 110.176,216.313 119.903,232.161" fill="none" stroke="#6c6c70" stroke-width="3.125"/></g>
+<g class="edge" data-id="event"><title>later</title><path d="M158.75,191C158.75,213.617 142.229,216.56 137.929,234.057" fill="none" stroke="#6c6c70" stroke-width="1.25" stroke-dasharray="0 3" stroke-linecap="round"/></g>
+<g class="edge" data-id="fail"><title>on failure</title><path d="M66.25,191C66.25,213.615 50.488,216.559 46.384,234.052" fill="none" stroke="#c6283c" stroke-width="1.25" stroke-dasharray="5 3.5"/></g>
+<g class="edge" data-id="main"><path d="M116,81L109.101,71.095L117.605,69.036Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="hit"><path d="M28.5,81L26.725,71.508L33.604,72.802Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="order"><path d="M73.25,162L71.575,150.046L80.091,152.055Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="report"><path d="M158.75,162L153.685,153.778L160.571,152.517Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="save"><path d="M122.917,243L115.688,233.333L124.118,230.989Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="event"><path d="M136.917,243L134.452,233.663L141.407,234.451Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="fail"><path d="M45.417,243L42.904,233.676L49.864,234.428Z" fill="#c6283c"/></g>
+<g class="node" data-id="Request"><title>Request</title><rect x="38.75" y="0" width="67" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Cache"><title>Cache</title><rect x="0" y="81" width="57" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Gateway"><title>Gateway</title><rect x="81" y="81" width="70" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Orders"><title>Orders</title><rect x="43.75" y="162" width="59" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Reports"><title>Reports</title><rect x="126.75" y="162" width="64" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Database"><title>Database</title><rect x="92.917" y="243" width="74" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Alert"><title>Alert</title><rect x="21.917" y="243" width="47" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="edge-label" data-id="main" x="69.645" y="75.018" text-anchor="middle" fill="#1c1c1e">main path</text>
+<text class="edge-label" data-id="hit" x="28.04" y="43.043" text-anchor="middle" fill="#1c1c1e">if stored</text>
+<text class="edge-label" data-id="event" x="133.735" y="209.381" text-anchor="middle" fill="#1c1c1e">later</text>
+<text class="edge-label" data-id="fail" x="32.892" y="202.848" text-anchor="middle" fill="#1c1c1e">on failure</text>
+<text class="node-label" data-id="Request" x="72.25" y="18.7" text-anchor="middle" fill="#1c1c1e">Request</text>
+<text class="node-label" data-id="Cache" x="28.5" y="99.7" text-anchor="middle" fill="#1c1c1e">Cache</text>
+<text class="node-label" data-id="Gateway" x="116" y="99.7" text-anchor="middle" fill="#1c1c1e">Gateway</text>
+<text class="node-label" data-id="Orders" x="73.25" y="180.7" text-anchor="middle" fill="#1c1c1e">Orders</text>
+<text class="node-label" data-id="Reports" x="158.75" y="180.7" text-anchor="middle" fill="#1c1c1e">Reports</text>
+<text class="node-label" data-id="Database" x="129.917" y="261.7" text-anchor="middle" fill="#1c1c1e">Database</text>
+<text class="node-label" data-id="Alert" x="45.417" y="261.7" text-anchor="middle" fill="#1c1c1e">Alert</text>
+</g>
+</svg>

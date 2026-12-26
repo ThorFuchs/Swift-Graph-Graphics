@@ -6,7 +6,7 @@ Draws graphs and ordered trees from measured data, natively in SwiftUI, PDF and 
 
 | Product | Contents |
 | --- | --- |
-| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map, work breakdown), network layouts (circular, force, clustered, radial, ranked, process chain, swimlanes), SVG export, hit testing and keyboard navigation. No dependencies. |
+| **GraphGraphicsCore** | Validated graphs and scenes, tree layouts (indented, tidy, radial, mind map, work breakdown, cause and effect, containment, structured data, tournament, organization, family), network layouts (circular, force, clustered, radial, ranked, process chain, process cycle, swimlanes), SVG export, hit testing and keyboard navigation. No dependencies. |
 | **GraphGraphicsPDF** | Text measurement with Core Text, PDF and bitmaps |
 | **GraphGraphicsSwiftUI** | `GraphSceneView` and the interactive `GraphBrowser` with accessibility |
 | **GraphGraphicsGraphviz** | Automatic layout of graphs with [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) 0.3 or later. Needs the package trait `Graphviz`. |
@@ -44,11 +44,21 @@ Processes run through the lanes of the people who do the work:
 let scene = try SwimlaneLayout().layout(graph)   // a MeasuredGraph whose groups are the lanes
 ```
 
+Organizations have assistants and second reporting lines, and families have two parents for a child:
+
+![An organization with two assistants and a dashed second line](Documentation/images/organization-chart.svg)
+
+![Four generations of a family](Documentation/images/family-tree.svg)
+
 A control flow with the usual shapes for start, decision and data needs no Graphviz either, if you say which rank a step is on:
 
 ![A control flow with two decisions](Documentation/images/shaped-control-flow.svg)
 
-Control flows with ports, constraints and free ranks are placed by Graphviz, which runs inside the app. Enable the trait where you add the package:
+Control flows with groups, ports, constraints and free ranks are placed by Graphviz, which runs inside the app. Graphviz only computes places and routes; this package draws them:
+
+![A flowchart with nested groups, decisions, a thick main path and a dashed way back](Documentation/images/grouped-flowchart.svg)
+
+Enable the trait where you add the package:
 
 ```swift
 .package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.4.0", traits: ["Graphviz"])

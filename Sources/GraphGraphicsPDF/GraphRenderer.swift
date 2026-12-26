@@ -51,12 +51,22 @@ public struct GraphRenderer: Sendable {
                 draw(path, fill: style.nodeFill, pattern: style.nodePattern, stroked: width > 0, in: context)
             case .route(let section):
                 let symbol = item.role == .node
-                if symbol { context.setLineWidth(min(style.lineWidth, 1.1)) }
-                context.setStrokeColor((symbol ? style.nodeLabel : selected ? style.selection : style.edge).cgColor)
+                let width = symbol ? min(style.lineWidth, 1.1) : style.lineWidth * (item.line?.width ?? 1) * (selected ? 2 : 1)
+                let dashes = item.line?.dashes(width: width) ?? []
+                context.setLineWidth(width)
+                context.setStrokeColor((symbol ? style.nodeLabel : selected ? style.selection : item.line?.color ?? style.edge).cgColor)
+                if !dashes.isEmpty {
+                    context.setLineDash(phase: 0, lengths: dashes.map { CGFloat($0) })
+                    context.setLineCap(dashes.first == 0 ? .round : .butt)
+                }
                 context.addPath(section.cgPath)
                 context.strokePath()
+                if !dashes.isEmpty {
+                    context.setLineDash(phase: 0, lengths: [])
+                    context.setLineCap(.butt)
+                }
             case .marker(let a, let b, let c):
-                context.setFillColor((selected ? style.selection : style.edge).cgColor)
+                context.setFillColor((selected ? style.selection : item.line?.color ?? style.edge).cgColor)
                 context.addLines(between: [a, b, c].map { CGPoint(x: $0.x, y: $0.y) })
                 context.closePath()
                 context.fillPath()

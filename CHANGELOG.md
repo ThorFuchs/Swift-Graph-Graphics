@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- `GraphLine`: single edges can be dashed, dotted, thicker or colored, in SVG, PDF and SwiftUI. `MeasuredEdge`, `TreeItem` and `GraphScene.Edge` have the optional property `line`, and every layout keeps it.
+- Seven layouts without Graphviz, on every platform: `TournamentBracketLayout`, `StructuredDataLayout` for JSON and YAML, `CauseEffectLayout` after Ishikawa, `ContainmentLayout` for boxes in boxes, `ProcessCycleLayout`, `OrganizationChartLayout` with assistants and second reporting lines, and `FamilyTreeLayout` with two parents for a child.
+- `GraphvizGraphLayout` accepts capsules, diamonds and parallelograms, so flowcharts can have groups and decisions. Titles of groups move out of the way of lines.
+- `GraphSymbol.trophy` marks a winner.
+- `GraphIssue` has the new cases `notACycle`, `crowdedMatch`, `assistantWithReports` and `invalidFamily`. A `switch` over all cases needs them.
+
+Drawings without a `line` do not change, except for titles of groups that Graphviz ran a line through, and narrow groups that dot now makes wider for their title.
+
 ## 0.4.0
 
 - `LabelLines` breaks long labels into lines, and `TidyTreeLayout.layout(_:fitting:_:)` turns a broad tree to the right when it would not fit. A long word breaks at the joint of a compound or between syllables.

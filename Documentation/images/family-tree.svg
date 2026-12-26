@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="531" height="336" viewBox="-8 -8 531 336" role="img">
+<title>family-tree</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="partner/1/u1"><path d="M81,22L95,22" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="partner/2/u1"><path d="M166,22L152,22" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="partner/1/u2"><path d="M352,22L366,22" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="partner/2/u2"><path d="M437,22L423,22" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="partner/1/u3"><path d="M210.353,114L224.353,114" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="partner/2/u3"><path d="M295.353,114L281.353,114" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="partner/1/u4"><path d="M135.774,206L149.774,206" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="partner/2/u4"><path d="M220.774,206L206.774,206" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/1/Paul"><path d="M123.5,34L123.5,68L186.353,68L186.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/1/Ruth"><path d="M123.5,34L123.5,68L114.353,68L114.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/2/Jens"><path d="M394.5,34L394.5,68L414.94,68L414.94,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/2/Anna"><path d="M394.5,34L394.5,68L320.353,68L320.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/3/Mia"><path d="M252.853,126L252.853,160L111.774,160L111.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/3/Tim"><path d="M252.853,126L252.853,160L319.774,160L319.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/3/Lena"><path d="M252.853,126L252.853,160L391.774,160L391.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/4/Noah"><path d="M178.274,218L178.274,252L141.524,252L141.524,276" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/4/Ella"><path d="M178.274,218L178.274,252L215.024,252L215.024,276" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="Karl"><title>Karl&#10;1931–2004</title><rect x="0" y="0" width="81" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="u1"><title>⚭ 1956</title><path d="M107,10L140,10C146.627,10 152,15.373 152,22L152,22C152,28.627 146.627,34 140,34L107,34C100.373,34 95,28.627 95,22L95,22C95,15.373 100.373,10 107,10Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Greta"><title>Greta&#10;1935–2019</title><rect x="166" y="0" width="81" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Hans"><title>Hans&#10;1929–1998</title><rect x="271" y="0" width="81" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="u2"><title>⚭ 1955</title><path d="M378,10L411,10C417.627,10 423,15.373 423,22L423,22C423,28.627 417.627,34 411,34L378,34C371.373,34 366,28.627 366,22L366,22C366,15.373 371.373,10 378,10Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Lotte"><title>Lotte&#10;1933–2011</title><rect x="437" y="0" width="78" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Ruth"><title>Ruth&#10;1964</title><rect x="90.353" y="92" width="48" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Paul"><title>Paul&#10;1958</title><rect x="162.353" y="92" width="48" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="u3"><title>⚭ 1984</title><path d="M236.353,102L269.353,102C275.981,102 281.353,107.373 281.353,114L281.353,114C281.353,120.627 275.981,126 269.353,126L236.353,126C229.726,126 224.353,120.627 224.353,114L224.353,114C224.353,107.373 229.726,102 236.353,102Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Anna"><title>Anna&#10;1961</title><rect x="295.353" y="92" width="50" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Jens"><title>Jens&#10;1960</title><rect x="390.94" y="92" width="48" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Mia"><title>Mia&#10;1986</title><rect x="87.774" y="184" width="48" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="u4"><title>⚭ 2013</title><path d="M161.774,194L194.774,194C201.401,194 206.774,199.373 206.774,206L206.774,206C206.774,212.627 201.401,218 194.774,218L161.774,218C155.146,218 149.774,212.627 149.774,206L149.774,206C149.774,199.373 155.146,194 161.774,194Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Omar"><title>Omar&#10;1984</title><rect x="220.774" y="184" width="51" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Tim"><title>Tim&#10;1989</title><rect x="295.774" y="184" width="48" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Lena"><title>Lena&#10;1992</title><rect x="367.774" y="184" width="48" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Noah"><title>Noah&#10;2015</title><rect x="116.024" y="276" width="51" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Ella"><title>Ella&#10;2018</title><rect x="191.024" y="276" width="48" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="Karl" x="40.5" y="18.7" text-anchor="middle" fill="#1c1c1e">Karl</text>
+<text class="node-label" data-id="Karl" x="40.5" y="33.7" text-anchor="middle" fill="#1c1c1e">1931–2004</text>
+<text class="node-label" data-id="u1" x="123.5" y="26.2" text-anchor="middle" fill="#1c1c1e">⚭ 1956</text>
+<text class="node-label" data-id="Greta" x="206.5" y="18.7" text-anchor="middle" fill="#1c1c1e">Greta</text>
+<text class="node-label" data-id="Greta" x="206.5" y="33.7" text-anchor="middle" fill="#1c1c1e">1935–2019</text>
+<text class="node-label" data-id="Hans" x="311.5" y="18.7" text-anchor="middle" fill="#1c1c1e">Hans</text>
+<text class="node-label" data-id="Hans" x="311.5" y="33.7" text-anchor="middle" fill="#1c1c1e">1929–1998</text>
+<text class="node-label" data-id="u2" x="394.5" y="26.2" text-anchor="middle" fill="#1c1c1e">⚭ 1955</text>
+<text class="node-label" data-id="Lotte" x="476" y="18.7" text-anchor="middle" fill="#1c1c1e">Lotte</text>
+<text class="node-label" data-id="Lotte" x="476" y="33.7" text-anchor="middle" fill="#1c1c1e">1933–2011</text>
+<text class="node-label" data-id="Ruth" x="114.353" y="110.7" text-anchor="middle" fill="#1c1c1e">Ruth</text>
+<text class="node-label" data-id="Ruth" x="114.353" y="125.7" text-anchor="middle" fill="#1c1c1e">1964</text>
+<text class="node-label" data-id="Paul" x="186.353" y="110.7" text-anchor="middle" fill="#1c1c1e">Paul</text>
+<text class="node-label" data-id="Paul" x="186.353" y="125.7" text-anchor="middle" fill="#1c1c1e">1958</text>
+<text class="node-label" data-id="u3" x="252.853" y="118.2" text-anchor="middle" fill="#1c1c1e">⚭ 1984</text>
+<text class="node-label" data-id="Anna" x="320.353" y="110.7" text-anchor="middle" fill="#1c1c1e">Anna</text>
+<text class="node-label" data-id="Anna" x="320.353" y="125.7" text-anchor="middle" fill="#1c1c1e">1961</text>
+<text class="node-label" data-id="Jens" x="414.94" y="110.7" text-anchor="middle" fill="#1c1c1e">Jens</text>
+<text class="node-label" data-id="Jens" x="414.94" y="125.7" text-anchor="middle" fill="#1c1c1e">1960</text>
+<text class="node-label" data-id="Mia" x="111.774" y="202.7" text-anchor="middle" fill="#1c1c1e">Mia</text>
+<text class="node-label" data-id="Mia" x="111.774" y="217.7" text-anchor="middle" fill="#1c1c1e">1986</text>
+<text class="node-label" data-id="u4" x="178.274" y="210.2" text-anchor="middle" fill="#1c1c1e">⚭ 2013</text>
+<text class="node-label" data-id="Omar" x="246.274" y="202.7" text-anchor="middle" fill="#1c1c1e">Omar</text>
+<text class="node-label" data-id="Omar" x="246.274" y="217.7" text-anchor="middle" fill="#1c1c1e">1984</text>
+<text class="node-label" data-id="Tim" x="319.774" y="202.7" text-anchor="middle" fill="#1c1c1e">Tim</text>
+<text class="node-label" data-id="Tim" x="319.774" y="217.7" text-anchor="middle" fill="#1c1c1e">1989</text>
+<text class="node-label" data-id="Lena" x="391.774" y="202.7" text-anchor="middle" fill="#1c1c1e">Lena</text>
+<text class="node-label" data-id="Lena" x="391.774" y="217.7" text-anchor="middle" fill="#1c1c1e">1992</text>
+<text class="node-label" data-id="Noah" x="141.524" y="294.7" text-anchor="middle" fill="#1c1c1e">Noah</text>
+<text class="node-label" data-id="Noah" x="141.524" y="309.7" text-anchor="middle" fill="#1c1c1e">2015</text>
+<text class="node-label" data-id="Ella" x="215.024" y="294.7" text-anchor="middle" fill="#1c1c1e">Ella</text>
+<text class="node-label" data-id="Ella" x="215.024" y="309.7" text-anchor="middle" fill="#1c1c1e">2018</text>
+</g>
+</svg>

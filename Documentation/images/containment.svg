@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="390" viewBox="-8 -8 550 390" role="img">
+<title>containment</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="Shop"><title>Shop</title><rect x="0" y="0" width="534" height="374" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Sources"><title>Sources</title><rect x="10" y="41" width="349" height="200" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Catalog"><title>Catalog</title><rect x="20" y="82" width="115" height="149" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Checkout"><title>Checkout</title><rect x="145" y="82" width="120" height="149" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Tests"><title>Tests</title><rect x="369" y="41" width="155" height="200" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="Resources"><title>Resources</title><rect x="92" y="251" width="138" height="113" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="Product.swift"><title>Product.swift</title><rect x="30" y="123" width="95" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Price.swift"><title>Price.swift</title><rect x="37.5" y="159" width="80" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Search.swift"><title>Search.swift</title><rect x="32" y="195" width="91" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Cart.swift"><title>Cart.swift</title><rect x="167.5" y="123" width="75" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Payment.swift"><title>Payment.swift</title><rect x="155" y="159" width="100" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="App.swift"><title>App.swift</title><rect x="275" y="82" width="74" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="CatalogTests.swift"><title>CatalogTests.swift</title><rect x="384.5" y="82" width="124" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="CheckoutTests.swift"><title>CheckoutTests.swift</title><rect x="379" y="118" width="135" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Colors"><title>Colors</title><rect x="102" y="292" width="57" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Icons"><title>Icons</title><rect x="169" y="292" width="51" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Texts"><title>Texts</title><rect x="135.5" y="328" width="51" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="README.md"><title>README.md</title><rect x="240" y="251" width="92" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="Package.swift"><title>Package.swift</title><rect x="342" y="251" width="100" height="26" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="group-label" data-id="Shop" x="267" y="27.2" text-anchor="middle" fill="#1c1c1e">Shop</text>
+<text class="group-label" data-id="Sources" x="184.5" y="68.2" text-anchor="middle" fill="#1c1c1e">Sources</text>
+<text class="group-label" data-id="Catalog" x="77.5" y="109.2" text-anchor="middle" fill="#1c1c1e">Catalog</text>
+<text class="group-label" data-id="Checkout" x="205" y="109.2" text-anchor="middle" fill="#1c1c1e">Checkout</text>
+<text class="group-label" data-id="Tests" x="446.5" y="68.2" text-anchor="middle" fill="#1c1c1e">Tests</text>
+<text class="group-label" data-id="Resources" x="161" y="278.2" text-anchor="middle" fill="#1c1c1e">Resources</text>
+<text class="node-label" data-id="Product.swift" x="77.5" y="140.2" text-anchor="middle" fill="#1c1c1e">Product.swift</text>
+<text class="node-label" data-id="Price.swift" x="77.5" y="176.2" text-anchor="middle" fill="#1c1c1e">Price.swift</text>
+<text class="node-label" data-id="Search.swift" x="77.5" y="212.2" text-anchor="middle" fill="#1c1c1e">Search.swift</text>
+<text class="node-label" data-id="Cart.swift" x="205" y="140.2" text-anchor="middle" fill="#1c1c1e">Cart.swift</text>
+<text class="node-label" data-id="Payment.swift" x="205" y="176.2" text-anchor="middle" fill="#1c1c1e">Payment.swift</text>
+<text class="node-label" data-id="App.swift" x="312" y="99.2" text-anchor="middle" fill="#1c1c1e">App.swift</text>
+<text class="node-label" data-id="CatalogTests.swift" x="446.5" y="99.2" text-anchor="middle" fill="#1c1c1e">CatalogTests.swift</text>
+<text class="node-label" data-id="CheckoutTests.swift" x="446.5" y="135.2" text-anchor="middle" fill="#1c1c1e">CheckoutTests.swift</text>
+<text class="node-label" data-id="Colors" x="130.5" y="309.2" text-anchor="middle" fill="#1c1c1e">Colors</text>
+<text class="node-label" data-id="Icons" x="194.5" y="309.2" text-anchor="middle" fill="#1c1c1e">Icons</text>
+<text class="node-label" data-id="Texts" x="161" y="345.2" text-anchor="middle" fill="#1c1c1e">Texts</text>
+<text class="node-label" data-id="README.md" x="286" y="268.2" text-anchor="middle" fill="#1c1c1e">README.md</text>
+<text class="node-label" data-id="Package.swift" x="392" y="268.2" text-anchor="middle" fill="#1c1c1e">Package.swift</text>
+</g>
+</svg>

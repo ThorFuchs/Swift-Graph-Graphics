@@ -33,6 +33,14 @@ public enum GraphIssue: Error, Equatable, Sendable {
     case invalidRank(NodeID)
     /// The steps don't form one line: this node branches, joins, or lies apart.
     case notAChain(NodeID)
+    /// The steps don't form one circle: this node has no way on, or more than one, or lies apart.
+    case notACycle(NodeID)
+    /// More than two matches lead to this one, or two to the same side of it.
+    case crowdedMatch(GroupID)
+    /// An assistant has reports of their own.
+    case assistantWithReports(NodeID)
+    /// The person is their own ancestor or partner, or is a child in two families.
+    case invalidFamily(NodeID)
     /// The node belongs to no lane.
     case noLane(NodeID)
 

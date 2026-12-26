@@ -1,6 +1,6 @@
 # Supported profiles
 
-Sixteen profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
+Twenty-three profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
 
 | Profile | Input and its checks | Placement | Routing | Example |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,12 @@ Sixteen profiles are ready for use. Each one is chosen explicitly; no provider r
 | `radial-node-tree` | same | `RadialTreeLayout` | radial | same, [image](images/radial-node-tree.svg) |
 | `mindmap` | same, plus a side for each branch | `MindMapLayout`, aligned or compact levels | curves or right angles | same, [image](images/mindmap.svg) |
 | `work-breakdown` | same | `WorkBreakdownLayout`, one column for each main part | right angles | [JSON](../Examples/work-breakdown.json), [image](images/work-breakdown.svg) |
+| `cause-effect` | same, the root is the effect | `CauseEffectLayout`, a slanted bone for each group of causes | straight | [JSON](../Examples/cause-effect.json), [image](images/cause-effect.svg) |
+| `containment` | `[TreeItem]`, several roots allowed | `ContainmentLayout`, boxes in boxes in rows | no lines | [JSON](../Examples/containment.json), [image](images/containment.svg) |
+| `structured-data` | `[DataPart]`: one record, one parent, no cycle | `StructuredDataLayout`, a card for each object or list | curves | [JSON](../Examples/structured-data.json), [image](images/structured-data.svg) |
+| `tournament-bracket` | `[TournamentMatch]`: one final, at most two matches lead to the same one | `TournamentBracketLayout`, a column for each round | right angles | [JSON](../Examples/tournament-bracket.json), [image](images/tournament-bracket.svg) |
+| `organization-chart` | `OrganizationChart`: one head, assistants without reports | `OrganizationChartLayout`, teams side by side or stacked | right angles, second lines around boxes | [JSON](../Examples/organization-chart.json), [image](images/organization-chart.svg), [stacked](images/organization-chart-stacked.svg) |
+| `family-tree` | `FamilyTree`: one or two partners in a family, one family of origin, no cycle | `FamilyTreeLayout`, a row for each generation | right angles | [JSON](../Examples/family-tree.json), [image](images/family-tree.svg) |
 | `circular-network` | `MeasuredGraph` | `CircularNetworkLayout`, input order on a circle | around boxes | [JSON](../Examples/circular-network.json), [image](images/circular-network.svg) |
 | `force-network` | `MeasuredGraph` | `ForceNetworkLayout`, distance follows the edges | around boxes | [JSON](../Examples/force-network.json), [image](images/force-network.svg) |
 | `clustered-network` | `MeasuredGraph` with groups | `ClusteredNetworkLayout` | around boxes | [JSON](../Examples/clustered-network.json), [image](images/clustered-network.svg) |
@@ -18,8 +24,9 @@ Sixteen profiles are ready for use. Each one is chosen explicitly; no provider r
 | `rank-constrained-network` | `RankedGraph`: every node on one rank | `RankedNetworkLayout`, four directions | between the nodes of each rank | [JSON](../Examples/rank-constrained-network.json), [image](images/rank-constrained-network.svg) |
 | `shaped-control-flow` | same, with a `shape` for each step | same | same | [JSON](../Examples/shaped-control-flow.json), [image](images/shaped-control-flow.svg) |
 | `process-chain` | `MeasuredGraph`: one start, no branch, no cycle | `ProcessChainLayout`, in one line or in rows | straight | [JSON](../Examples/process-chain.json), [image](images/process-chain.svg) |
+| `process-cycle` | `MeasuredGraph`: one circle through all nodes | `ProcessCycleLayout`, equal angles, both directions | arcs | [JSON](../Examples/process-cycle.json), [image](images/process-cycle.svg) |
 | `swimlane-process` | `MeasuredGraph`: every node in a group, no groups in groups | `SwimlaneLayout`, a lane for each group, four directions | right angles around the steps | [JSON](../Examples/swimlane.json), [image](images/swimlane.svg) |
-| `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)` with the trait `Graphviz` | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg) |
+| `control-flow` | `MeasuredGraph`: IDs, references, ports, groups | `GraphvizGraphLayout(.dot)` with the trait `Graphviz` | Graphviz splines | [plain](../Examples/control-flow.json), [image](images/control-flow.svg); [groups, ports, labels](../Examples/grouped-control-flow.json), [image](images/control-flow-groups.svg); [groups and shapes](../Examples/grouped-flowchart.json), [image](images/grouped-flowchart.svg) |
 
 All of them end in a `GraphScene` and share one drawing:
 
@@ -42,6 +49,20 @@ For documents, prefer GraphGraphicsPDF: it draws with the font that measured the
 - The order of siblings is part of the input and never changes to save space.
 - `RadialTreeLayout` moves all rings outward by the same distance when a ring is full, so the distance between rings stays the same.
 
+## Charts from trees and families
+
+- `CauseEffectLayout` (Ishikawa, fishbone) puts the groups of causes in turn above and below the spine. Reasons of a cause stand to its left, at any depth.
+- `ContainmentLayout` turns every node with children into a group. The size of a box follows from its content and is no value. `aspect` is the shape the rows aim for.
+- `StructuredDataLayout` draws JSON, YAML and similar records. It reads no source text: the caller makes a `DataPart` with a label such as `year: 2021` for each field. A card has the ID of its object or list.
+- `TournamentBracketLayout` leads the thick line of a decided match from the row of the winner. Mark the winner with `GraphSymbol.trophy`, which is also announced. A side that isn't known yet is a node with a placeholder. There is no loser bracket.
+- `StructuredDataLayout` and `TournamentBracketLayout` give all rows of a card the width of the widest one. Set `GraphStyle.nodeAlignment` to `leading` for them.
+- `OrganizationChartLayout` puts assistants beside the line below their manager. With `stacksTeams`, a team in which nobody has reports becomes a list. Second reporting lines are dashed, bow around boxes and may cross other lines.
+- `FamilyTreeLayout` allows two parents, several partners, ancestors on both sides and partners from different generations. The mark between two partners is a node of its own, for example with the year. People in one row are of one generation, not of one age. The order of siblings changes only to save crossings. At most 1,000 people and families.
+
+## Lines
+
+`GraphLine` on `MeasuredEdge`, `TreeItem` and `GraphScene.Edge` makes a line dashed, dotted, thicker or colored, in SVG, PDF and SwiftUI ([JSON](../Examples/line-styles.json), [image](images/line-styles.svg)). Every layout keeps it and none depends on it. The width is a multiple of `GraphStyle.lineWidth`, up to 10, and arrowheads grow with thick lines. A color is used in light and dark drawings alike, so choose one that shows on both. Assistive technologies don't announce the line; say in the label of the edge or in the caption what it stands for.
+
 ## Networks
 
 These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on every platform.
@@ -56,7 +77,7 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - Ports and constraints are rejected. Use dot for them.
 - A network has at most 1,000 nodes, because the work grows with the square of their number. The process chain and the work breakdown take 5,000. The force layout takes 0.1 s for 200 nodes and 3 s for 1,000, measured like the [placement times](#placement-times). A ranked network with many edges across many ranks can reach its limit of 20,000 passing places earlier; both throw `GraphIssue.tooLarge`.
 
-`GraphSymbol` puts a small icon before the label of a node: cloud, router, switch, firewall, access point, load balancer, server, database, storage, computer, phone or printer. `GraphText.node(…, symbol:)` makes room for it. VoiceOver reads the kind of device, with names from `GraphVocabulary`.
+`GraphSymbol` puts a small icon before the label of a node: cloud, router, switch, firewall, access point, load balancer, server, database, storage, computer, phone or printer, and a trophy for a winner. `GraphText.node(…, symbol:)` makes room for it. VoiceOver reads the kind of device, with names from `GraphVocabulary`.
 
 `SwimlaneLayout` puts every step after the steps before it and in the lane of its group. The lanes follow the order of the input.
 
@@ -64,7 +85,7 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - Ways back, loops and parallel edges are allowed. A label stands beside the start of its line, because that is where a decision is read.
 - Ways are chosen one after the other, by bends, crossings and length. That is no minimum for the whole drawing.
 
-`GraphNodeShape` gives a step the usual outline of a flowchart: box, capsule (start or end), diamond (decision) or parallelogram (data). `GraphNodeShape.size(for:height:padding:)` and `GraphText.node(…, shape:)` give the size that a label needs. Lines end at the outline in every layout of this section. Tree layouts and Graphviz throw `GraphIssue.unsupported(.nodeShapes, …)`, because their lines would end beside it.
+`GraphNodeShape` gives a step the usual outline of a flowchart: box, capsule (start or end), diamond (decision) or parallelogram (data). `GraphNodeShape.size(for:height:padding:)` and `GraphText.node(…, shape:)` give the size that a label needs. Lines end at the outline in every layout of this section. `GraphvizGraphLayout` and `FamilyTreeLayout` do the same. The other tree layouts throw `GraphIssue.unsupported(.nodeShapes, …)`, because their lines would end beside it.
 
 `WorkBreakdownLayout.codes(for:)` returns the codes 1, 1.1, 1.1.1 and so on. Put them into the labels before measuring.
 
@@ -83,7 +104,8 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - An edge between a group and its own content has no route in any engine. It stays in the scene with a `missingRoute` diagnostic.
 - Choose dot for control flow with groups. fdp draws only straight lines as soon as one edge ends at a group, and they may cross other nodes.
 - circo often places nodes of dense graphs on top of each other, as Graphviz itself does, and some routes then end beside their node. Both are listed in the diagnostics. Use it for cycles.
-- circo can place a loop over a neighboring edge. dot may cross a group title with an edge.
+- circo can place a loop over a neighboring edge. Where dot leads an edge through the title of a group, the title moves to the side; it stays if there is no free place. Going down or up, groups with edges from outside are wide enough for that in most cases.
+- Graphviz only places and routes. Groups, outlines, lines and text are drawn by this package. dot knows the diamond itself; for capsules and parallelograms the line goes on from the box to the outline.
 - Graphviz never sees text. Labels in any language keep the size the caller measured.
 - A layout is at most 100,000 points per side, because Graphviz writes coordinates with five digits. dot places a flowchart with 5,000 nodes in about half a second; fdp and twopi took about 8 seconds for 500.
 - A running layout can't be stopped, and other Graphviz calls wait for it.

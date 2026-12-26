@@ -1,0 +1,88 @@
+{
+  "name": "The way of water",
+  "units": "pt",
+  "nodes": [
+    {
+      "id": "Evaporation",
+      "label": "Evaporation",
+      "width": 88,
+      "height": 29
+    },
+    {
+      "id": "Condensation",
+      "label": "Condensation",
+      "width": 99,
+      "height": 29
+    },
+    {
+      "id": "Precipitation",
+      "label": "Precipitation",
+      "width": 91,
+      "height": 29
+    },
+    {
+      "id": "Runoff",
+      "label": "Runoff",
+      "width": 58,
+      "height": 29
+    },
+    {
+      "id": "Seepage",
+      "label": "Seepage",
+      "width": 71,
+      "height": 29
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "Evaporation",
+      "target": "Condensation",
+      "label": {
+        "text": "vapour rises and cools",
+        "width": 129,
+        "height": 15
+      }
+    },
+    {
+      "id": "e2",
+      "source": "Condensation",
+      "target": "Precipitation",
+      "label": {
+        "text": "droplets grow heavy",
+        "width": 116,
+        "height": 15
+      }
+    },
+    {
+      "id": "e3",
+      "source": "Precipitation",
+      "target": "Runoff",
+      "label": {
+        "text": "water flows downhill",
+        "width": 117,
+        "height": 15
+      }
+    },
+    {
+      "id": "e4",
+      "source": "Runoff",
+      "target": "Seepage",
+      "label": {
+        "text": "part of it sinks in",
+        "width": 95,
+        "height": 15
+      }
+    },
+    {
+      "id": "e5",
+      "source": "Seepage",
+      "target": "Evaporation",
+      "label": {
+        "text": "springs feed the sea",
+        "width": 116,
+        "height": 15
+      }
+    }
+  ]
+}
