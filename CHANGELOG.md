@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - `LabelLines` breaks long labels into lines, and `TidyTreeLayout.layout(_:fitting:_:)` turns a broad tree to the right when it would not fit. A long word breaks at the joint of a compound or between syllables.
 - `GraphStyle` has `lineRadius` for rounded corners of connections, `groupBorderWidth` for groups, lanes and bands without a border, and `nodeDetail`, the color of quiet lines.
@@ -8,7 +8,7 @@
 - `RadialTreeLayout(connector: .curve)` draws one swing from a parent to each child instead of an arc between two rings.
 - `GraphStyle.nodePattern` and `groupPattern` fill nodes and groups with a gradient or a pattern (`GraphFill`, `GraphTile`) in SVG, PDF and SwiftUI. The plain color stays where a word on the fill would be harder to read. `SVGExporter.idPrefix` keeps the ids of several drawings in one page apart.
 
-Drawings that use none of this do not change.
+Drawings that use none of this do not change. [Profiles and limits](https://github.com/ThorFuchs/Swift-Graph-Graphics/blob/0.4.0/Documentation/Profiles.md). Depend on it with `from: "0.4.0"`.
 
 ## 0.3.0
 
