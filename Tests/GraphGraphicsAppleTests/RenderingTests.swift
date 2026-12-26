@@ -266,6 +266,8 @@ private struct Part {
 /// A mean over the page misses small parts: all labels together are less than one percent of it.
 /// The box around a route also holds other nodes and lines, and routes of an indented tree share a
 /// trunk. So for routes only the pixels count that clearly change without it, and their neighbors.
+/// For words it is the box around such pixels: SwiftUI blends the border of a node differently, and
+/// around a short word in a wide row that is as much as a quarter of its ink.
 /// White words on a dark node take ink away, so the amount of a part can be negative.
 private struct Reference {
     struct Share {
@@ -285,9 +287,15 @@ private struct Reference {
             try #require(other.drawing.canvas == canvas, "\(part.name)")
             let without = try Ink(other.image(scale: scale))
             var pixels = reference.pixels(in: part.frame, canvas: canvas, scale: scale)
+            func changes(_ x: Int, _ y: Int) -> Bool { abs(reference.at(x, y) - without.at(x, y)) > 0.2 }
             if part.isRoute {
-                func changes(_ x: Int, _ y: Int) -> Bool { abs(reference.at(x, y) - without.at(x, y)) > 0.2 }
                 pixels = pixels.filter { p in (-1...1).contains { dy in (-1...1).contains { dx in changes(p.x + dx, p.y + dy) } } }
+            } else {
+                // The box around the words. Letters may move a little inside of it.
+                let words = pixels.filter { changes($0.x, $0.y) }, room = Int((1.5 * scale).rounded(.up))
+                let left = (words.map(\.x).min() ?? 0) - room, right = (words.map(\.x).max() ?? 0) + room
+                let top = (words.map(\.y).min() ?? 0) - room, bottom = (words.map(\.y).max() ?? 0) + room
+                pixels = pixels.filter { $0.x >= left && $0.x <= right && $0.y >= top && $0.y <= bottom }
             }
             let background = without.amount(at: pixels), expected = reference.amount(at: pixels) - background
             #expect(abs(expected) > 1, "\(part.name) has ink")
