@@ -46,10 +46,11 @@ import Testing
     }
 
     /// Dashed, dotted, thick and colored lines, and a solid one after them that must not inherit anything.
+    /// They are long, so that the comparison is about the lines and not about the text in the boxes.
     static func lines() throws -> GraphScene {
         let ids = ["a", "b", "c", "d", "e", "f"], nodes = try ids.map { try text.node(id: .init($0), label: "Schritt \($0)") }
         let lines: [GraphLine?] = [.dashed, .dotted, .thick, GraphLine(.dashed, width: 2, color: .init(hex: 0xC6283C)), nil]
-        return try ProcessChainLayout(stepGap: 60).layout(MeasuredGraph(direction: .right, nodes: nodes, edges: zip(ids, ids.dropFirst()).enumerated().map {
+        return try ProcessChainLayout(stepGap: 160).layout(MeasuredGraph(direction: .right, nodes: nodes, edges: zip(ids, ids.dropFirst()).enumerated().map {
             .init(id: .init("e\($0)"), source: .node(.init($1.0)), target: .node(.init($1.1)), arrows: $0 % 2 == 0 ? .forward : .both, line: lines[$0])
         }))
     }
