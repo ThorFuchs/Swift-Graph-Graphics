@@ -80,10 +80,11 @@ public struct GraphInteraction: Sendable {
         }
     }
 
-    /// The topmost element at a scene point: a node, an edge label, the nearest route within
+    /// The topmost element at a scene point: a node, its caption, an edge label, the nearest route within
     /// `tolerance`, then the innermost group. Divide a tolerance in view points by the viewport's scale.
     public func element(at point: GraphPoint, tolerance: Double = 6) -> GraphElementID? {
         if let node = scene.nodes.last(where: { $0.outline.contains(point) }) { return .node(node.id) }
+        if let node = scene.nodes.last(where: { $0.caption?.frame.contains(point) == true }) { return .node(node.id) }
         if let edge = scene.edges.last(where: { !$0.isConstraint && $0.label?.frame.contains(point) == true }) { return .edge(edge.id) }
         var best: (edge: Int, distance: Double)?
         for route in routes where route.bounds.insetBy(-tolerance).contains(point) {
@@ -93,7 +94,7 @@ public struct GraphInteraction: Sendable {
             }
         }
         if let best { return .edge(scene.edges[best.edge].id) }
-        return scene.groups.last { $0.frame.contains(point) }.map { .group($0.id) }
+        return scene.groups.last { $0.contains(point) }.map { .group($0.id) }
     }
 
     /// The box to reveal or to outline for an element.
@@ -102,6 +103,7 @@ public struct GraphInteraction: Sendable {
         case .node(let id): nodeIndices[id].map { scene.nodes[$0].frame }
         case .group(let id): groupFrames[id]
         case .edge(let id): edgeBounds[id]
+        case .legend(let index): scene.legend.indices.contains(index) ? scene.legend[index].frame : nil
         }
     }
 
@@ -164,9 +166,12 @@ public struct GraphVocabulary: Hashable, Sendable {
     public var symbols: [GraphSymbol: String]
     /// Names of the outlines. An outline without a name isn't announced.
     public var shapes: [GraphNodeShape: String]
+    /// Names of the marks at the ends of relations.
+    public var ends: [GraphEnd: String]
 
     public init(connectsTo: String, inGroup: String, group: String, to: String, noRoute: String, select: String = "Select", open: String = "Open",
-                symbols: [GraphSymbol: String] = [:], shapes: [GraphNodeShape: String] = [:]) {
+                symbols: [GraphSymbol: String] = [:], shapes: [GraphNodeShape: String] = [:],
+                ends: [GraphEnd: String] = [:]) {
         self.connectsTo = connectsTo
         self.inGroup = inGroup
         self.group = group
@@ -176,17 +181,20 @@ public struct GraphVocabulary: Hashable, Sendable {
         self.open = open
         self.symbols = symbols
         self.shapes = shapes
+        self.ends = ends
     }
 
     public static let english = GraphVocabulary(connectsTo: "Connects to", inGroup: "In group", group: "Group", to: "to", noRoute: "Not drawn", symbols: [
         .cloud: "Cloud", .router: "Router", .networkSwitch: "Switch", .firewall: "Firewall", .accessPoint: "Access point", .loadBalancer: "Load balancer",
         .server: "Server", .database: "Database", .storage: "Storage", .computer: "Computer", .phone: "Phone", .printer: "Printer", .trophy: "Winner",
-    ], shapes: [.capsule: "Start or end", .diamond: "Decision", .parallelogram: "Data"])
+    ], shapes: [.capsule: "Start or end", .diamond: "Decision", .parallelogram: "Data", .triangle: "Result", .andGate: "And", .orGate: "Or"],
+       ends: [.one: "one", .many: "many", .zeroOrOne: "zero or one", .oneOrMany: "one or many", .zeroOrMany: "zero or many"])
     public static let german = GraphVocabulary(connectsTo: "Verbunden mit", inGroup: "In Gruppe", group: "Gruppe", to: "nach", noRoute: "Nicht gezeichnet",
                                                select: "Auswählen", open: "Öffnen", symbols: [
         .cloud: "Cloud", .router: "Router", .networkSwitch: "Switch", .firewall: "Firewall", .accessPoint: "Access Point", .loadBalancer: "Lastverteiler",
         .server: "Server", .database: "Datenbank", .storage: "Speicher", .computer: "Computer", .phone: "Telefon", .printer: "Drucker", .trophy: "Sieger",
-    ], shapes: [.capsule: "Start oder Ende", .diamond: "Entscheidung", .parallelogram: "Daten"])
+    ], shapes: [.capsule: "Start oder Ende", .diamond: "Entscheidung", .parallelogram: "Daten", .triangle: "Ergebnis", .andGate: "Und", .orGate: "Oder"],
+       ends: [.one: "eins", .many: "viele", .zeroOrOne: "null oder eins", .oneOrMany: "eins oder viele", .zeroOrMany: "null oder viele"])
 }
 
 extension GraphInteraction {
@@ -196,7 +204,7 @@ extension GraphInteraction {
         func name(_ endpoint: GraphEndpoint) -> String {
             switch endpoint {
             case .node(let id, _):
-                let label = nodeIndices[id].map { scene.nodes[$0].value.label } ?? ""
+                let label = nodeIndices[id].map { scene.nodes[$0].value.name } ?? ""
                 return label.isEmpty ? id.rawValue : label
             case .group(let id): return groupNames[id] ?? id.rawValue
             }
@@ -206,19 +214,28 @@ extension GraphInteraction {
         func connections(_ id: GraphElementID) -> [String] {
             targets[id].map { ["\(words.connectsTo) \($0.joined(separator: ", "))"] } ?? []
         }
+        // A color is announced with the words that the legend gives it.
+        var colors: [GraphColor: String] = [:], lines: [GraphLine: String] = [:]
+        // Where two entries look the same, the first one counts.
+        for item in scene.legend.reversed() {
+            if let line = item.entry.line { lines[line] = item.entry.label.text } else if let color = item.entry.color { colors[color] = item.entry.label.text }
+        }
         let nodes = scene.nodes.map { node in
             let group = node.value.group.map { ["\(words.inGroup) \(groupNames[$0] ?? $0.rawValue)"] } ?? []
             let symbol = node.value.symbol.map { [words.symbols[$0] ?? $0.rawValue] } ?? []
             let shape = words.shapes[node.value.shape].map { [$0] } ?? []
+            // Not twice, when the group has the same name.
+            let kind = node.value.color.flatMap { colors[$0] }.map { name in node.value.group.map { groupNames[$0] } == name ? [] : [name] } ?? []
             return GraphAccessibilityElement(id: .node(node.id), label: name(.node(node.id)),
-                                             value: (symbol + shape + group + connections(.node(node.id))).joined(separator: ". "), frame: node.frame)
+                                             value: (symbol + shape + kind + group + connections(.node(node.id))).joined(separator: ". "), frame: node.frame)
         }
         let edges = scene.edges.filter { !$0.isConstraint }.map { edge in
-            let ends = "\(name(edge.source)) \(words.to) \(name(edge.target))"
+            func end(_ endpoint: GraphEndpoint, _ mark: GraphEnd?) -> String { name(endpoint) + (mark.flatMap { words.ends[$0] }.map { " (\($0))" } ?? "") }
+            let ends = "\(end(edge.source, edge.sourceEnd)) \(words.to) \(end(edge.target, edge.targetEnd))"
             let label = edge.label?.text ?? ""
             return GraphAccessibilityElement(
                 id: .edge(edge.id), label: label.isEmpty ? ends : label,
-                value: ([label.isEmpty ? "" : ends, edge.sections.isEmpty ? words.noRoute : ""].filter { !$0.isEmpty }).joined(separator: ". "),
+                value: ([label.isEmpty ? "" : ends, edge.line.flatMap { lines[$0] } ?? "", edge.sections.isEmpty ? words.noRoute : ""].filter { !$0.isEmpty }).joined(separator: ". "),
                 frame: frame(of: .edge(edge.id)) ?? .init(x: 0, y: 0, width: 0, height: 0))
         }
         let groups = scene.groups.map { group in

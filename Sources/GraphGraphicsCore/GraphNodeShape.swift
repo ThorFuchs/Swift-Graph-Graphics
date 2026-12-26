@@ -12,6 +12,14 @@ public enum GraphNodeShape: String, Hashable, Sendable, Codable, CaseIterable {
     case diamond
     /// Data that goes in or out: a parallelogram.
     case parallelogram
+    /// A circle in a square box, an ellipse in any other: a node of a network, a chance, a basic event.
+    case circle
+    /// A result at the end of a branch. The tip points to the left, where the branch comes from.
+    case triangle
+    /// All inputs from below are needed. A fault tree uses it.
+    case andGate
+    /// One input from below is enough. A fault tree uses it.
+    case orGate
 
     /// The box around content of this size, so that the content stays inside the outline.
     public func size(for width: Double, height: Double, padding: Double = 8) -> (width: Double, height: Double) {
@@ -25,11 +33,20 @@ public enum GraphNodeShape: String, Hashable, Sendable, Codable, CaseIterable {
         case .parallelogram:
             let box = height + 2 * padding
             return (width + 2 * padding + 2 * box * Self.slant, box)
+        case .circle:
+            let side = (width * width + height * height).squareRoot() + 2 * padding
+            return (side, side)
+        case .triangle: return ((width + padding) * 2, (height + padding / 2) * 4)
+        case .andGate: return ((width + padding) * 1.3, (height + padding) * 2)
+        case .orGate: return ((width + padding) * 2, (height + padding) * 2.5)
         }
     }
 
     /// The sideways shift of a parallelogram's upper side, as a share of its height.
     static let slant = 0.35
+
+    /// The height of an AND gate's dome and of the hollow under an OR gate, as shares of the height.
+    static let dome = 0.55, hollow = 0.15
 
     private func shift(_ frame: GraphRect) -> Double { min(frame.height * Self.slant, frame.width / 3) }
 
@@ -54,6 +71,31 @@ public enum GraphNodeShape: String, Hashable, Sendable, Codable, CaseIterable {
         case .parallelogram:
             let s = shift(frame)
             return path([.init(x: frame.x + s, y: frame.y), .init(x: frame.maxX, y: frame.y), .init(x: frame.maxX - s, y: frame.maxY), .init(x: frame.x, y: frame.maxY)])
+        case .circle:
+            let k = 0.5522847498, w = frame.width / 2, h = frame.height / 2
+            func p(_ x: Double, _ y: Double) -> GraphPoint { .init(x: c.x + x * w, y: c.y + y * h) }
+            return .init(start: p(0, -1), segments: [
+                .cubic(p(k, -1), p(1, -k), to: p(1, 0)), .cubic(p(1, k), p(k, 1), to: p(0, 1)),
+                .cubic(p(-k, 1), p(-1, k), to: p(-1, 0)), .cubic(p(-1, -k), p(-k, -1), to: p(0, -1)),
+            ])
+        case .triangle: return path([.init(x: frame.x, y: c.y), .init(x: frame.maxX, y: frame.y), .init(x: frame.maxX, y: frame.maxY)])
+        case .andGate:
+            let k = 0.5522847498, w = frame.width / 2, h = frame.height * Self.dome, base = frame.y + h
+            func p(_ x: Double, _ y: Double) -> GraphPoint { .init(x: c.x + x * w, y: base + y * h) }
+            return .init(start: .init(x: frame.x, y: frame.maxY), segments: [
+                .line(to: p(-1, 0)), .cubic(p(-1, -k), p(-k, -1), to: p(0, -1)), .cubic(p(k, -1), p(1, -k), to: p(1, 0)),
+                .line(to: .init(x: frame.maxX, y: frame.maxY)), .line(to: .init(x: frame.x, y: frame.maxY)),
+            ])
+        case .orGate:
+            // Three parabolas: both sides stand upright at the bottom, and the hollow is flat in the middle.
+            func parabola(_ from: GraphPoint, _ control: GraphPoint, _ to: GraphPoint) -> GraphSegment {
+                .cubic(from.interpolated(to: control, 2 / 3), to.interpolated(to: control, 2 / 3), to: to)
+            }
+            let left = GraphPoint(x: frame.x, y: frame.maxY), right = GraphPoint(x: frame.maxX, y: frame.maxY), tip = GraphPoint(x: c.x, y: frame.y)
+            return .init(start: left, segments: [
+                parabola(left, .init(x: frame.x, y: c.y), tip), parabola(tip, .init(x: frame.maxX, y: c.y), right),
+                parabola(right, .init(x: c.x, y: frame.maxY - 2 * Self.hollow * frame.height), left),
+            ])
         }
     }
 
@@ -79,8 +121,33 @@ public enum GraphNodeShape: String, Hashable, Sendable, Codable, CaseIterable {
                 let missing = side == .top ? (frame.x + s) - (c.x + o) : (c.x + o) - (frame.maxX - s)
                 inset = max(0, missing) / s * frame.height
             }
+        case .circle:
+            let share = o / half.across
+            inset = half.along * (1 - max(0, 1 - share * share).squareRoot())
+        case .triangle:
+            switch side {
+            case .left: inset = frame.width * abs(o) / half.across
+            case .right: inset = 0
+            case .top, .bottom: inset = half.along * (1 - (o + half.across) / frame.width)
+            }
+        case .andGate:
+            let h = frame.height * Self.dome, share = upright ? max(0, h - (o + half.across)) / h : o / half.across
+            switch side {
+            case .bottom: inset = 0
+            case .top: inset = h * (1 - max(0, 1 - share * share).squareRoot())
+            case .left, .right: inset = half.along * (1 - max(0, 1 - share * share).squareRoot())
+            }
+        case .orGate:
+            switch side {
+            case .top: inset = frame.height * (1 - max(0, 1 - abs(o) / half.across).squareRoot())
+            case .bottom: inset = frame.height * Self.hollow * (1 - o * o / (half.across * half.across))
+            case .left, .right:
+                let rest = 1 - (o + half.across) / frame.height
+                inset = half.along * rest * rest
+            }
         }
-        inset = min(inset, half.along)
+        // Only an OR gate and a triangle have points behind the middle.
+        inset = min(inset, self == .orGate || self == .triangle ? 2 * half.along : half.along)
         switch side {
         case .left: return .init(x: frame.x + inset, y: c.y + o)
         case .right: return .init(x: frame.maxX - inset, y: c.y + o)

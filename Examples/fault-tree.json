@@ -1,0 +1,153 @@
+[
+  {
+    "node": {
+      "id": "dark",
+      "label": "No light in the hall",
+      "width": 122,
+      "height": 34
+    },
+    "gate": "or"
+  },
+  {
+    "node": {
+      "id": "power",
+      "label": "No power",
+      "width": 76,
+      "height": 34
+    },
+    "parent": "dark",
+    "gate": "and"
+  },
+  {
+    "node": {
+      "id": "grid",
+      "label": "",
+      "width": 26,
+      "height": 26,
+      "shape": "circle",
+      "caption": {
+        "text": "Grid fails",
+        "width": 51,
+        "height": 15
+      }
+    },
+    "parent": "power",
+    "probability": 0.01
+  },
+  {
+    "node": {
+      "id": "ups",
+      "label": "Backup",
+      "width": 63,
+      "height": 34
+    },
+    "parent": "power",
+    "gate": "or"
+  },
+  {
+    "node": {
+      "id": "empty",
+      "label": "",
+      "width": 26,
+      "height": 26,
+      "shape": "circle",
+      "caption": {
+        "text": "Battery empty",
+        "width": 80,
+        "height": 15
+      }
+    },
+    "parent": "ups",
+    "probability": 0.05
+  },
+  {
+    "node": {
+      "id": "switch",
+      "label": "",
+      "width": 26,
+      "height": 26,
+      "shape": "circle",
+      "caption": {
+        "text": "Switch stuck",
+        "width": 73,
+        "height": 15
+      }
+    },
+    "parent": "ups",
+    "probability": 0.02
+  },
+  {
+    "node": {
+      "id": "lamps",
+      "label": "All lamps fail",
+      "width": 92,
+      "height": 34
+    },
+    "parent": "dark",
+    "gate": "and"
+  },
+  {
+    "node": {
+      "id": "l1",
+      "label": "",
+      "width": 26,
+      "height": 26,
+      "shape": "circle",
+      "caption": {
+        "text": "Lamp 1",
+        "width": 40,
+        "height": 15
+      }
+    },
+    "parent": "lamps",
+    "probability": 0.1
+  },
+  {
+    "node": {
+      "id": "l2",
+      "label": "",
+      "width": 26,
+      "height": 26,
+      "shape": "circle",
+      "caption": {
+        "text": "Lamp 2",
+        "width": 43,
+        "height": 15
+      }
+    },
+    "parent": "lamps",
+    "probability": 0.1
+  },
+  {
+    "node": {
+      "id": "l3",
+      "label": "",
+      "width": 26,
+      "height": 26,
+      "shape": "circle",
+      "caption": {
+        "text": "Lamp 3",
+        "width": 43,
+        "height": 15
+      }
+    },
+    "parent": "lamps",
+    "probability": 0.1
+  },
+  {
+    "node": {
+      "id": "wire",
+      "label": "",
+      "width": 26,
+      "height": 26,
+      "shape": "circle",
+      "caption": {
+        "text": "Cable cut",
+        "width": 55,
+        "height": 15
+      }
+    },
+    "parent": "dark",
+    "probability": 0.001
+  }
+]

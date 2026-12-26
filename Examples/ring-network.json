@@ -1,0 +1,479 @@
+{
+  "graph": {
+    "name": "Joint papers",
+    "units": "pt",
+    "nodes": [
+      {
+        "id": "Ada",
+        "label": "",
+        "width": 56.0,
+        "height": 56.0,
+        "shape": "circle",
+        "caption": {
+          "text": "Ada",
+          "width": 23,
+          "height": 15
+        },
+        "color": {
+          "red": 0.2353,
+          "green": 0.5529,
+          "blue": 0.3529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Ben",
+        "label": "",
+        "width": 35.0,
+        "height": 35.0,
+        "shape": "circle",
+        "caption": {
+          "text": "Ben",
+          "width": 22,
+          "height": 15
+        },
+        "color": {
+          "red": 0.2353,
+          "green": 0.5529,
+          "blue": 0.3529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Cleo",
+        "label": "",
+        "width": 41.3,
+        "height": 41.3,
+        "shape": "circle",
+        "caption": {
+          "text": "Cleo",
+          "width": 26,
+          "height": 15
+        },
+        "color": {
+          "red": 0.2353,
+          "green": 0.5529,
+          "blue": 0.3529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Dario",
+        "label": "",
+        "width": 24.8,
+        "height": 24.8,
+        "shape": "circle",
+        "caption": {
+          "text": "Dario",
+          "width": 31,
+          "height": 15
+        },
+        "color": {
+          "red": 0.2353,
+          "green": 0.5529,
+          "blue": 0.3529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Emil",
+        "label": "",
+        "width": 30.9,
+        "height": 30.9,
+        "shape": "circle",
+        "caption": {
+          "text": "Emil",
+          "width": 24,
+          "height": 15
+        },
+        "color": {
+          "red": 0.2353,
+          "green": 0.5529,
+          "blue": 0.3529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Fee",
+        "label": "",
+        "width": 47.4,
+        "height": 47.4,
+        "shape": "circle",
+        "caption": {
+          "text": "Fee",
+          "width": 21,
+          "height": 15
+        },
+        "color": {
+          "red": 0.851,
+          "green": 0.5098,
+          "blue": 0.1686,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Gus",
+        "label": "",
+        "width": 28.6,
+        "height": 28.6,
+        "shape": "circle",
+        "caption": {
+          "text": "Gus",
+          "width": 23,
+          "height": 15
+        },
+        "color": {
+          "red": 0.851,
+          "green": 0.5098,
+          "blue": 0.1686,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Hana",
+        "label": "",
+        "width": 36.9,
+        "height": 36.9,
+        "shape": "circle",
+        "caption": {
+          "text": "Hana",
+          "width": 30,
+          "height": 15
+        },
+        "color": {
+          "red": 0.851,
+          "green": 0.5098,
+          "blue": 0.1686,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Ivo",
+        "label": "",
+        "width": 21.8,
+        "height": 21.8,
+        "shape": "circle",
+        "caption": {
+          "text": "Ivo",
+          "width": 17,
+          "height": 15
+        },
+        "color": {
+          "red": 0.851,
+          "green": 0.5098,
+          "blue": 0.1686,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Jule",
+        "label": "",
+        "width": 50.9,
+        "height": 50.9,
+        "shape": "circle",
+        "caption": {
+          "text": "Jule",
+          "width": 24,
+          "height": 15
+        },
+        "color": {
+          "red": 0.1843,
+          "green": 0.4353,
+          "blue": 0.7176,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Karim",
+        "label": "",
+        "width": 33.0,
+        "height": 33.0,
+        "shape": "circle",
+        "caption": {
+          "text": "Karim",
+          "width": 33,
+          "height": 15
+        },
+        "color": {
+          "red": 0.1843,
+          "green": 0.4353,
+          "blue": 0.7176,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Lia",
+        "label": "",
+        "width": 27.4,
+        "height": 27.4,
+        "shape": "circle",
+        "caption": {
+          "text": "Lia",
+          "width": 17,
+          "height": 15
+        },
+        "color": {
+          "red": 0.1843,
+          "green": 0.4353,
+          "blue": 0.7176,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Mats",
+        "label": "",
+        "width": 38.7,
+        "height": 38.7,
+        "shape": "circle",
+        "caption": {
+          "text": "Mats",
+          "width": 28,
+          "height": 15
+        },
+        "color": {
+          "red": 0.1843,
+          "green": 0.4353,
+          "blue": 0.7176,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Nele",
+        "label": "",
+        "width": 20.2,
+        "height": 20.2,
+        "shape": "circle",
+        "caption": {
+          "text": "Nele",
+          "width": 26,
+          "height": 15
+        },
+        "color": {
+          "red": 0.1843,
+          "green": 0.4353,
+          "blue": 0.7176,
+          "alpha": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "Ada-Ben",
+        "source": "Ada",
+        "target": "Ben",
+        "arrows": "none",
+        "line": {
+          "width": 4.5
+        }
+      },
+      {
+        "id": "Ada-Cleo",
+        "source": "Ada",
+        "target": "Cleo",
+        "arrows": "none",
+        "line": {
+          "width": 7.0
+        }
+      },
+      {
+        "id": "Ada-Emil",
+        "source": "Ada",
+        "target": "Emil",
+        "arrows": "none",
+        "line": {
+          "width": 2.5
+        }
+      },
+      {
+        "id": "Cleo-Dario",
+        "source": "Cleo",
+        "target": "Dario",
+        "arrows": "none",
+        "line": {
+          "width": 2.0
+        }
+      },
+      {
+        "id": "Ben-Emil",
+        "source": "Ben",
+        "target": "Emil",
+        "arrows": "none",
+        "line": {
+          "width": 1.5
+        }
+      },
+      {
+        "id": "Cleo-Ben",
+        "source": "Cleo",
+        "target": "Ben",
+        "arrows": "none",
+        "line": {
+          "width": 1.0
+        }
+      },
+      {
+        "id": "Ada-Fee",
+        "source": "Ada",
+        "target": "Fee",
+        "arrows": "none",
+        "line": {
+          "width": 5.5
+        }
+      },
+      {
+        "id": "Fee-Hana",
+        "source": "Fee",
+        "target": "Hana",
+        "arrows": "none",
+        "line": {
+          "width": 5.0
+        }
+      },
+      {
+        "id": "Fee-Gus",
+        "source": "Fee",
+        "target": "Gus",
+        "arrows": "none",
+        "line": {
+          "width": 3.0
+        }
+      },
+      {
+        "id": "Hana-Ivo",
+        "source": "Hana",
+        "target": "Ivo",
+        "arrows": "none",
+        "line": {
+          "width": 1.5
+        }
+      },
+      {
+        "id": "Gus-Hana",
+        "source": "Gus",
+        "target": "Hana",
+        "arrows": "none",
+        "line": {
+          "width": 1.0
+        }
+      },
+      {
+        "id": "Fee-Jule",
+        "source": "Fee",
+        "target": "Jule",
+        "arrows": "none",
+        "line": {
+          "width": 3.5
+        }
+      },
+      {
+        "id": "Jule-Mats",
+        "source": "Jule",
+        "target": "Mats",
+        "arrows": "none",
+        "line": {
+          "width": 6.0
+        }
+      },
+      {
+        "id": "Jule-Karim",
+        "source": "Jule",
+        "target": "Karim",
+        "arrows": "none",
+        "line": {
+          "width": 4.0
+        }
+      },
+      {
+        "id": "Karim-Lia",
+        "source": "Karim",
+        "target": "Lia",
+        "arrows": "none",
+        "line": {
+          "width": 2.0
+        }
+      },
+      {
+        "id": "Mats-Lia",
+        "source": "Mats",
+        "target": "Lia",
+        "arrows": "none",
+        "line": {
+          "width": 1.5
+        }
+      },
+      {
+        "id": "Jule-Nele",
+        "source": "Jule",
+        "target": "Nele",
+        "arrows": "none",
+        "line": {
+          "width": 1.0
+        }
+      },
+      {
+        "id": "Cleo-Mats",
+        "source": "Cleo",
+        "target": "Mats",
+        "arrows": "none",
+        "line": {
+          "width": 1.0
+        }
+      },
+      {
+        "id": "Ada-Dario",
+        "source": "Ada",
+        "target": "Dario",
+        "arrows": "none",
+        "line": {
+          "width": 1.5
+        }
+      }
+    ]
+  },
+  "rings": [
+    {
+      "id": "r1",
+      "label": {
+        "text": "more than 30 papers",
+        "width": 119,
+        "height": 15
+      },
+      "nodes": [
+        "Ada",
+        "Jule",
+        "Fee"
+      ]
+    },
+    {
+      "id": "r2",
+      "label": {
+        "text": "15 to 30",
+        "width": 45,
+        "height": 15
+      },
+      "nodes": [
+        "Cleo",
+        "Mats",
+        "Hana",
+        "Ben",
+        "Karim"
+      ]
+    },
+    {
+      "id": "r3",
+      "label": {
+        "text": "fewer than 15",
+        "width": 76,
+        "height": 15
+      },
+      "nodes": [
+        "Emil",
+        "Gus",
+        "Lia",
+        "Dario",
+        "Ivo",
+        "Nele"
+      ]
+    }
+  ]
+}

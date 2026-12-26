@@ -41,6 +41,12 @@ public enum GraphIssue: Error, Equatable, Sendable {
     case assistantWithReports(NodeID)
     /// The person is their own ancestor or partner, or is a child in two families.
     case invalidFamily(NodeID)
+    /// The edge joins two nodes in the same column of a two-column network.
+    case sameSide(EdgeID)
+    /// The probabilities after this chance don't add up to 1, or one of them is missing or lies outside of 0...1.
+    case invalidProbability(NodeID)
+    /// The node has a kind that doesn't fit its place, such as a result with branches or a gate without inputs.
+    case misplaced(NodeID)
     /// The node belongs to no lane.
     case noLane(NodeID)
 
@@ -99,4 +105,6 @@ public enum GraphFeature: String, Hashable, Sendable, Codable, CaseIterable {
     case measuredSizes
     /// Lines end at the outline of a node that isn't a plain box.
     case nodeShapes
+    /// Text beside or below the outline of a node.
+    case captions
 }

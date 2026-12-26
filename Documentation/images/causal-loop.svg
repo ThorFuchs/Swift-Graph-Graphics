@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="437.997" height="282.267" viewBox="-8 -8 437.997 282.267" role="img">
+<title>causal-loop</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="births-people"><title>+</title><path d="M378.997,260.258C337.056,264.71 302.73,236.947 298.357,194.627" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="people-births"><title>+</title><path d="M333.989,169.354C369.359,171.708 396.753,197.778 400.628,235.279" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="people-deaths"><title>+</title><path d="M283.248,163.639C248.992,133.562 245.992,86.899 274.971,53.526" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="deaths-people"><title>−</title><path d="M310.375,47.03C344.632,77.107 347.632,123.77 318.652,157.143" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="people-food"><title>−</title><path d="M285.337,185.639C251.965,208.36 202.805,208.883 168.235,187.795" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="food-health"><title>+</title><path d="M140.855,160.74C120.606,126.96 123.82,78.848 147.086,46.874" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="health-deaths"><title>−</title><path d="M179.572,17.873C208.358,1.484 247.906,2.567 276.258,19.919" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="fields-food"><title>+</title><path d="M47.905,239.353L124.863,187.752" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="births-people"><path d="M297.887,185.639L301.852,194.444L294.862,194.809Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="people-births"><path d="M401.098,244.267L397.133,235.462L404.123,235.096Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="people-deaths"><path d="M281.201,47.03L277.497,55.948L272.445,51.103Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="deaths-people"><path d="M312.422,163.639L316.126,154.721L321.178,159.566Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="people-food"><path d="M160.788,182.74L170.2,184.899L166.269,190.69Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="food-health"><path d="M152.741,39.873L149.809,49.074L144.364,44.675Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="health-deaths"><path d="M283.666,25.03L274.27,22.8L278.245,17.038Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="fields-food"><path d="M132.338,182.74L126.812,190.659L122.914,184.845Z" fill="#6c6c70"/></g>
+<g class="node" data-id="births"><title>Births</title><rect x="378.997" y="244.267" width="43" height="22" rx="6" fill="#ffffff" fill-opacity="0" stroke="#ffffff" stroke-opacity="0" stroke-width="1.25"/></g>
+<g class="node" data-id="people"><title>Population</title><rect x="262.989" y="163.639" width="71" height="22" rx="6" fill="#ffffff" fill-opacity="0" stroke="#ffffff" stroke-opacity="0" stroke-width="1.25"/></g>
+<g class="node" data-id="deaths"><title>Deaths</title><rect x="270.135" y="25.03" width="50" height="22" rx="6" fill="#ffffff" fill-opacity="0" stroke="#ffffff" stroke-opacity="0" stroke-width="1.25"/></g>
+<g class="node" data-id="food"><title>Food per head</title><rect x="102.243" y="160.74" width="93" height="22" rx="6" fill="#ffffff" fill-opacity="0" stroke="#ffffff" stroke-opacity="0" stroke-width="1.25"/></g>
+<g class="node" data-id="health"><title>Health</title><rect x="141.233" y="17.873" width="47" height="22" rx="6" fill="#ffffff" fill-opacity="0" stroke="#ffffff" stroke-opacity="0" stroke-width="1.25"/></g>
+<g class="node" data-id="fields"><title>Farmland</title><rect x="0" y="239.353" width="63" height="22" rx="6" fill="#ffffff" fill-opacity="0" stroke="#ffffff" stroke-opacity="0" stroke-width="1.25"/></g>
+<g class="node" data-id="R1"><title>R, growth</title><path d="M349.493,193.953C356.12,193.953 361.493,199.325 361.493,205.953C361.493,212.58 356.12,217.953 349.493,217.953C342.865,217.953 337.493,212.58 337.493,205.953C337.493,199.325 342.865,193.953 349.493,193.953Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="B1"><title>B, ageing</title><path d="M296.812,84.335C303.439,84.335 308.812,89.707 308.812,96.335C308.812,102.962 303.439,108.335 296.812,108.335C290.184,108.335 284.812,102.962 284.812,96.335C284.812,89.707 290.184,84.335 296.812,84.335Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="B2"><title>B, hunger</title><path d="M226.775,81.821C233.402,81.821 238.775,87.193 238.775,93.821C238.775,100.448 233.402,105.821 226.775,105.821C220.147,105.821 214.775,100.448 214.775,93.821C214.775,87.193 220.147,81.821 226.775,81.821Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="edge-label" data-id="births-people" x="301.462" y="204.367" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="people-births" x="391.839" y="234.814" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="people-deaths" x="272.234" y="63.167" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="deaths-people" x="321.389" y="155.902" text-anchor="middle" fill="#1c1c1e">−</text>
+<text class="edge-label" data-id="people-food" x="170.842" y="199.878" text-anchor="middle" fill="#1c1c1e">−</text>
+<text class="edge-label" data-id="food-health" x="149.384" y="59.69" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="edge-label" data-id="health-deaths" x="273.11" y="17.16" text-anchor="middle" fill="#1c1c1e">−</text>
+<text class="edge-label" data-id="fields-food" x="120.314" y="195.942" text-anchor="middle" fill="#1c1c1e">+</text>
+<text class="node-label" data-id="births" x="400.497" y="259.467" text-anchor="middle" fill="#1c1c1e">Births</text>
+<text class="node-label" data-id="people" x="298.489" y="178.839" text-anchor="middle" fill="#1c1c1e">Population</text>
+<text class="node-label" data-id="deaths" x="295.135" y="40.23" text-anchor="middle" fill="#1c1c1e">Deaths</text>
+<text class="node-label" data-id="food" x="148.743" y="175.94" text-anchor="middle" fill="#1c1c1e">Food per head</text>
+<text class="node-label" data-id="health" x="164.733" y="33.073" text-anchor="middle" fill="#1c1c1e">Health</text>
+<text class="node-label" data-id="fields" x="31.5" y="254.553" text-anchor="middle" fill="#1c1c1e">Farmland</text>
+<text class="node-label" data-id="R1" x="349.493" y="210.153" text-anchor="middle" fill="#1c1c1e">R</text>
+<text class="node-label" data-id="R1" x="349.493" y="232.653" text-anchor="middle" fill="#1c1c1e">growth</text>
+<text class="node-label" data-id="B1" x="296.812" y="100.535" text-anchor="middle" fill="#1c1c1e">B</text>
+<text class="node-label" data-id="B1" x="296.812" y="123.035" text-anchor="middle" fill="#1c1c1e">ageing</text>
+<text class="node-label" data-id="B2" x="226.775" y="98.021" text-anchor="middle" fill="#1c1c1e">B</text>
+<text class="node-label" data-id="B2" x="226.775" y="120.521" text-anchor="middle" fill="#1c1c1e">hunger</text>
+</g>
+</svg>

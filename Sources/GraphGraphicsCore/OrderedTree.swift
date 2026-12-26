@@ -38,6 +38,7 @@ struct OrderedTree {
                 throw GraphIssue.multipleParents(item.node.id)
             }
             if item.node.shape != .box { throw GraphIssue.unsupported(.nodeShapes, provider: "tree", element: .node(item.node.id)) }
+            if item.node.caption != nil { throw GraphIssue.unsupported(.captions, provider: "tree", element: .node(item.node.id)) }
             if item.parent == nil {
                 if let root { throw GraphIssue.multipleRoots(items[root].node.id, item.node.id) }
                 root = index

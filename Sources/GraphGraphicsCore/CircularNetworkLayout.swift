@@ -33,18 +33,8 @@ public struct CircularNetworkLayout: GraphLayoutProvider {
         try input.requireNetworkSize()
         /// Radius of the circle around a box, with half the gap.
         let reach = input.nodes.map { ($0.width * $0.width + $0.height * $0.height).squareRoot() / 2 + nodeGap / 2 }
-        func wedges(_ radius: Double) -> [Double] { reach.map { 2 * asin(min(1, $0 / radius)) } }
-        var radius = 0.0
-        if input.nodes.count > 1 {
-            var low = 0.0, high = max(reach.max() ?? 1, 1)
-            while wedges(high).reduce(0, +) > 2 * .pi { (low, high) = (high, high * 2) }
-            for _ in 0..<50 {
-                let middle = (low + high) / 2
-                if middle < reach.max() ?? 0 || wedges(middle).reduce(0, +) > 2 * .pi { low = middle } else { high = middle }
-            }
-            radius = high
-        }
-        let need = radius > 0 ? wedges(radius) : reach.map { _ in 1 }
+        let radius = Self.radius(for: reach)
+        let need = radius > 0 ? Self.wedges(reach, radius) : reach.map { _ in 1 }
         let total = need.reduce(0, +)
         // The first node is centered at the start angle.
         var angle = startAngle - (need.first ?? 0) / max(total, 1e-9) * .pi
@@ -55,6 +45,21 @@ public struct CircularNetworkLayout: GraphLayoutProvider {
             return GraphRect(center: .init(x: radius * cos(middle), y: radius * sin(middle)), width: node.width, height: node.height)
         }
         return try GraphScene(network: input, frames: frames, center: .init(x: 0, y: 0))
+    }
+
+    /// The angle that a circle of each size takes on a larger one.
+    static func wedges(_ reach: [Double], _ radius: Double) -> [Double] { reach.map { 2 * asin(min(1, $0 / radius)) } }
+
+    /// The smallest radius on which circles of these sizes stand side by side, 0 for a single one.
+    static func radius(for reach: [Double]) -> Double {
+        guard reach.count > 1 else { return 0 }
+        var low = 0.0, high = max(reach.max() ?? 1, 1)
+        while wedges(reach, high).reduce(0, +) > 2 * .pi { (low, high) = (high, high * 2) }
+        for _ in 0..<50 {
+            let middle = (low + high) / 2
+            if middle < reach.max() ?? 0 || wedges(reach, middle).reduce(0, +) > 2 * .pi { low = middle } else { high = middle }
+        }
+        return high
     }
 }
 

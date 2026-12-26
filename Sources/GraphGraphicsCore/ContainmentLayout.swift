@@ -60,8 +60,7 @@ public struct ContainmentLayout: GraphLayoutProvider {
             var origin = GraphPoint(x: frame.x, y: frame.y)
             if index > 0 {
                 guard !tree.children[index].isEmpty else {
-                    nodes.append(.init(try .init(id: node.id, label: node.label, width: node.width, height: node.height, ports: node.ports, group: group,
-                                                 symbol: node.symbol, detailLines: node.detailLines), origin: origin))
+                    nodes.append(.init(try node.placed(in: group), origin: origin))
                     continue
                 }
                 let title = GraphRect(x: frame.x + (frame.width - node.width) / 2, y: frame.y + padding, width: node.width, height: node.height)

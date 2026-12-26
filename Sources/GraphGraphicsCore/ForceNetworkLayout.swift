@@ -4,25 +4,171 @@
 ///
 /// Position, distance and direction on the page have no meaning of their own. The result has no
 /// randomness: equal input gives an equal drawing. Unconnected parts stand side by side.
+///
+/// Groups are hulls around their nodes. They pull their nodes together but may overlap, and a node of another group
+/// that ends up inside is reported. Use ``ClusteredNetworkLayout`` where groups must be apart.
+///
+/// Size and color carry values: see ``GraphValueScale``, ``MeasuredNode/color``, ``MeasuredNode/caption`` and ``GraphScene/withLegend(_:gap:)``.
 public struct ForceNetworkLayout: GraphLayoutProvider {
     /// Free space along an edge and between any two boxes.
     public let edgeLength, nodeGap: Double
+    /// Space between the nodes of a group and its hull.
+    public let hullPadding: Double
 
-    public init(edgeLength: Double = 48, nodeGap: Double = 16) {
+    public init(edgeLength: Double = 48, nodeGap: Double = 16, hullPadding: Double = 12) {
         self.edgeLength = edgeLength
         self.nodeGap = nodeGap
+        self.hullPadding = hullPadding
     }
 
     public var identity: GraphLayoutIdentity {
-        .init(name: "force-network", version: "1", options: "edgeLength=\(edgeLength);nodeGap=\(nodeGap)")
+        .init(name: "force-network", version: "2", options: "edgeLength=\(edgeLength);nodeGap=\(nodeGap);hullPadding=\(hullPadding)")
     }
 
-    public var capabilities: Set<GraphFeature> { [.measuredSizes, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .nodeShapes] }
+    public var capabilities: Set<GraphFeature> {
+        [.measuredSizes, .groups, .nestedGroups, .groupLabels, .edgeLabels, .parallelEdges, .selfLoops, .cycles, .nodeShapes, .captions]
+    }
 
     public func layout(_ input: MeasuredGraph) throws -> GraphScene {
+        guard [edgeLength, nodeGap, hullPadding].allSatisfy({ $0.isFinite && $0 >= 0 }), edgeLength > 0 else { throw GraphIssue.invalidGeometry }
         try requireCapabilities(for: input)
-        return try ClusteredNetworkLayout(edgeLength: edgeLength, nodeGap: nodeGap).layout(input)
+        guard !input.groups.isEmpty || input.nodes.contains(where: { $0.caption != nil }) else {
+            return try ClusteredNetworkLayout(edgeLength: edgeLength, nodeGap: nodeGap).layout(input)
+        }
+        try input.requireNetworkSize()
+        let indices = Dictionary(uniqueKeysWithValues: input.nodes.enumerated().map { ($1.id, $0) })
+        struct Pair: Hashable { let a, b: Int }
+        var labels: [Pair: Double] = [:], pairs: [Pair] = []
+        for edge in input.edges {
+            guard let a = edge.source.nodeID.flatMap({ indices[$0] }), let b = edge.target.nodeID.flatMap({ indices[$0] }), a != b else { continue }
+            let pair = Pair(a: min(a, b), b: max(a, b))
+            if labels[pair] == nil { pairs.append(pair) }
+            labels[pair] = max(labels[pair] ?? 0, edge.label.map { $0.width + 24 } ?? 0)
+        }
+        // Every node belongs to its outermost group here, so that nested groups stay together too.
+        let parents = Dictionary(uniqueKeysWithValues: input.groups.map { ($0.id, $0.parent) })
+        func outermost(_ group: GroupID) -> GroupID {
+            var result = group
+            while let next = parents[result] ?? nil { result = next }
+            return result
+        }
+        let numbers = Dictionary(uniqueKeysWithValues: input.groups.enumerated().map { ($1.id, $0) })
+        let groups = input.nodes.map { $0.group.flatMap { numbers[outermost($0)] } }
+        // A group whose nodes aren't connected is one part all the same.
+        var part = Array(input.nodes.indices)
+        func root(_ index: Int) -> Int {
+            var index = index
+            while part[index] != index { (part[index], index) = (part[part[index]], part[index]) }
+            return index
+        }
+        for pair in pairs { part[root(pair.a)] = root(pair.b) }
+        var first: [Int: Int] = [:]
+        for (index, group) in groups.enumerated() {
+            guard let group else { continue }
+            guard let start = first[group] else { first[group] = index; continue }
+            guard root(start) != root(index) else { continue }
+            part[root(start)] = root(index)
+            pairs.append(.init(a: start, b: index))
+        }
+        let prints = input.nodes.map(\.footprint)
+        let centers = StressPlacement(sizes: prints.map { ($0.width, $0.height) }, links: pairs.map { ($0.a, $0.b, labels[$0] ?? 0) },
+                                      linkGap: edgeLength, nodeGap: nodeGap, groups: groups).centers()
+        // The caption hangs below its node, so the node stands above the middle of both.
+        let frames = zip(input.nodes, zip(prints, centers)).map { node, place in
+            GraphRect(x: place.1.x - node.width / 2, y: place.1.y - place.0.height / 2, width: node.width, height: node.height)
+        }
+        return try GraphScene(network: input, frames: frames) { try hulls(input, $0, $1) }
     }
+
+    private func hulls(_ input: MeasuredGraph, _ nodes: [GraphScene.Node], _ edges: [GraphScene.Edge]) throws -> (groups: [GraphScene.Group], diagnostics: [GraphDiagnostic]) {
+        let parents = Dictionary(uniqueKeysWithValues: input.groups.map { ($0.id, $0.parent) }), frames = nodes.map(\.frame), captions = nodes.map { $0.caption?.frame }
+        func path(_ group: GroupID?) -> [GroupID] {
+            var result: [GroupID] = [], next = group
+            while let group = next { (next, _) = (parents[group] ?? nil, result.append(group)) }
+            return result
+        }
+        let paths = input.nodes.map { path($0.group) }
+        var result: [GraphScene.Group] = [], diagnostics: [GraphDiagnostic] = [], taken = frames + captions.compactMap(\.self) + edges.compactMap { $0.label?.frame }
+        let deepest = input.groups.map { path($0.id).count }.max() ?? 1
+        for group in input.groups {
+            let members = input.nodes.indices.filter { paths[$0].contains(group.id) }
+            guard !members.isEmpty else {
+                throw GraphIssue.unsupported(.groups, provider: identity.name + " without nodes", element: .group(group.id))
+            }
+            // An outer hull leaves room for the hulls inside.
+            let padding = hullPadding * (1 + 0.6 * Double(deepest - path(group.id).count))
+            let outline = GraphSection(hullAround: members.flatMap { [frames[$0], captions[$0]].compactMap(\.self) }, padding: padding), points = outline.flattened()
+            var frame = GraphRect(x: points[0].x, y: points[0].y, width: 0, height: 0)
+            for point in points { frame.formUnion(point) }
+            var label: GraphScene.Label?
+            if let text = group.label {
+                // Next to the highest, lowest and outermost points, where it covers the fewest boxes.
+                let top = points.min { $0.y < $1.y } ?? frame.center, bottom = points.max { $0.y < $1.y } ?? frame.center
+                let left = points.min { $0.x < $1.x } ?? frame.center, right = points.max { $0.x < $1.x } ?? frame.center
+                let places = [GraphPoint(x: top.x, y: top.y - text.height / 2 - 2), .init(x: bottom.x, y: bottom.y + text.height / 2 + 2),
+                              .init(x: right.x + text.width / 2 + 4, y: right.y), .init(x: left.x - text.width / 2 - 4, y: left.y)]
+                    .map { GraphRect(center: $0, width: text.width, height: text.height) }
+                let best = GraphScene.clearest(places, boxes: taken, edges: edges) ?? places[0]
+                taken.append(best)
+                label = .init(text.text, frame: best)
+            }
+            let hull = GraphScene.Group(id: group.id, parent: group.parent, frame: frame, label: label, outline: outline, color: group.color)
+            result.append(hull)
+            for index in input.nodes.indices where !paths[index].contains(group.id) && hull.contains(frames[index].center) {
+                diagnostics.append(.init(.approximated, element: .node(input.nodes[index].id), message: "Stands inside the hull of \(group.id), which it doesn't belong to"))
+            }
+        }
+        return (result, diagnostics)
+    }
+}
+
+extension MeasuredNode {
+    /// The space for the outline and a caption below it.
+    var footprint: (width: Double, height: Double) {
+        guard let caption else { return (width, height) }
+        return (max(width, caption.width), height + GraphScene.Node.captionGap + caption.height)
+    }
+}
+
+extension GraphSection {
+    /// The convex hull of boxes with a distance around it and round corners, as one closed path.
+    init(hullAround boxes: [GraphRect], padding: Double) {
+        let corners = boxes.flatMap { [GraphPoint(x: $0.x, y: $0.y), .init(x: $0.maxX, y: $0.y), .init(x: $0.maxX, y: $0.maxY), .init(x: $0.x, y: $0.maxY)] }
+            .sorted { ($0.x, $0.y) < ($1.x, $1.y) }
+        func turn(_ a: GraphPoint, _ b: GraphPoint, _ c: GraphPoint) -> Double { (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) }
+        // Andrew's monotone chain, clockwise on a page with y down.
+        func chain(_ points: [GraphPoint]) -> [GraphPoint] {
+            var result: [GraphPoint] = []
+            for point in points {
+                while result.count > 1, turn(result[result.count - 2], result[result.count - 1], point) <= 1e-9 { result.removeLast() }
+                result.append(point)
+            }
+            return result.dropLast()
+        }
+        let hull = chain(corners) + chain(corners.reversed()), count = hull.count
+        /// The direction out of the side that starts at a corner.
+        let normals = hull.indices.map { index in
+            let a = hull[index], b = hull[(index + 1) % count], length = max(a.distance(to: b), 1e-9)
+            return GraphPoint(x: (b.y - a.y) / length, y: (a.x - b.x) / length)
+        }
+        func out(_ corner: Int, _ normal: GraphPoint) -> GraphPoint { .init(x: hull[corner].x + normal.x * padding, y: hull[corner].y + normal.y * padding) }
+        var segments: [GraphSegment] = []
+        for index in hull.indices {
+            let next = (index + 1) % count, a = normals[index], b = normals[next]
+            segments.append(.line(to: out(next, a)))
+            guard padding > 0 else { continue }
+            // An arc around the corner. Its controls lie on the tangents.
+            let k = 4.0 / 3 * tangentOfQuarter(a, b) * padding, from = out(next, a), to = out(next, b)
+            segments.append(.cubic(.init(x: from.x - a.y * k, y: from.y + a.x * k), .init(x: to.x + b.y * k, y: to.y - b.x * k), to: to))
+        }
+        self.init(start: out(0, normals[0]), segments: segments)
+    }
+}
+
+/// The tangent of a quarter of the angle between two unit vectors, without trigonometry.
+private func tangentOfQuarter(_ a: GraphPoint, _ b: GraphPoint) -> Double {
+    let cosine = min(1, max(-1, a.x * b.x + a.y * b.y)), half = ((1 + cosine) / 2).squareRoot()
+    return ((1 - half) / (1 + half)).squareRoot()
 }
 
 /// A network with groups as boxes: every group is placed for itself, then groups and free nodes

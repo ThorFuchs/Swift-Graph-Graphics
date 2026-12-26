@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="365.25" height="384" viewBox="-8 -8 365.25 384" role="img">
+<title>fault-tree</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="gate/dark"><path d="M192.375,34L192.375,46" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/power"><path d="M192.375,71.5L192.375,92L63,92L63,108" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="gate/power"><path d="M63,142L63,154" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/grid"><path d="M63,184L63,200L25.5,200L25.5,216" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/ups"><path d="M63,184L63,200L100.5,200L100.5,216" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="gate/ups"><path d="M100.5,250L100.5,262" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/empty"><path d="M100.5,287.5L100.5,308L53.25,308L53.25,324" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/switch"><path d="M100.5,287.5L100.5,308L147.75,308L147.75,324" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/lamps"><path d="M192.375,71.5L192.375,92L230.25,92L230.25,108" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="gate/lamps"><path d="M230.25,142L230.25,154" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/l1"><path d="M230.25,184L230.25,200L170,200L170,216" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/l2"><path d="M230.25,184L230.25,216.022" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/l3"><path d="M230.25,184L230.25,200L290.5,200L290.5,216" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="parent/wire"><path d="M192.375,71.5L192.375,92L321.75,92L321.75,108" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="dark"><title>No light in the hall</title><rect x="131.375" y="0" width="122" height="34" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="gate/dark"><title>No light in the hall</title><path d="M177.375,76C177.375,66 182.375,56 192.375,46C202.375,56 207.375,66 207.375,76C197.375,70 187.375,70 177.375,76Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="power"><title>No power</title><rect x="25" y="108" width="76" height="34" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="gate/power"><title>No power</title><path d="M48,184L48,170.5C48,161.387 54.716,154 63,154C71.284,154 78,161.387 78,170.5L78,184L48,184Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="grid"><title>Grid fails</title><path d="M25.5,216C32.68,216 38.5,221.82 38.5,229C38.5,236.18 32.68,242 25.5,242C18.32,242 12.5,236.18 12.5,229C12.5,221.82 18.32,216 25.5,216Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="ups"><title>Backup</title><rect x="69" y="216" width="63" height="34" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="gate/ups"><title>Backup</title><path d="M85.5,292C85.5,282 90.5,272 100.5,262C110.5,272 115.5,282 115.5,292C105.5,286 95.5,286 85.5,292Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="empty"><title>Battery empty</title><path d="M53.25,324C60.43,324 66.25,329.82 66.25,337C66.25,344.18 60.43,350 53.25,350C46.07,350 40.25,344.18 40.25,337C40.25,329.82 46.07,324 53.25,324Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="switch"><title>Switch stuck</title><path d="M147.75,324C154.93,324 160.75,329.82 160.75,337C160.75,344.18 154.93,350 147.75,350C140.57,350 134.75,344.18 134.75,337C134.75,329.82 140.57,324 147.75,324Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="lamps"><title>All lamps fail</title><rect x="184.25" y="108" width="92" height="34" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="gate/lamps"><title>All lamps fail</title><path d="M215.25,184L215.25,170.5C215.25,161.387 221.966,154 230.25,154C238.534,154 245.25,161.387 245.25,170.5L245.25,184L215.25,184Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="l1"><title>Lamp 1</title><path d="M170,216C177.18,216 183,221.82 183,229C183,236.18 177.18,242 170,242C162.82,242 157,236.18 157,229C157,221.82 162.82,216 170,216Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="l2"><title>Lamp 2</title><path d="M229.5,216C236.68,216 242.5,221.82 242.5,229C242.5,236.18 236.68,242 229.5,242C222.32,242 216.5,236.18 216.5,229C216.5,221.82 222.32,216 229.5,216Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="l3"><title>Lamp 3</title><path d="M290.5,216C297.68,216 303.5,221.82 303.5,229C303.5,236.18 297.68,242 290.5,242C283.32,242 277.5,236.18 277.5,229C277.5,221.82 283.32,216 290.5,216Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="wire"><title>Cable cut</title><path d="M321.75,108C328.93,108 334.75,113.82 334.75,121C334.75,128.18 328.93,134 321.75,134C314.57,134 308.75,128.18 308.75,121C308.75,113.82 314.57,108 321.75,108Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<text class="node-label" data-id="dark" x="192.375" y="21.2" text-anchor="middle" fill="#1c1c1e">No light in the hall</text>
+<text class="node-label" data-id="power" x="63" y="129.2" text-anchor="middle" fill="#1c1c1e">No power</text>
+<text class="node-label" data-id="grid" x="25.5" y="256.7" text-anchor="middle" fill="#1c1c1e">Grid fails</text>
+<text class="node-label" data-id="ups" x="100.5" y="237.2" text-anchor="middle" fill="#1c1c1e">Backup</text>
+<text class="node-label" data-id="empty" x="53.25" y="364.7" text-anchor="middle" fill="#1c1c1e">Battery empty</text>
+<text class="node-label" data-id="switch" x="147.75" y="364.7" text-anchor="middle" fill="#1c1c1e">Switch stuck</text>
+<text class="node-label" data-id="lamps" x="230.25" y="129.2" text-anchor="middle" fill="#1c1c1e">All lamps fail</text>
+<text class="node-label" data-id="l1" x="170" y="256.7" text-anchor="middle" fill="#1c1c1e">Lamp 1</text>
+<text class="node-label" data-id="l2" x="229.5" y="256.7" text-anchor="middle" fill="#1c1c1e">Lamp 2</text>
+<text class="node-label" data-id="l3" x="290.5" y="256.7" text-anchor="middle" fill="#1c1c1e">Lamp 3</text>
+<text class="node-label" data-id="wire" x="321.75" y="148.7" text-anchor="middle" fill="#1c1c1e">Cable cut</text>
+</g>
+</svg>

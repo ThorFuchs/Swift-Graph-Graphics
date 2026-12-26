@@ -1,0 +1,912 @@
+{
+  "name": "Which part uses which",
+  "units": "pt",
+  "nodes": [
+    {
+      "id": "Cart",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Cart",
+        "width": 25,
+        "height": 15
+      },
+      "group": "Shop",
+      "color": {
+        "red": 0.1843,
+        "green": 0.4353,
+        "blue": 0.7176,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Product",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Product",
+        "width": 45,
+        "height": 15
+      },
+      "group": "Shop",
+      "color": {
+        "red": 0.1843,
+        "green": 0.4353,
+        "blue": 0.7176,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Search",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Search",
+        "width": 40,
+        "height": 15
+      },
+      "group": "Shop",
+      "color": {
+        "red": 0.1843,
+        "green": 0.4353,
+        "blue": 0.7176,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Price",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Price",
+        "width": 30,
+        "height": 15
+      },
+      "group": "Shop",
+      "color": {
+        "red": 0.1843,
+        "green": 0.4353,
+        "blue": 0.7176,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Voucher",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Voucher",
+        "width": 48,
+        "height": 15
+      },
+      "group": "Shop",
+      "color": {
+        "red": 0.1843,
+        "green": 0.4353,
+        "blue": 0.7176,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Invoice",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Invoice",
+        "width": 41,
+        "height": 15
+      },
+      "group": "Payment",
+      "color": {
+        "red": 0.851,
+        "green": 0.5098,
+        "blue": 0.1686,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Card",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Card",
+        "width": 28,
+        "height": 15
+      },
+      "group": "Payment",
+      "color": {
+        "red": 0.851,
+        "green": 0.5098,
+        "blue": 0.1686,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Refund",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Refund",
+        "width": 41,
+        "height": 15
+      },
+      "group": "Payment",
+      "color": {
+        "red": 0.851,
+        "green": 0.5098,
+        "blue": 0.1686,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Tax",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Tax",
+        "width": 21,
+        "height": 15
+      },
+      "group": "Payment",
+      "color": {
+        "red": 0.851,
+        "green": 0.5098,
+        "blue": 0.1686,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Stock",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Stock",
+        "width": 33,
+        "height": 15
+      },
+      "group": "Storage",
+      "color": {
+        "red": 0.2353,
+        "green": 0.5529,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Parcel",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Parcel",
+        "width": 36,
+        "height": 15
+      },
+      "group": "Storage",
+      "color": {
+        "red": 0.2353,
+        "green": 0.5529,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Label",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Label",
+        "width": 31,
+        "height": 15
+      },
+      "group": "Storage",
+      "color": {
+        "red": 0.2353,
+        "green": 0.5529,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Return",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Return",
+        "width": 38,
+        "height": 15
+      },
+      "group": "Storage",
+      "color": {
+        "red": 0.2353,
+        "green": 0.5529,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Customer",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Customer",
+        "width": 56,
+        "height": 15
+      },
+      "group": "People",
+      "color": {
+        "red": 0.5412,
+        "green": 0.3569,
+        "blue": 0.7098,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Login",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Login",
+        "width": 32,
+        "height": 15
+      },
+      "group": "People",
+      "color": {
+        "red": 0.5412,
+        "green": 0.3569,
+        "blue": 0.7098,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Address",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Address",
+        "width": 47,
+        "height": 15
+      },
+      "group": "People",
+      "color": {
+        "red": 0.5412,
+        "green": 0.3569,
+        "blue": 0.7098,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Newsletter",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Newsletter",
+        "width": 61,
+        "height": 15
+      },
+      "group": "People",
+      "color": {
+        "red": 0.5412,
+        "green": 0.3569,
+        "blue": 0.7098,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Database",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Database",
+        "width": 54,
+        "height": 15
+      },
+      "group": "Base",
+      "color": {
+        "red": 0.7216,
+        "green": 0.2784,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Queue",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Queue",
+        "width": 38,
+        "height": 15
+      },
+      "group": "Base",
+      "color": {
+        "red": 0.7216,
+        "green": 0.2784,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Log",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Log",
+        "width": 22,
+        "height": 15
+      },
+      "group": "Base",
+      "color": {
+        "red": 0.7216,
+        "green": 0.2784,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Settings",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Settings",
+        "width": 46,
+        "height": 15
+      },
+      "group": "Base",
+      "color": {
+        "red": 0.7216,
+        "green": 0.2784,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Clock",
+      "label": "",
+      "width": 10,
+      "height": 10,
+      "shape": "circle",
+      "caption": {
+        "text": "Clock",
+        "width": 33,
+        "height": 15
+      },
+      "group": "Base",
+      "color": {
+        "red": 0.7216,
+        "green": 0.2784,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "Shop",
+      "label": {
+        "text": "Shop",
+        "width": 30,
+        "height": 15
+      },
+      "color": {
+        "red": 0.1843,
+        "green": 0.4353,
+        "blue": 0.7176,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Payment",
+      "label": {
+        "text": "Payment",
+        "width": 50,
+        "height": 15
+      },
+      "color": {
+        "red": 0.851,
+        "green": 0.5098,
+        "blue": 0.1686,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Storage",
+      "label": {
+        "text": "Storage",
+        "width": 45,
+        "height": 15
+      },
+      "color": {
+        "red": 0.2353,
+        "green": 0.5529,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "People",
+      "label": {
+        "text": "People",
+        "width": 40,
+        "height": 15
+      },
+      "color": {
+        "red": 0.5412,
+        "green": 0.3569,
+        "blue": 0.7098,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "Base",
+      "label": {
+        "text": "Base",
+        "width": 28,
+        "height": 15
+      },
+      "color": {
+        "red": 0.7216,
+        "green": 0.2784,
+        "blue": 0.3529,
+        "alpha": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "r0",
+      "source": "Cart",
+      "target": "Product",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r1",
+      "source": "Cart",
+      "target": "Price",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r2",
+      "source": "Cart",
+      "target": "Customer",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r3",
+      "source": "Cart",
+      "target": "Voucher",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r4",
+      "source": "Cart",
+      "target": "Invoice",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r5",
+      "source": "Search",
+      "target": "Product",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r6",
+      "source": "Search",
+      "target": "Database",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r7",
+      "source": "Price",
+      "target": "Tax",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r8",
+      "source": "Price",
+      "target": "Database",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r9",
+      "source": "Product",
+      "target": "Stock",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r10",
+      "source": "Product",
+      "target": "Database",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r11",
+      "source": "Voucher",
+      "target": "Customer",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r12",
+      "source": "Voucher",
+      "target": "Clock",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r13",
+      "source": "Invoice",
+      "target": "Address",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r14",
+      "source": "Invoice",
+      "target": "Tax",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r15",
+      "source": "Invoice",
+      "target": "Database",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r16",
+      "source": "Invoice",
+      "target": "Queue",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r17",
+      "source": "Card",
+      "target": "Log",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r18",
+      "source": "Card",
+      "target": "Settings",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r19",
+      "source": "Card",
+      "target": "Customer",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r20",
+      "source": "Refund",
+      "target": "Card",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r21",
+      "source": "Refund",
+      "target": "Return",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r22",
+      "source": "Refund",
+      "target": "Log",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r23",
+      "source": "Stock",
+      "target": "Database",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r24",
+      "source": "Stock",
+      "target": "Log",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r25",
+      "source": "Parcel",
+      "target": "Address",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r26",
+      "source": "Parcel",
+      "target": "Label",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r27",
+      "source": "Parcel",
+      "target": "Queue",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r28",
+      "source": "Label",
+      "target": "Address",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r29",
+      "source": "Label",
+      "target": "Settings",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r30",
+      "source": "Return",
+      "target": "Stock",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r31",
+      "source": "Return",
+      "target": "Customer",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r32",
+      "source": "Customer",
+      "target": "Database",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r33",
+      "source": "Login",
+      "target": "Customer",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r34",
+      "source": "Login",
+      "target": "Log",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r35",
+      "source": "Login",
+      "target": "Clock",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r36",
+      "source": "Address",
+      "target": "Database",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r37",
+      "source": "Newsletter",
+      "target": "Customer",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r38",
+      "source": "Newsletter",
+      "target": "Queue",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r39",
+      "source": "Newsletter",
+      "target": "Settings",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r40",
+      "source": "Queue",
+      "target": "Log",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r41",
+      "source": "Cart",
+      "target": "Stock",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r42",
+      "source": "Search",
+      "target": "Settings",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r43",
+      "source": "Price",
+      "target": "Log",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r44",
+      "source": "Product",
+      "target": "Label",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    },
+    {
+      "id": "r45",
+      "source": "Invoice",
+      "target": "Parcel",
+      "arrows": "none",
+      "line": {
+        "width": 0.7
+      }
+    }
+  ]
+}

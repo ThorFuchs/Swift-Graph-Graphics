@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="549.96" height="558.3" viewBox="-12.25 -12.25 549.96 558.3" role="img">
+<title>valued-network</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="bio"><title>Biology</title><path d="M343.299,117.198L409.204,22.162C411.446,18.929 415.13,17 419.065,17L443.065,17C447.179,17 451.006,19.107 453.205,22.583L511.992,115.483C512.609,116.46 513.083,117.52 513.398,118.631L525.006,159.631C525.307,160.695 525.46,161.795 525.46,162.9L525.46,177.9C525.46,178.345 525.435,178.789 525.386,179.23L522.286,207.03C522.065,209.014 521.352,210.912 520.213,212.551L506.312,232.542C505.048,234.361 503.306,235.794 501.277,236.683L471.277,249.833C469.759,250.498 468.118,250.842 466.46,250.842L425.16,250.842C422.602,250.842 420.112,250.025 418.052,248.51L362.551,207.704C361.923,207.242 361.341,206.72 360.814,206.145L344.314,188.145C342.285,185.932 341.16,183.038 341.16,180.036L341.16,124.036C341.16,121.592 341.906,119.206 343.299,117.198Z" fill="#3c8d5a" fill-opacity="0.13" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="group" data-id="chem"><title>Chemistry</title><path d="M29,116.289L50.8,116.289C51.218,116.289 51.635,116.31 52.05,116.354L120.414,123.514C122.387,123.721 124.278,124.413 125.917,125.529L198.938,175.24C200.066,176.008 201.055,176.963 201.862,178.063L215.062,196.063C216.571,198.121 217.385,200.607 217.385,203.16L217.385,250.56C217.385,256.162 213.508,261.019 208.044,262.261L118.326,282.651C117.454,282.849 116.562,282.949 115.667,282.949L92.667,282.949C88.438,282.949 84.521,280.723 82.357,277.09L21.09,174.229C20.259,172.834 19.72,171.285 19.505,169.675L17.105,151.675C17.035,151.149 17,150.619 17,150.089L17,128.289C17,121.661 22.373,116.289 29,116.289Z" fill="#d9822b" fill-opacity="0.13" stroke="#d9822b" stroke-width="1.25"/></g>
+<g class="group" data-id="phys"><title>Physics</title><path d="M197.743,483.107L200.643,459.907C200.825,458.452 201.272,457.043 201.962,455.749L242.718,379.332C244.438,376.107 247.535,373.842 251.13,373.179L349.438,355.049C350.156,354.917 350.885,354.85 351.615,354.85L390.315,354.85C391.737,354.85 393.148,355.103 394.482,355.597L426.482,367.447C431.19,369.191 434.315,373.68 434.315,378.7L434.315,393.7C434.315,394.281 434.273,394.86 434.189,395.434L422.106,478.192C422.027,478.732 421.911,479.265 421.76,479.789L416.56,497.789C415.594,501.132 413.224,503.892 410.065,505.351L350.9,532.693C349.322,533.422 347.604,533.8 345.866,533.8L312.866,533.8C312.017,533.8 311.171,533.71 310.342,533.532L207.126,511.327C201.598,510.138 197.65,505.251 197.65,499.596L197.65,484.596C197.65,484.098 197.681,483.601 197.743,483.107Z" fill="#2f6fb7" fill-opacity="0.13" stroke="#2f6fb7" stroke-width="1.25"/></g>
+<g class="edge" data-id="Ada-Ben"><path d="M408.028,144.157L441.559,134.325" fill="none" stroke="#6c6c70" stroke-width="5.625"/></g>
+<g class="edge" data-id="Ada-Cleo"><path d="M400.73,172.062L431.377,203.423" fill="none" stroke="#6c6c70" stroke-width="8.75"/></g>
+<g class="edge" data-id="Ada-Emil"><path d="M394.786,127.575L423.546,75.947" fill="none" stroke="#6c6c70" stroke-width="3.125"/></g>
+<g class="edge" data-id="Cleo-Dario"><path d="M464.446,209.297L486.769,198.642" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="Ben-Emil"><path d="M451.747,113.194L436.896,76.757" fill="none" stroke="#6c6c70" stroke-width="1.875"/></g>
+<g class="edge" data-id="Cleo-Ben"><path d="M448.698,197.745L455.904,146.728" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="Ada-Fee"><path d="M354.943,161.87L203.875,218.536" fill="none" stroke="#6c6c70" stroke-width="6.875"/></g>
+<g class="edge" data-id="Fee-Hana"><path d="M162.351,213.152L119.215,182.57" fill="none" stroke="#6c6c70" stroke-width="6.25"/></g>
+<g class="edge" data-id="Fee-Gus"><path d="M158.254,230.423L118.305,236.499" fill="none" stroke="#6c6c70" stroke-width="3.75"/></g>
+<g class="edge" data-id="Hana-Ivo"><path d="M87.722,163.53L49.614,144.133" fill="none" stroke="#6c6c70" stroke-width="1.875"/></g>
+<g class="edge" data-id="Gus-Hana"><path d="M104.167,224.349L104.165,190.349" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="Fee-Jule"><path d="M192.764,247.811L266.859,387.931" fill="none" stroke="#6c6c70" stroke-width="4.375"/></g>
+<g class="edge" data-id="Jule-Mats"><path d="M303.371,403.962L352.25,391.118" fill="none" stroke="#6c6c70" stroke-width="7.5"/></g>
+<g class="edge" data-id="Jule-Karim"><path d="M292.751,431.686L320.292,473.519" fill="none" stroke="#6c6c70" stroke-width="5"/></g>
+<g class="edge" data-id="Karim-Lia"><path d="M344.863,481.637L383.664,467.46" fill="none" stroke="#6c6c70" stroke-width="2.5"/></g>
+<g class="edge" data-id="Mats-Lia"><path d="M377.094,404.554L392.192,449.764" fill="none" stroke="#6c6c70" stroke-width="1.875"/></g>
+<g class="edge" data-id="Jule-Nele"><path d="M261.538,429.17L229.483,464.058" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="Cleo-Mats"><path d="M437.407,237.055L378.839,368.525" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="Ada-Dario"><path d="M407.561,161.363L486.268,189.17" fill="none" stroke="#6c6c70" stroke-width="1.875"/></g>
+<g class="node" data-id="Ada"><title>Ada</title><path d="M381.16,124.036C396.624,124.036 409.16,136.572 409.16,152.036C409.16,167.5 396.624,180.036 381.16,180.036C365.696,180.036 353.16,167.5 353.16,152.036C353.16,136.572 365.696,124.036 381.16,124.036Z" fill="#3c8d5a" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="node" data-id="Ben"><title>Ben</title><path d="M458.351,111.9C468.016,111.9 475.851,119.735 475.851,129.4C475.851,139.065 468.016,146.9 458.351,146.9C448.687,146.9 440.851,139.065 440.851,129.4C440.851,119.735 448.687,111.9 458.351,111.9Z" fill="#3c8d5a" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="node" data-id="Cleo"><title>Cleo</title><path d="M445.81,197.542C457.215,197.542 466.46,206.787 466.46,218.192C466.46,229.597 457.215,238.842 445.81,238.842C434.405,238.842 425.16,229.597 425.16,218.192C425.16,206.787 434.405,197.542 445.81,197.542Z" fill="#3c8d5a" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="node" data-id="Dario"><title>Dario</title><path d="M497.96,180.9C504.808,180.9 510.36,186.452 510.36,193.3C510.36,200.149 504.808,205.7 497.96,205.7C491.112,205.7 485.56,200.149 485.56,193.3C485.56,186.452 491.112,180.9 497.96,180.9Z" fill="#3c8d5a" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="node" data-id="Emil"><title>Emil</title><path d="M431.065,47C439.598,47 446.515,53.917 446.515,62.45C446.515,70.983 439.598,77.9 431.065,77.9C422.532,77.9 415.615,70.983 415.615,62.45C415.615,53.917 422.532,47 431.065,47Z" fill="#3c8d5a" stroke="#3c8d5a" stroke-width="1.25"/></g>
+<g class="node" data-id="Fee"><title>Fee</title><path d="M181.685,203.16C194.774,203.16 205.385,213.77 205.385,226.86C205.385,239.949 194.774,250.56 181.685,250.56C168.596,250.56 157.985,239.949 157.985,226.86C157.985,213.77 168.596,203.16 181.685,203.16Z" fill="#d9822b" stroke="#d9822b" stroke-width="1.25"/></g>
+<g class="node" data-id="Gus"><title>Gus</title><path d="M104.167,224.349C112.065,224.349 118.467,230.751 118.467,238.649C118.467,246.547 112.065,252.949 104.167,252.949C96.269,252.949 89.867,246.547 89.867,238.649C89.867,230.751 96.269,224.349 104.167,224.349Z" fill="#d9822b" stroke="#d9822b" stroke-width="1.25"/></g>
+<g class="node" data-id="Hana"><title>Hana</title><path d="M104.164,153.449C114.354,153.449 122.614,161.709 122.614,171.899C122.614,182.089 114.354,190.349 104.164,190.349C93.975,190.349 85.714,182.089 85.714,171.899C85.714,161.709 93.975,153.449 104.164,153.449Z" fill="#d9822b" stroke="#d9822b" stroke-width="1.25"/></g>
+<g class="node" data-id="Ivo"><title>Ivo</title><path d="M39.9,128.289C45.92,128.289 50.8,133.169 50.8,139.189C50.8,145.209 45.92,150.089 39.9,150.089C33.88,150.089 29,145.209 29,139.189C29,133.169 33.88,128.289 39.9,128.289Z" fill="#d9822b" stroke="#d9822b" stroke-width="1.25"/></g>
+<g class="node" data-id="Jule"><title>Jule</title><path d="M278.756,384.98C292.812,384.98 304.206,396.374 304.206,410.43C304.206,424.485 292.812,435.88 278.756,435.88C264.701,435.88 253.306,424.485 253.306,410.43C253.306,396.374 264.701,384.98 278.756,384.98Z" fill="#2f6fb7" stroke="#2f6fb7" stroke-width="1.25"/></g>
+<g class="node" data-id="Karim"><title>Karim</title><path d="M329.366,470.8C338.478,470.8 345.866,478.187 345.866,487.3C345.866,496.413 338.478,503.8 329.366,503.8C320.253,503.8 312.866,496.413 312.866,487.3C312.866,478.187 320.253,470.8 329.366,470.8Z" fill="#2f6fb7" stroke="#2f6fb7" stroke-width="1.25"/></g>
+<g class="node" data-id="Lia"><title>Lia</title><path d="M396.531,449.058C404.098,449.058 410.231,455.192 410.231,462.758C410.231,470.325 404.098,476.458 396.531,476.458C388.965,476.458 382.831,470.325 382.831,462.758C382.831,455.192 388.965,449.058 396.531,449.058Z" fill="#2f6fb7" stroke="#2f6fb7" stroke-width="1.25"/></g>
+<g class="node" data-id="Mats"><title>Mats</title><path d="M370.965,366.85C381.651,366.85 390.315,375.514 390.315,386.2C390.315,396.887 381.651,405.55 370.965,405.55C360.278,405.55 351.615,396.887 351.615,386.2C351.615,375.514 360.278,366.85 370.965,366.85Z" fill="#2f6fb7" stroke="#2f6fb7" stroke-width="1.25"/></g>
+<g class="node" data-id="Nele"><title>Nele</title><path d="M222.65,461.396C228.228,461.396 232.75,465.918 232.75,471.496C232.75,477.074 228.228,481.596 222.65,481.596C217.072,481.596 212.55,477.074 212.55,471.496C212.55,465.918 217.072,461.396 222.65,461.396Z" fill="#2f6fb7" stroke="#2f6fb7" stroke-width="1.25"/></g>
+<text class="group-label" data-id="bio" x="419.065" y="11.7" text-anchor="middle" fill="#1c1c1e">Biology</text>
+<text class="group-label" data-id="chem" x="29" y="110.989" text-anchor="middle" fill="#1c1c1e">Chemistry</text>
+<text class="group-label" data-id="phys" x="351.615" y="349.55" text-anchor="middle" fill="#1c1c1e">Physics</text>
+<text class="node-label" data-id="Ada" x="381.16" y="194.736" text-anchor="middle" fill="#1c1c1e">Ada</text>
+<text class="node-label" data-id="Ben" x="490.851" y="133.6" text-anchor="middle" fill="#1c1c1e">Ben</text>
+<text class="node-label" data-id="Cleo" x="483.46" y="222.392" text-anchor="middle" fill="#1c1c1e">Cleo</text>
+<text class="node-label" data-id="Dario" x="497.96" y="174.6" text-anchor="middle" fill="#1c1c1e">Dario</text>
+<text class="node-label" data-id="Emil" x="431.065" y="40.7" text-anchor="middle" fill="#1c1c1e">Emil</text>
+<text class="node-label" data-id="Fee" x="181.685" y="196.86" text-anchor="middle" fill="#1c1c1e">Fee</text>
+<text class="node-label" data-id="Gus" x="104.167" y="267.649" text-anchor="middle" fill="#1c1c1e">Gus</text>
+<text class="node-label" data-id="Hana" x="104.164" y="147.149" text-anchor="middle" fill="#1c1c1e">Hana</text>
+<text class="node-label" data-id="Ivo" x="39.9" y="164.789" text-anchor="middle" fill="#1c1c1e">Ivo</text>
+<text class="node-label" data-id="Jule" x="278.756" y="450.58" text-anchor="middle" fill="#1c1c1e">Jule</text>
+<text class="node-label" data-id="Karim" x="329.366" y="518.5" text-anchor="middle" fill="#1c1c1e">Karim</text>
+<text class="node-label" data-id="Lia" x="396.531" y="491.158" text-anchor="middle" fill="#1c1c1e">Lia</text>
+<text class="node-label" data-id="Mats" x="408.315" y="390.4" text-anchor="middle" fill="#1c1c1e">Mats</text>
+<text class="node-label" data-id="Nele" x="222.65" y="496.296" text-anchor="middle" fill="#1c1c1e">Nele</text>
+</g>
+</svg>

@@ -1,0 +1,265 @@
+{
+  "graph": {
+    "name": "Who works on what",
+    "units": "pt",
+    "nodes": [
+      {
+        "id": "Mira",
+        "label": "Mira",
+        "width": 70,
+        "height": 29,
+        "color": {
+          "red": 0.8118,
+          "green": 0.8784,
+          "blue": 0.9529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Jonas",
+        "label": "Jonas",
+        "width": 70,
+        "height": 29,
+        "color": {
+          "red": 0.8118,
+          "green": 0.8784,
+          "blue": 0.9529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Lea",
+        "label": "Lea",
+        "width": 70,
+        "height": 29,
+        "color": {
+          "red": 0.8118,
+          "green": 0.8784,
+          "blue": 0.9529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Omar",
+        "label": "Omar",
+        "width": 70,
+        "height": 29,
+        "color": {
+          "red": 0.8118,
+          "green": 0.8784,
+          "blue": 0.9529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Pia",
+        "label": "Pia",
+        "width": 70,
+        "height": 29,
+        "color": {
+          "red": 0.8118,
+          "green": 0.8784,
+          "blue": 0.9529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Tom",
+        "label": "Tom",
+        "width": 70,
+        "height": 29,
+        "color": {
+          "red": 0.8118,
+          "green": 0.8784,
+          "blue": 0.9529,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Website",
+        "label": "Website",
+        "width": 80,
+        "height": 29,
+        "color": {
+          "red": 0.9725,
+          "green": 0.8745,
+          "blue": 0.7608,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Shop",
+        "label": "Shop",
+        "width": 80,
+        "height": 29,
+        "color": {
+          "red": 0.9725,
+          "green": 0.8745,
+          "blue": 0.7608,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "App",
+        "label": "App",
+        "width": 80,
+        "height": 29,
+        "color": {
+          "red": 0.9725,
+          "green": 0.8745,
+          "blue": 0.7608,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Data",
+        "label": "Data",
+        "width": 80,
+        "height": 29,
+        "color": {
+          "red": 0.9725,
+          "green": 0.8745,
+          "blue": 0.7608,
+          "alpha": 1
+        }
+      },
+      {
+        "id": "Print",
+        "label": "Print",
+        "width": 80,
+        "height": 29,
+        "color": {
+          "red": 0.9725,
+          "green": 0.8745,
+          "blue": 0.7608,
+          "alpha": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "Mira-Website",
+        "source": "Mira",
+        "target": "Website",
+        "arrows": "none",
+        "line": {
+          "width": 2.4
+        }
+      },
+      {
+        "id": "Mira-Shop",
+        "source": "Mira",
+        "target": "Shop",
+        "arrows": "none",
+        "line": {
+          "width": 6.0
+        }
+      },
+      {
+        "id": "Jonas-App",
+        "source": "Jonas",
+        "target": "App",
+        "arrows": "none",
+        "line": {
+          "width": 5.0
+        }
+      },
+      {
+        "id": "Jonas-Data",
+        "source": "Jonas",
+        "target": "Data",
+        "arrows": "none",
+        "line": {
+          "width": 2.0
+        }
+      },
+      {
+        "id": "Lea-Shop",
+        "source": "Lea",
+        "target": "Shop",
+        "arrows": "none",
+        "line": {
+          "width": 3.6
+        }
+      },
+      {
+        "id": "Lea-App",
+        "source": "Lea",
+        "target": "App",
+        "arrows": "none",
+        "line": {
+          "width": 1.6
+        }
+      },
+      {
+        "id": "Omar-Website",
+        "source": "Omar",
+        "target": "Website",
+        "arrows": "none",
+        "line": {
+          "width": 4.0
+        }
+      },
+      {
+        "id": "Pia-Data",
+        "source": "Pia",
+        "target": "Data",
+        "arrows": "none",
+        "line": {
+          "width": 4.8
+        }
+      },
+      {
+        "id": "Pia-Print",
+        "source": "Pia",
+        "target": "Print",
+        "arrows": "none",
+        "line": {
+          "width": 1.2
+        }
+      },
+      {
+        "id": "Tom-Print",
+        "source": "Tom",
+        "target": "Print",
+        "arrows": "none",
+        "line": {
+          "width": 2.8
+        }
+      },
+      {
+        "id": "Tom-Website",
+        "source": "Tom",
+        "target": "Website",
+        "arrows": "none",
+        "line": {
+          "width": 1.0
+        }
+      },
+      {
+        "id": "Tom-Shop",
+        "source": "Tom",
+        "target": "Shop",
+        "arrows": "none",
+        "line": {
+          "width": 1.8
+        }
+      }
+    ]
+  },
+  "left": [
+    "Mira",
+    "Jonas",
+    "Lea",
+    "Omar",
+    "Pia",
+    "Tom"
+  ],
+  "right": [
+    "Website",
+    "Shop",
+    "App",
+    "Data",
+    "Print"
+  ]
+}

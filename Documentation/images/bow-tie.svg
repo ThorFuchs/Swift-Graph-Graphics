@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="927" height="175.5" viewBox="-8 -8 927 175.5" role="img">
+<title>bow-tie</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="edge" data-id="hazard/event"><path d="M438,29L438,57" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="rust/coat"><path d="M104,55L129,55" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="coat/check"><path d="M203,55L228,55" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="check/event"><path d="M331,55C361.279,55 364.246,78.492 389.172,83.097" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="over/level"><path d="M104,100L119,100" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="level/valve"><path d="M213,100L241.5,100" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="valve/event"><path d="M317.5,100L386,100" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="crash/post"><path d="M104,145L233.5,145" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="post/event"><path d="M325.5,145L331,145C361.279,145 364.246,121.508 389.172,116.903" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="event/spark"><path d="M477.862,83.875C508.141,83.875 511.109,60.383 536.034,55.778" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="spark/foam"><path d="M655,55L670,55" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="foam/fire"><path d="M775,55L790,55" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="event/tray"><path d="M481,100L556.5,100" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="tray/soil"><path d="M634.5,100L790,100" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="event/alarm"><path d="M477.862,116.125C511.431,116.125 511.431,145 545,145L552,145" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="alarm/exit"><path d="M639,145L670.5,145" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="exit/hurt"><path d="M774.5,145L790,145" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="rust/coat"><path d="M138,55L129,58.5L129,51.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="coat/check"><path d="M237,55L228,58.5L228,51.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="check/event"><path d="M398.138,83.875L388.869,86.584L389.474,79.61Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="over/level"><path d="M128,100L119,103.5L119,96.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="level/valve"><path d="M250.5,100L241.5,103.5L241.5,96.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="valve/event"><path d="M395,100L386,103.5L386,96.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="crash/post"><path d="M242.5,145L233.5,148.5L233.5,141.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="post/event"><path d="M398.138,116.125L389.474,120.39L388.869,113.416Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="event/spark"><path d="M545,55L536.336,59.265L535.731,52.291Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="spark/foam"><path d="M679,55L670,58.5L670,51.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="foam/fire"><path d="M799,55L790,58.5L790,51.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="event/tray"><path d="M565.5,100L556.5,103.5L556.5,96.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="tray/soil"><path d="M799,100L790,103.5L790,96.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="event/alarm"><path d="M561,145L552,148.5L552,141.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="alarm/exit"><path d="M679.5,145L670.5,148.5L670.5,141.5Z" fill="#6c6c70"/></g>
+<g class="edge" data-id="exit/hurt"><path d="M799,145L790,148.5L790,141.5Z" fill="#6c6c70"/></g>
+<g class="node" data-id="hazard"><title>Petrol in a tank</title><rect x="385.5" y="0" width="105" height="29" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
+<g class="node" data-id="rust"><title>Rust</title><rect x="0" y="40.5" width="104" height="29" rx="6" fill="#f8dfc2" stroke="#f8dfc2" stroke-width="1.25"/></g>
+<g class="node" data-id="coat"><title>Coating</title><rect x="138" y="40.5" width="65" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="check"><title>Yearly check</title><rect x="237" y="40.5" width="94" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="over"><title>Overfilling</title><rect x="0" y="85.5" width="104" height="29" rx="6" fill="#f8dfc2" stroke="#f8dfc2" stroke-width="1.25"/></g>
+<g class="node" data-id="level"><title>Level alarm</title><rect x="128" y="85.5" width="85" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="valve"><title>Shut-off</title><rect x="250.5" y="85.5" width="67" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="crash"><title>Vehicle hits tank</title><rect x="0" y="130.5" width="104" height="29" rx="6" fill="#f8dfc2" stroke="#f8dfc2" stroke-width="1.25"/></g>
+<g class="node" data-id="post"><title>Steel posts</title><rect x="242.5" y="130.5" width="83" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="event"><title>Petrol&#10;leaks out</title><path d="M438,57C461.748,57 481,76.252 481,100C481,123.748 461.748,143 438,143C414.252,143 395,123.748 395,100C395,76.252 414.252,57 438,57Z" fill="#c6463c" stroke="#c6463c" stroke-width="1.25"/></g>
+<g class="node" data-id="spark"><title>No open flames</title><rect x="545" y="40.5" width="110" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="foam"><title>Foam system</title><rect x="679" y="40.5" width="96" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="fire"><title>Fire</title><rect x="799" y="40.5" width="112" height="29" rx="6" fill="#f6d3d3" stroke="#f6d3d3" stroke-width="1.25"/></g>
+<g class="node" data-id="tray"><title>Drip tray</title><rect x="565.5" y="85.5" width="69" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="soil"><title>Polluted soil</title><rect x="799" y="85.5" width="112" height="29" rx="6" fill="#f6d3d3" stroke="#f6d3d3" stroke-width="1.25"/></g>
+<g class="node" data-id="alarm"><title>Gas alarm</title><rect x="561" y="130.5" width="78" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="exit"><title>Escape route</title><rect x="679.5" y="130.5" width="95" height="29" rx="6" fill="#e8e3f3" stroke="#e8e3f3" stroke-width="1.25"/></g>
+<g class="node" data-id="hurt"><title>Injured people</title><rect x="799" y="130.5" width="112" height="29" rx="6" fill="#f6d3d3" stroke="#f6d3d3" stroke-width="1.25"/></g>
+<text class="node-label" data-id="hazard" x="438" y="18.7" text-anchor="middle" fill="#1c1c1e">Petrol in a tank</text>
+<text class="node-label" data-id="rust" x="52" y="59.2" text-anchor="middle" fill="#1c1c1e">Rust</text>
+<text class="node-label" data-id="coat" x="170.5" y="59.2" text-anchor="middle" fill="#1c1c1e">Coating</text>
+<text class="node-label" data-id="check" x="284" y="59.2" text-anchor="middle" fill="#1c1c1e">Yearly check</text>
+<text class="node-label" data-id="over" x="52" y="104.2" text-anchor="middle" fill="#1c1c1e">Overfilling</text>
+<text class="node-label" data-id="level" x="170.5" y="104.2" text-anchor="middle" fill="#1c1c1e">Level alarm</text>
+<text class="node-label" data-id="valve" x="284" y="104.2" text-anchor="middle" fill="#1c1c1e">Shut-off</text>
+<text class="node-label" data-id="crash" x="52" y="149.2" text-anchor="middle" fill="#1c1c1e">Vehicle hits tank</text>
+<text class="node-label" data-id="post" x="284" y="149.2" text-anchor="middle" fill="#1c1c1e">Steel posts</text>
+<text class="node-label" data-id="event" x="438" y="96.7" text-anchor="middle" fill="#ffffff">Petrol</text>
+<text class="node-label" data-id="event" x="438" y="111.7" text-anchor="middle" fill="#ffffff">leaks out</text>
+<text class="node-label" data-id="spark" x="600" y="59.2" text-anchor="middle" fill="#1c1c1e">No open flames</text>
+<text class="node-label" data-id="foam" x="727" y="59.2" text-anchor="middle" fill="#1c1c1e">Foam system</text>
+<text class="node-label" data-id="fire" x="855" y="59.2" text-anchor="middle" fill="#1c1c1e">Fire</text>
+<text class="node-label" data-id="tray" x="600" y="104.2" text-anchor="middle" fill="#1c1c1e">Drip tray</text>
+<text class="node-label" data-id="soil" x="855" y="104.2" text-anchor="middle" fill="#1c1c1e">Polluted soil</text>
+<text class="node-label" data-id="alarm" x="600" y="149.2" text-anchor="middle" fill="#1c1c1e">Gas alarm</text>
+<text class="node-label" data-id="exit" x="727" y="149.2" text-anchor="middle" fill="#1c1c1e">Escape route</text>
+<text class="node-label" data-id="hurt" x="855" y="149.2" text-anchor="middle" fill="#1c1c1e">Injured people</text>
+</g>
+</svg>

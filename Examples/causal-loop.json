@@ -1,0 +1,224 @@
+{
+  "nodes": [
+    {
+      "id": "births",
+      "label": "Births",
+      "width": 43,
+      "height": 22,
+      "color": {
+        "red": 1.0,
+        "green": 1.0,
+        "blue": 1.0,
+        "alpha": 0
+      }
+    },
+    {
+      "id": "people",
+      "label": "Population",
+      "width": 71,
+      "height": 22,
+      "color": {
+        "red": 1.0,
+        "green": 1.0,
+        "blue": 1.0,
+        "alpha": 0
+      }
+    },
+    {
+      "id": "deaths",
+      "label": "Deaths",
+      "width": 50,
+      "height": 22,
+      "color": {
+        "red": 1.0,
+        "green": 1.0,
+        "blue": 1.0,
+        "alpha": 0
+      }
+    },
+    {
+      "id": "food",
+      "label": "Food per head",
+      "width": 93,
+      "height": 22,
+      "color": {
+        "red": 1.0,
+        "green": 1.0,
+        "blue": 1.0,
+        "alpha": 0
+      }
+    },
+    {
+      "id": "health",
+      "label": "Health",
+      "width": 47,
+      "height": 22,
+      "color": {
+        "red": 1.0,
+        "green": 1.0,
+        "blue": 1.0,
+        "alpha": 0
+      }
+    },
+    {
+      "id": "fields",
+      "label": "Farmland",
+      "width": 63,
+      "height": 22,
+      "color": {
+        "red": 1.0,
+        "green": 1.0,
+        "blue": 1.0,
+        "alpha": 0
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "births-people",
+      "source": "births",
+      "target": "people",
+      "polarity": "same",
+      "sign": {
+        "text": "+",
+        "width": 9,
+        "height": 15
+      }
+    },
+    {
+      "id": "people-births",
+      "source": "people",
+      "target": "births",
+      "polarity": "same",
+      "sign": {
+        "text": "+",
+        "width": 9,
+        "height": 15
+      }
+    },
+    {
+      "id": "people-deaths",
+      "source": "people",
+      "target": "deaths",
+      "polarity": "same",
+      "sign": {
+        "text": "+",
+        "width": 9,
+        "height": 15
+      }
+    },
+    {
+      "id": "deaths-people",
+      "source": "deaths",
+      "target": "people",
+      "polarity": "opposite",
+      "sign": {
+        "text": "−",
+        "width": 9,
+        "height": 15
+      }
+    },
+    {
+      "id": "people-food",
+      "source": "people",
+      "target": "food",
+      "polarity": "opposite",
+      "sign": {
+        "text": "−",
+        "width": 9,
+        "height": 15
+      }
+    },
+    {
+      "id": "food-health",
+      "source": "food",
+      "target": "health",
+      "polarity": "same",
+      "sign": {
+        "text": "+",
+        "width": 9,
+        "height": 15
+      }
+    },
+    {
+      "id": "health-deaths",
+      "source": "health",
+      "target": "deaths",
+      "polarity": "opposite",
+      "sign": {
+        "text": "−",
+        "width": 9,
+        "height": 15
+      }
+    },
+    {
+      "id": "fields-food",
+      "source": "fields",
+      "target": "food",
+      "polarity": "same",
+      "sign": {
+        "text": "+",
+        "width": 9,
+        "height": 15
+      }
+    }
+  ],
+  "loops": [
+    {
+      "mark": {
+        "id": "R1",
+        "label": "R",
+        "width": 24,
+        "height": 24,
+        "shape": "circle",
+        "caption": {
+          "text": "growth",
+          "width": 40,
+          "height": 15
+        }
+      },
+      "nodes": [
+        "births",
+        "people"
+      ]
+    },
+    {
+      "mark": {
+        "id": "B1",
+        "label": "B",
+        "width": 24,
+        "height": 24,
+        "shape": "circle",
+        "caption": {
+          "text": "ageing",
+          "width": 39,
+          "height": 15
+        }
+      },
+      "nodes": [
+        "people",
+        "deaths"
+      ]
+    },
+    {
+      "mark": {
+        "id": "B2",
+        "label": "B",
+        "width": 24,
+        "height": 24,
+        "shape": "circle",
+        "caption": {
+          "text": "hunger",
+          "width": 41,
+          "height": 15
+        }
+      },
+      "nodes": [
+        "people",
+        "food",
+        "health",
+        "deaths"
+      ]
+    }
+  ]
+}

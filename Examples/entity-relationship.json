@@ -1,0 +1,259 @@
+{
+  "tables": [
+    {
+      "id": "customer",
+      "title": {
+        "text": "Customer",
+        "width": 56,
+        "height": 15
+      },
+      "rows": [
+        {
+          "id": "customer.id",
+          "label": "id: integer PK",
+          "width": 94,
+          "height": 22
+        },
+        {
+          "id": "customer.name",
+          "label": "name: text",
+          "width": 78,
+          "height": 22
+        },
+        {
+          "id": "customer.email",
+          "label": "email: text",
+          "width": 77,
+          "height": 22
+        },
+        {
+          "id": "customer.referred_by",
+          "label": "referred_by: integer FK",
+          "width": 149,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "title": {
+        "text": "Order",
+        "width": 33,
+        "height": 15
+      },
+      "rows": [
+        {
+          "id": "order.id",
+          "label": "id: integer PK",
+          "width": 94,
+          "height": 22
+        },
+        {
+          "id": "order.customer_id",
+          "label": "customer_id: integer FK",
+          "width": 153,
+          "height": 22
+        },
+        {
+          "id": "order.placed_at",
+          "label": "placed_at: date",
+          "width": 105,
+          "height": 22
+        },
+        {
+          "id": "order.status",
+          "label": "status: text",
+          "width": 81,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "id": "item",
+      "title": {
+        "text": "Order item",
+        "width": 60,
+        "height": 15
+      },
+      "rows": [
+        {
+          "id": "item.order_id",
+          "label": "order_id: integer FK",
+          "width": 130,
+          "height": 22
+        },
+        {
+          "id": "item.product_id",
+          "label": "product_id: integer FK",
+          "width": 144,
+          "height": 22
+        },
+        {
+          "id": "item.amount",
+          "label": "amount: integer",
+          "width": 108,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": {
+        "text": "Product",
+        "width": 45,
+        "height": 15
+      },
+      "rows": [
+        {
+          "id": "product.id",
+          "label": "id: integer PK",
+          "width": 94,
+          "height": 22
+        },
+        {
+          "id": "product.name",
+          "label": "name: text",
+          "width": 78,
+          "height": 22
+        },
+        {
+          "id": "product.price",
+          "label": "price: decimal",
+          "width": 98,
+          "height": 22
+        },
+        {
+          "id": "product.category_id",
+          "label": "category_id: integer FK",
+          "width": 149,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "id": "category",
+      "title": {
+        "text": "Category",
+        "width": 53,
+        "height": 15
+      },
+      "rows": [
+        {
+          "id": "category.id",
+          "label": "id: integer PK",
+          "width": 94,
+          "height": 22
+        },
+        {
+          "id": "category.name",
+          "label": "name: text",
+          "width": 78,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "id": "invoice",
+      "title": {
+        "text": "Invoice",
+        "width": 41,
+        "height": 15
+      },
+      "rows": [
+        {
+          "id": "invoice.id",
+          "label": "id: integer PK",
+          "width": 94,
+          "height": 22
+        },
+        {
+          "id": "invoice.order_id",
+          "label": "order_id: integer FK",
+          "width": 130,
+          "height": 22
+        },
+        {
+          "id": "invoice.due",
+          "label": "due: date",
+          "width": 72,
+          "height": 22
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "customer.id-order.customer_id",
+      "source": "customer.id",
+      "target": "order.customer_id",
+      "arrows": "none",
+      "label": {
+        "text": "places",
+        "width": 38,
+        "height": 15
+      },
+      "sourceEnd": "one",
+      "targetEnd": "zeroOrMany"
+    },
+    {
+      "id": "order.id-item.order_id",
+      "source": "order.id",
+      "target": "item.order_id",
+      "arrows": "none",
+      "label": {
+        "text": "contains",
+        "width": 49,
+        "height": 15
+      },
+      "sourceEnd": "one",
+      "targetEnd": "oneOrMany"
+    },
+    {
+      "id": "product.id-item.product_id",
+      "source": "product.id",
+      "target": "item.product_id",
+      "arrows": "none",
+      "label": {
+        "text": "sold as",
+        "width": 41,
+        "height": 15
+      },
+      "sourceEnd": "one",
+      "targetEnd": "zeroOrMany"
+    },
+    {
+      "id": "category.id-product.category_id",
+      "source": "category.id",
+      "target": "product.category_id",
+      "arrows": "none",
+      "sourceEnd": "one",
+      "targetEnd": "zeroOrMany"
+    },
+    {
+      "id": "order.id-invoice.order_id",
+      "source": "order.id",
+      "target": "invoice.order_id",
+      "arrows": "none",
+      "label": {
+        "text": "billed by",
+        "width": 48,
+        "height": 15
+      },
+      "sourceEnd": "one",
+      "targetEnd": "zeroOrOne"
+    },
+    {
+      "id": "customer.referred_by-customer.id",
+      "source": "customer.referred_by",
+      "target": "customer.id",
+      "arrows": "none",
+      "label": {
+        "text": "referred by",
+        "width": 64,
+        "height": 15
+      },
+      "sourceEnd": "zeroOrMany",
+      "targetEnd": "zeroOrOne"
+    }
+  ]
+}

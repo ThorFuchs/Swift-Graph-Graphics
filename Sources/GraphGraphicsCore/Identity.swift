@@ -36,12 +36,15 @@ public enum GraphElementID: Hashable, Sendable, CustomStringConvertible {
     case node(NodeID)
     case edge(EdgeID)
     case group(GroupID)
+    /// An entry of the legend, by its position. It is drawn but can't be selected.
+    case legend(Int)
 
     public var description: String {
         switch self {
         case .node(let id): "node \(id)"
         case .edge(let id): "edge \(id)"
         case .group(let id): "group \(id)"
+        case .legend(let index): "legend \(index)"
         }
     }
 }

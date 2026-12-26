@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="305.333" viewBox="-8 -8 772 305.333" role="img">
+<title>entity-relationship</title>
+<g font-family="system-ui, sans-serif" font-size="12" stroke-linejoin="round">
+<g class="group" data-id="customer"><title>Customer</title><rect x="98" y="23.333" width="161" height="119" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="order"><title>Order</title><rect x="347" y="23.333" width="165" height="119" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="item"><title>Order item</title><rect x="600" y="125" width="156" height="97" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="product"><title>Product</title><rect x="347" y="170.333" width="165" height="119" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="category"><title>Category</title><rect x="98" y="192.333" width="161" height="75" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="group" data-id="invoice"><title>Invoice</title><rect x="600" y="0" width="156" height="97" rx="6" fill="#6c6c70" fill-opacity="0.08" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.id-order.customer_id"><title>places</title><path d="M259,59.333C303,59.333 303,81.333 347,81.333" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.id-order.customer_id"><title>places</title><path d="M264.157,54.495L263.838,64.49" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.id-order.customer_id"><title>places</title><path d="M268.155,54.622L267.836,64.617" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.id-order.customer_id"><title>places</title><path d="M337.005,81.015L346.841,86.331" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.id-order.customer_id"><title>places</title><path d="M337.005,81.015L347.159,76.336" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.id-order.customer_id"><title>places</title><path d="M330.009,80.792C330.07,78.86 331.686,77.344 333.618,77.405C335.55,77.467 337.067,79.083 337.005,81.015C336.944,82.947 335.327,84.463 333.395,84.402C331.463,84.34 329.947,82.724 330.009,80.792" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-item.order_id"><title>contains</title><path d="M512,59.333C556,59.333 556,161 600,161" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-item.order_id"><title>contains</title><path d="M517.675,55.115L516.218,65.008" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-item.order_id"><title>contains</title><path d="M521.632,55.697L520.176,65.591" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-item.order_id"><title>contains</title><path d="M590.107,159.544L599.272,165.947" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-item.order_id"><title>contains</title><path d="M590.107,159.544L600.728,156.053" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-item.order_id"><title>contains</title><path d="M586.41,164.053L587.867,154.16" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="product.id-item.product_id"><title>sold as</title><path d="M512,206.333C556,206.333 556,183 600,183" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="product.id-item.product_id"><title>sold as</title><path d="M516.828,201.167L517.166,211.162" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="product.id-item.product_id"><title>sold as</title><path d="M520.826,201.032L521.164,211.027" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="product.id-item.product_id"><title>sold as</title><path d="M590.006,183.338L600.169,187.997" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="product.id-item.product_id"><title>sold as</title><path d="M590.006,183.338L599.831,178.003" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="product.id-item.product_id"><title>sold as</title><path d="M583.01,183.574C582.944,181.642 584.458,180.023 586.39,179.958C588.321,179.893 589.94,181.406 590.006,183.338C590.071,185.27 588.558,186.889 586.626,186.954C584.694,187.019 583.075,185.506 583.01,183.574" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="category.id-product.category_id"><path d="M259,228.333C303,228.333 303,272.333 347,272.333" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="category.id-product.category_id"><path d="M264.308,223.661L263.672,233.641" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="category.id-product.category_id"><path d="M268.3,223.916L267.664,233.895" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="category.id-product.category_id"><path d="M337.02,271.698L346.682,277.323" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="category.id-product.category_id"><path d="M337.02,271.698L347.318,267.343" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="category.id-product.category_id"><path d="M330.034,271.252C330.157,269.323 331.821,267.859 333.75,267.982C335.679,268.105 337.143,269.768 337.02,271.698C336.897,273.627 335.234,275.091 333.305,274.968C331.376,274.845 329.911,273.182 330.034,271.252" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-invoice.order_id"><title>billed by</title><path d="M512,59.333C556,59.333 556,58 600,58" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-invoice.order_id"><title>billed by</title><path d="M516.99,54.324L517.01,64.324" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-invoice.order_id"><title>billed by</title><path d="M520.99,54.316L521.01,64.316" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-invoice.order_id"><title>billed by</title><path d="M595.01,63.01L594.99,53.01" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="order.id-invoice.order_id"><title>billed by</title><path d="M585,58.029C584.996,56.096 586.56,54.526 588.493,54.522C590.426,54.518 591.996,56.082 592,58.015C592.004,59.948 590.44,61.518 588.507,61.522C586.574,61.526 585.004,59.962 585,58.029" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.referred_by-customer.id"><title>referred by</title><path d="M98,125.333C58,125.333 58,59.333 98,59.333" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.referred_by-customer.id"><title>referred by</title><path d="M88.055,124.285L97.476,130.306" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.referred_by-customer.id"><title>referred by</title><path d="M88.055,124.285L98.524,120.361" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.referred_by-customer.id"><title>referred by</title><path d="M81.094,123.551C81.296,121.629 83.019,120.235 84.941,120.437C86.864,120.64 88.258,122.363 88.055,124.285C87.852,126.207 86.13,127.601 84.207,127.399C82.285,127.196 80.891,125.473 81.094,123.551" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.referred_by-customer.id"><title>referred by</title><path d="M93.552,64.83L92.503,54.885" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="customer.referred_by-customer.id"><title>referred by</title><path d="M83.083,60.906C82.88,58.984 84.274,57.261 86.196,57.058C88.119,56.856 89.841,58.25 90.044,60.172C90.247,62.094 88.853,63.817 86.93,64.02C85.008,64.222 83.285,62.828 83.083,60.906" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="node" data-id="customer.id"><title>id: integer PK</title><rect x="104" y="48.333" width="149" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="customer.name"><title>name: text</title><rect x="104" y="70.333" width="149" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="customer.email"><title>email: text</title><rect x="104" y="92.333" width="149" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="customer.referred_by"><title>referred_by: integer FK</title><rect x="104" y="114.333" width="149" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="order.id"><title>id: integer PK</title><rect x="353" y="48.333" width="153" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="order.customer_id"><title>customer_id: integer FK</title><rect x="353" y="70.333" width="153" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="order.placed_at"><title>placed_at: date</title><rect x="353" y="92.333" width="153" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="order.status"><title>status: text</title><rect x="353" y="114.333" width="153" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="item.order_id"><title>order_id: integer FK</title><rect x="606" y="150" width="144" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="item.product_id"><title>product_id: integer FK</title><rect x="606" y="172" width="144" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="item.amount"><title>amount: integer</title><rect x="606" y="194" width="144" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="product.id"><title>id: integer PK</title><rect x="353" y="195.333" width="153" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="product.name"><title>name: text</title><rect x="353" y="217.333" width="153" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="product.price"><title>price: decimal</title><rect x="353" y="239.333" width="153" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="product.category_id"><title>category_id: integer FK</title><rect x="353" y="261.333" width="153" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="category.id"><title>id: integer PK</title><rect x="104" y="217.333" width="149" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="category.name"><title>name: text</title><rect x="104" y="239.333" width="149" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="invoice.id"><title>id: integer PK</title><rect x="606" y="25" width="144" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="invoice.order_id"><title>order_id: integer FK</title><rect x="606" y="47" width="144" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<g class="node" data-id="invoice.due"><title>due: date</title><rect x="606" y="69" width="144" height="22" rx="6" fill="#0a5cc2" fill-opacity="0.12"/></g>
+<text class="group-label" data-id="customer" x="178.5" y="41.033" text-anchor="middle" fill="#1c1c1e">Customer</text>
+<text class="group-label" data-id="order" x="429.5" y="41.033" text-anchor="middle" fill="#1c1c1e">Order</text>
+<text class="group-label" data-id="item" x="678" y="142.7" text-anchor="middle" fill="#1c1c1e">Order item</text>
+<text class="group-label" data-id="product" x="429.5" y="188.033" text-anchor="middle" fill="#1c1c1e">Product</text>
+<text class="group-label" data-id="category" x="178.5" y="210.033" text-anchor="middle" fill="#1c1c1e">Category</text>
+<text class="group-label" data-id="invoice" x="678" y="17.7" text-anchor="middle" fill="#1c1c1e">Invoice</text>
+<text class="edge-label" data-id="customer.id-order.customer_id" x="294.427" y="91.709" text-anchor="middle" fill="#1c1c1e">places</text>
+<text class="edge-label" data-id="order.id-item.order_id" x="587.444" y="112.791" text-anchor="middle" fill="#1c1c1e">contains</text>
+<text class="edge-label" data-id="product.id-item.product_id" x="565.461" y="216.737" text-anchor="middle" fill="#1c1c1e">sold as</text>
+<text class="edge-label" data-id="order.id-invoice.order_id" x="555.63" y="50.65" text-anchor="middle" fill="#1c1c1e">billed by</text>
+<text class="edge-label" data-id="customer.referred_by-customer.id" x="32" y="96.533" text-anchor="middle" fill="#1c1c1e">referred by</text>
+<text class="node-label" data-id="customer.id" x="112" y="63.533" text-anchor="start" fill="#1c1c1e">id: integer PK</text>
+<text class="node-label" data-id="customer.name" x="112" y="85.533" text-anchor="start" fill="#1c1c1e">name: text</text>
+<text class="node-label" data-id="customer.email" x="112" y="107.533" text-anchor="start" fill="#1c1c1e">email: text</text>
+<text class="node-label" data-id="customer.referred_by" x="112" y="129.533" text-anchor="start" fill="#1c1c1e">referred_by: integer FK</text>
+<text class="node-label" data-id="order.id" x="361" y="63.533" text-anchor="start" fill="#1c1c1e">id: integer PK</text>
+<text class="node-label" data-id="order.customer_id" x="361" y="85.533" text-anchor="start" fill="#1c1c1e">customer_id: integer FK</text>
+<text class="node-label" data-id="order.placed_at" x="361" y="107.533" text-anchor="start" fill="#1c1c1e">placed_at: date</text>
+<text class="node-label" data-id="order.status" x="361" y="129.533" text-anchor="start" fill="#1c1c1e">status: text</text>
+<text class="node-label" data-id="item.order_id" x="614" y="165.2" text-anchor="start" fill="#1c1c1e">order_id: integer FK</text>
+<text class="node-label" data-id="item.product_id" x="614" y="187.2" text-anchor="start" fill="#1c1c1e">product_id: integer FK</text>
+<text class="node-label" data-id="item.amount" x="614" y="209.2" text-anchor="start" fill="#1c1c1e">amount: integer</text>
+<text class="node-label" data-id="product.id" x="361" y="210.533" text-anchor="start" fill="#1c1c1e">id: integer PK</text>
+<text class="node-label" data-id="product.name" x="361" y="232.533" text-anchor="start" fill="#1c1c1e">name: text</text>
+<text class="node-label" data-id="product.price" x="361" y="254.533" text-anchor="start" fill="#1c1c1e">price: decimal</text>
+<text class="node-label" data-id="product.category_id" x="361" y="276.533" text-anchor="start" fill="#1c1c1e">category_id: integer FK</text>
+<text class="node-label" data-id="category.id" x="112" y="232.533" text-anchor="start" fill="#1c1c1e">id: integer PK</text>
+<text class="node-label" data-id="category.name" x="112" y="254.533" text-anchor="start" fill="#1c1c1e">name: text</text>
+<text class="node-label" data-id="invoice.id" x="614" y="40.2" text-anchor="start" fill="#1c1c1e">id: integer PK</text>
+<text class="node-label" data-id="invoice.order_id" x="614" y="62.2" text-anchor="start" fill="#1c1c1e">order_id: integer FK</text>
+<text class="node-label" data-id="invoice.due" x="614" y="84.2" text-anchor="start" fill="#1c1c1e">due: date</text>
+</g>
+</svg>

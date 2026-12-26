@@ -1,6 +1,6 @@
 # Supported profiles
 
-Twenty-three profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
+Thirty-five profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
 
 | Profile | Input and its checks | Placement | Routing | Example |
 | --- | --- | --- | --- | --- |
@@ -16,6 +16,11 @@ Twenty-three profiles are ready for use. Each one is chosen explicitly; no provi
 | `tournament-bracket` | `[TournamentMatch]`: one final, at most two matches lead to the same one | `TournamentBracketLayout`, a column for each round | right angles | [JSON](../Examples/tournament-bracket.json), [image](images/tournament-bracket.svg) |
 | `organization-chart` | `OrganizationChart`: one head, assistants without reports | `OrganizationChartLayout`, teams side by side or stacked | right angles, second lines around boxes | [JSON](../Examples/organization-chart.json), [image](images/organization-chart.svg), [stacked](images/organization-chart-stacked.svg) |
 | `family-tree` | `FamilyTree`: one or two partners in a family, one family of origin, no cycle | `FamilyTreeLayout`, a row for each generation | right angles | [JSON](../Examples/family-tree.json), [image](images/family-tree.svg) |
+| `decision-tree` | `[DecisionPoint]`: one first decision, probabilities after a chance add up to 1, results have no branches | `DecisionTreeLayout`, grows to the right | slanted, then level under the text | [JSON](../Examples/decision-tree.json), [image](images/decision-tree.svg) |
+| `fault-tree` | `[FaultEvent]`: one top event, a gate for each event with causes | `FaultTreeLayout`, a gate below each event | right angles | [JSON](../Examples/fault-tree.json), [image](images/fault-tree.svg) |
+| `bow-tie` | `BowTie`: threats, one event, consequences, barriers on each path | `BowTieLayout`, a row for each path | level, bent beside the event | [JSON](../Examples/bow-tie.json), [image](images/bow-tie.svg) |
+| `entity-relationship` | `TableGraph`: tables with rows, links between rows or tables | `TableGraphLayout`, columns from the links or from the caller | curves between the tables | [JSON](../Examples/entity-relationship.json), [image](images/entity-relationship.svg) |
+| `data-lineage` | same, with arrows | same | same | [JSON](../Examples/data-lineage.json), [image](images/data-lineage.svg) |
 | `circular-network` | `MeasuredGraph` | `CircularNetworkLayout`, input order on a circle | around boxes | [JSON](../Examples/circular-network.json), [image](images/circular-network.svg) |
 | `force-network` | `MeasuredGraph` | `ForceNetworkLayout`, distance follows the edges | around boxes | [JSON](../Examples/force-network.json), [image](images/force-network.svg) |
 | `clustered-network` | `MeasuredGraph` with groups | `ClusteredNetworkLayout` | around boxes | [JSON](../Examples/clustered-network.json), [image](images/clustered-network.svg) |
@@ -23,6 +28,13 @@ Twenty-three profiles are ready for use. Each one is chosen explicitly; no provi
 | `radial-network` | `RootedGraph`: every node reaches the root | `RadialNetworkLayout`, a ring for each distance | around boxes | [JSON](../Examples/radial-network.json), [image](images/radial-network.svg) |
 | `rank-constrained-network` | `RankedGraph`: every node on one rank | `RankedNetworkLayout`, four directions | between the nodes of each rank | [JSON](../Examples/rank-constrained-network.json), [image](images/rank-constrained-network.svg) |
 | `shaped-control-flow` | same, with a `shape` for each step | same | same | [JSON](../Examples/shaped-control-flow.json), [image](images/shaped-control-flow.svg) |
+| `valued-network` | `MeasuredGraph`, with values as size, color and line width | `ForceNetworkLayout`, groups as hulls | around nodes | [JSON](../Examples/valued-network.json), [image](images/valued-network.svg) |
+| `concept-map` | `MeasuredGraph` with words on the edges | `ForceNetworkLayout` | around boxes | [JSON](../Examples/concept-map.json), [image](images/concept-map.svg) |
+| `ring-network` | `RingNetwork`: every node on one ring | `RingNetworkLayout`, the most important nodes in the middle | around nodes | [JSON](../Examples/ring-network.json), [image](images/ring-network.svg) |
+| `bipartite-network` | `BipartiteGraph`: every node in one column, no edge inside a column | `BipartiteNetworkLayout`, order with few crossings or as given | curves | [JSON](../Examples/bipartite-network.json), [image](images/bipartite-network.svg) |
+| `neural-network` | `RankedGraph`: every node on one rank | `RankedNetworkLayout(line: .straight)` | straight | [JSON](../Examples/neural-network.json), [image](images/neural-network.svg) |
+| `bundled-network` | `MeasuredGraph` with groups, also nested | `BundledNetworkLayout`, groups along a circle | bundles along the groups | [JSON](../Examples/bundled-network.json), [image](images/bundled-network.svg) |
+| `causal-loop` | `CausalGraph`: links with a direction of effect, loops along links | `CausalLoopLayout` | arcs around the middle of a loop | [JSON](../Examples/causal-loop.json), [image](images/causal-loop.svg) |
 | `process-chain` | `MeasuredGraph`: one start, no branch, no cycle | `ProcessChainLayout`, in one line or in rows | straight | [JSON](../Examples/process-chain.json), [image](images/process-chain.svg) |
 | `process-cycle` | `MeasuredGraph`: one circle through all nodes | `ProcessCycleLayout`, equal angles, both directions | arcs | [JSON](../Examples/process-cycle.json), [image](images/process-cycle.svg) |
 | `swimlane-process` | `MeasuredGraph`: every node in a group, no groups in groups | `SwimlaneLayout`, a lane for each group, four directions | right angles around the steps | [JSON](../Examples/swimlane.json), [image](images/swimlane.svg) |
@@ -58,10 +70,28 @@ For documents, prefer GraphGraphicsPDF: it draws with the font that measured the
 - `StructuredDataLayout` and `TournamentBracketLayout` give all rows of a card the width of the widest one. Set `GraphStyle.nodeAlignment` to `leading` for them.
 - `OrganizationChartLayout` puts assistants beside the line below their manager. With `stacksTeams`, a team in which nobody has reports becomes a list. Second reporting lines are dashed, bow around boxes and may cross other lines.
 - `FamilyTreeLayout` allows two parents, several partners, ancestors on both sides and partners from different generations. The mark between two partners is a node of its own, for example with the year. People in one row are of one generation, not of one age. The order of siblings changes only to save crossings. At most 1,000 people and families.
+- `DecisionTreeLayout` draws squares for decisions, circles for chances and triangles for results. `DecisionValues` computes the expected values and the best branches first, for gains or for costs; the caller writes them into captions and gives the best branches a thick line. A tie goes to the first branch.
+- `FaultTreeLayout` has AND and OR gates and no others. `FaultProbabilities` assumes that causes don't depend on each other. An event that stands in the tree twice breaks that assumption, so the result is only an estimate then.
+- `BowTieLayout` has one event. Barriers stand on the path that they protect, and a barrier for two paths is drawn twice.
+
+## Tables with rows
+
+`TableGraphLayout` draws entity-relationship diagrams and data lineage. It reads no SQL and no database: the caller measures one node for each row.
+
+- `GraphEnd` marks the ends of a relation in crow's foot notation: one, many, zero or one, one or more, zero or more. Assistive technologies announce it.
+- Without `columns`, the links decide the column of a table. Lines run between the tables of a column, not through them.
+- Set `GraphStyle.nodeAlignment` to `leading`, so that the names of rows start at one line.
 
 ## Lines
 
 `GraphLine` on `MeasuredEdge`, `TreeItem` and `GraphScene.Edge` makes a line dashed, dotted, thicker or colored, in SVG, PDF and SwiftUI ([JSON](../Examples/line-styles.json), [image](images/line-styles.svg)). Every layout keeps it and none depends on it. The width is a multiple of `GraphStyle.lineWidth`, up to 10, and arrowheads grow with thick lines. A color is used in light and dark drawings alike, so choose one that shows on both. Assistive technologies don't announce the line; say in the label of the edge or in the caption what it stands for.
+
+## Values, colors and legends
+
+- `GraphValueScale.side` turns a value into the side of a circle, so that the area is proportional to the value. `GraphValueScale.width` does the same for the width of a line.
+- `MeasuredNode.color` and `MeasuredGroup.color` replace the color of the style, in light and dark drawings alike. A label inside a colored node becomes black or white, whichever is easier to read.
+- `MeasuredNode.caption` stands beside or below the outline, for circles that are too small for a name. The force and ring networks, decision trees and fault trees make room for it. The other layouts throw `GraphIssue.unsupported(.captions, …)`.
+- `GraphScene.withLegend(_:)` adds a legend below a finished scene. Assistive technologies announce the entry with every node and line of the same color or line. If two entries look the same, the first one counts.
 
 ## Networks
 
@@ -72,6 +102,10 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - Parallel edges, both directions between two nodes and loops have lines of their own. Labels stand beside their line, away from boxes.
 - `ForceNetworkLayout` and `ClusteredNetworkLayout` use stress majorization ([Gansner, Koren and North 2004](https://doi.org/10.1007/978-3-540-31843-9_25)). Position on the page means nothing beyond "a short way apart".
 - `ClusteredNetworkLayout` places every group for itself, so a node stands where its own group needs it. Edges may end at a group.
+- `ForceNetworkLayout` draws groups as hulls that hold their nodes. Hulls may overlap, and a node of another group inside of one is reported as `approximated`. Edges can't end at a hull. Take `ClusteredNetworkLayout` where groups must be apart.
+- `RingNetworkLayout` gives the ring a meaning, not the angle. The caller sorts the nodes into rings.
+- `BundledNetworkLayout` bundles edges after [Holten 2006](https://doi.org/10.1109/TVCG.2006.147). It shows where many relations run. One line can't always be followed inside a bundle, so select or color it.
+- `CausalLoopLayout` doesn't search for loops. The caller names them, and `CausalGraph.kind(of:)` says whether one reinforces or balances.
 - `RankedNetworkLayout` never guesses a rank. It changes the order inside a rank to save crossings, or keeps it with `order: .input`. Only this layout, the process chain and the swimlanes use the direction of the graph.
 - `RadialNetworkLayout` counts edges without their direction. A node that can't reach the root is an error.
 - Ports and constraints are rejected. Use dot for them.
@@ -85,7 +119,7 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - Ways back, loops and parallel edges are allowed. A label stands beside the start of its line, because that is where a decision is read.
 - Ways are chosen one after the other, by bends, crossings and length. That is no minimum for the whole drawing.
 
-`GraphNodeShape` gives a step the usual outline of a flowchart: box, capsule (start or end), diamond (decision) or parallelogram (data). `GraphNodeShape.size(for:height:padding:)` and `GraphText.node(…, shape:)` give the size that a label needs. Lines end at the outline in every layout of this section. `GraphvizGraphLayout` and `FamilyTreeLayout` do the same. The other tree layouts throw `GraphIssue.unsupported(.nodeShapes, …)`, because their lines would end beside it.
+`GraphNodeShape` gives a step the usual outline of a flowchart: box, capsule (start or end), diamond (decision) or parallelogram (data). Circle and triangle serve networks and decision trees, the AND and OR gates fault trees. `GraphNodeShape.size(for:height:padding:)` and `GraphText.node(…, shape:)` give the size that a label needs. Lines end at the outline in every layout of this section. `GraphvizGraphLayout`, `FamilyTreeLayout`, `DecisionTreeLayout`, `FaultTreeLayout` and `BowTieLayout` do the same. The other tree layouts throw `GraphIssue.unsupported(.nodeShapes, …)`, because their lines would end beside it.
 
 `WorkBreakdownLayout.codes(for:)` returns the codes 1, 1.1, 1.1.1 and so on. Put them into the labels before measuring.
 
@@ -105,14 +139,14 @@ These layouts are part of `GraphGraphicsCore`. They need no Graphviz and run on 
 - Choose dot for control flow with groups. fdp draws only straight lines as soon as one edge ends at a group, and they may cross other nodes.
 - circo often places nodes of dense graphs on top of each other, as Graphviz itself does, and some routes then end beside their node. Both are listed in the diagnostics. Use it for cycles.
 - circo can place a loop over a neighboring edge. Where dot leads an edge through the title of a group, the title moves to the side; it stays if there is no free place. Going down or up, groups with edges from outside are wide enough for that in most cases.
-- Graphviz only places and routes. Groups, outlines, lines and text are drawn by this package. dot knows the diamond itself; for capsules and parallelograms the line goes on from the box to the outline.
+- Graphviz only places and routes. Groups, outlines, lines and text are drawn by this package. dot knows the diamond itself; for the other shapes the line goes on from the box to the outline.
 - Graphviz never sees text. Labels in any language keep the size the caller measured.
 - A layout is at most 100,000 points per side, because Graphviz writes coordinates with five digits. dot places a flowchart with 5,000 nodes in about half a second; fdp and twopi took about 8 seconds for 500.
 - A running layout can't be stopped, and other Graphviz calls wait for it.
 
 ## Not supported
 
-Matrix, icicle and sunburst charts, circle packing, treemaps, sequence diagrams, complete UML notation, and parsing of DOT, Mermaid or PlantUML. Boxes and arrows alone don't make these. [ElkSwift](ElkComparison.md) was compared and isn't used.
+Matrix, icicle and sunburst charts, circle packing, treemaps, Sankey diagrams, state machines, BPMN, sequence diagrams, complete UML notation, and parsing of DOT, Mermaid or PlantUML. Boxes and arrows alone don't make these. [ElkSwift](ElkComparison.md) was compared and isn't used.
 
 ## Use in Swift Diagram Engine
 

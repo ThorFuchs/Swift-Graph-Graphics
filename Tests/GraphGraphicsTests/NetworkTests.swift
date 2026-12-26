@@ -33,6 +33,14 @@ private func contains(_ p: GraphPoint, _ box: GraphRect, _ shape: GraphNodeShape
     case .parallelogram:
         let slant = min(box.height * 0.35, box.width / 3), shift = slant * (box.maxY - p.y) / box.height
         return p.x >= box.x + shift && p.x <= box.maxX - slant + shift
+    case .circle: return (dx / box.width) * (dx / box.width) + (dy / box.height) * (dy / box.height) <= 0.25
+    case .triangle: return dy / box.height <= (p.x - box.x) / box.width / 2
+    case .andGate:
+        let rise = (box.y + 0.55 * box.height - p.y) / (0.55 * box.height), side = 2 * dx / box.width
+        return rise <= 0 || rise * rise + side * side <= 1
+    case .orGate:
+        let up = (box.maxY - p.y) / box.height, side = 2 * dx / box.width
+        return side <= 1 - up * up && up >= 0.15 * (1 - side * side)
     }
 }
 
@@ -159,7 +167,7 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
         let graph = try MeasuredGraph(nodes: [node("a", group: "g"), node("b", group: "g")], groups: [.init(id: "g")],
                                       edges: [.init(id: "e", source: .node("a"), target: .group("g"))])
         #expect(try ClusteredNetworkLayout().layout(graph).diagnostics.map(\.code) == [.missingRoute])
-        #expect(throws: GraphIssue.unsupported(.groups, provider: "force-network", element: .group("g"))) { _ = try ForceNetworkLayout().layout(graph) }
+        #expect(throws: GraphIssue.unsupported(.groupEndpoints, provider: "force-network", element: .edge("e"))) { _ = try ForceNetworkLayout().layout(graph) }
     }
 
     @Test func ringsFollowTheDistanceFromTheRoot() throws {
@@ -266,7 +274,7 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
         for seed in 0..<8 as Range<UInt64> {
             let random = try randomNetwork(24, extra: 14, seed: seed, labels: true)
             let nodes = try random.nodes.enumerated().map { index, node in
-                let shape = GraphNodeShape.allCases[(index + Int(seed)) % 4], size = shape.size(for: node.width, height: 15)
+                let shape = GraphNodeShape.allCases[(index + Int(seed)) % 8], size = shape.size(for: node.width, height: 15)
                 return try MeasuredNode(id: node.id, label: node.label, width: size.width, height: size.height, shape: shape)
             }
             let graph = try MeasuredGraph(direction: direction, nodes: nodes, edges: random.edges)
@@ -311,7 +319,7 @@ private func badRoutes(_ scene: GraphScene) -> [String] {
             let strokes = items.compactMap { item in if case .route(let section) = item.shape { section } else { nil } }
             #expect(strokes.flatMap { $0.flattened() }.allSatisfy { contains($0, frame, shape) })
             for words in [GraphVocabulary.english, .german] {
-                #expect((words.shapes[shape] == nil) == (shape == .box))
+                #expect((words.shapes[shape] == nil) == (shape == .box || shape == .circle), "a circle has no meaning of its own")
                 #expect(interaction.accessibilityElements(words)[0].value.contains(words.shapes[shape] ?? words.symbols[.database]!))
             }
         }

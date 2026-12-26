@@ -129,6 +129,30 @@ struct NetworkRouter {
         return .init(start: cut.a, segments: [.cubic(cut.b, cut.c, to: cut.d)])
     }
 
+    /// The straight line between two nodes, unless it touches another box.
+    func straight(from a: NodeID, to b: NodeID) -> GraphSection? {
+        guard let first = outlines[.node(a)], let second = outlines[.node(b)],
+              let section = Self.section(from: first, to: second, bow: 0, normal: (0, 0)) else { return nil }
+        return Self.hits(section, obstacles.filter { $0.id != .node(a) && $0.id != .node(b) }.map(\.frame)) == 0 ? section : nil
+    }
+
+    /// An arc with this height to the left of the way, or the nearest one that touches no other box.
+    func arc(from a: NodeID, to b: NodeID, bow: Double) -> (section: GraphSection, hits: Int)? {
+        guard let first = outlines[.node(a)], let second = outlines[.node(b)] else { return nil }
+        let p = first.frame.center, q = second.frame.center, distance = p.distance(to: q)
+        guard distance > 1e-6 else { return nil }
+        let normal = (x: (q.y - p.y) / distance, y: -(q.x - p.x) / distance), step = max(8, distance * 0.05)
+        let boxes = obstacles.filter { $0.id != .node(a) && $0.id != .node(b) }.map { $0.frame.insetBy(-Self.clearance) }
+        var best: (section: GraphSection, hits: Int)?
+        for change in [0.0, 1, -1, 2, -2, 3, -3, 4, 5, 6, 7, 8] {
+            guard let section = Self.section(from: first, to: second, bow: bow + (bow < 0 ? -change : change) * step, normal: normal) else { continue }
+            let hits = Self.hits(section, boxes)
+            if hits < best?.hits ?? .max { best = (section, hits) }
+            if hits == 0 { break }
+        }
+        return best
+    }
+
     private static func hits(_ section: GraphSection, _ boxes: [GraphRect]) -> Int {
         let points = section.flattened(steps: 24)
         var reach = GraphRect(x: points[0].x, y: points[0].y, width: 0, height: 0)
@@ -274,20 +298,75 @@ extension GraphScene {
          diagnostics: [GraphDiagnostic] = []) throws {
         let nodes = zip(graph.nodes, frames).map { GraphScene.Node($0, origin: .init(x: $1.x, y: $1.y)) }
         let routed = NetworkRouter(nodes: nodes, groups: groups, center: center).route(graph.edges)
-        try self.init(nodes: nodes, groups: groups, edges: routed.edges, diagnostics: diagnostics + routed.diagnostics)
+        try self.init(nodes: Self.placingCaptions(nodes, groups, routed.edges), groups: groups, edges: routed.edges, diagnostics: diagnostics + routed.diagnostics)
         self = try movedToOrigin()
     }
 
+    /// The same for groups that follow the nodes and captions, such as hulls. Lines pay no attention to them.
+    init(network graph: MeasuredGraph, frames: [GraphRect], center: GraphPoint? = nil,
+         surrounding: (_ nodes: [Node], _ edges: [Edge]) throws -> (groups: [Group], diagnostics: [GraphDiagnostic])) throws {
+        let nodes = zip(graph.nodes, frames).map { GraphScene.Node($0, origin: .init(x: $1.x, y: $1.y)) }
+        let routed = NetworkRouter(nodes: nodes, center: center).route(graph.edges), placed = Self.placingCaptions(nodes, [], routed.edges)
+        let around = try surrounding(placed, routed.edges)
+        try self.init(nodes: placed, groups: around.groups, edges: routed.edges, diagnostics: around.diagnostics + routed.diagnostics)
+        self = try movedToOrigin()
+    }
+
+    /// The place, from the first on, where a text covers the fewest boxes and lines.
+    static func clearest(_ places: [GraphRect], boxes: [GraphRect], edges: [Edge]) -> GraphRect? {
+        let lines = edges.filter { !$0.isConstraint }.flatMap { $0.sections.map { $0.flattened(steps: 12) } }
+        let costs = places.enumerated().map { order, place in
+            Double(order) * 0.3 + 40 * Double(boxes.count { $0.intersects(place) })
+                + 6 * Double(lines.count { line in zip(line, line.dropFirst()).contains { place.insetBy(-2).crosses($0, $1) } })
+        }
+        return costs.indices.min { costs[$0] < costs[$1] }.map { places[$0] }
+    }
+
+    /// Puts every caption below, above or beside its node, where it covers the fewest lines and nothing else.
+    static func placingCaptions(_ nodes: [Node], _ groups: [Group], _ edges: [Edge]) -> [Node] {
+        guard nodes.contains(where: { $0.caption != nil }) else { return nodes }
+        let lines = edges.filter { !$0.isConstraint }.flatMap { edge in
+            edge.sections.map { section in
+                let points = section.flattened(steps: 12)
+                var bounds = GraphRect(x: points[0].x, y: points[0].y, width: 0, height: 0)
+                for point in points { bounds.formUnion(point) }
+                return (points: points, bounds: bounds.insetBy(-6), room: 1 + (edge.line?.width ?? 1) / 2)
+            }
+        }
+        var taken = nodes.map(\.frame) + groups.compactMap { $0.label?.frame } + edges.compactMap { $0.label?.frame }
+        return nodes.map { node in
+            guard let caption = node.caption?.frame else { return node }
+            let c = node.frame.center, gap = Node.captionGap, dx = (node.frame.width + caption.width) / 2 + gap + 1, dy = (node.frame.height + caption.height) / 2 + gap
+            var best: (frame: GraphRect, cost: Double)?
+            for (order, center) in [GraphPoint(x: c.x, y: c.y + dy), .init(x: c.x, y: c.y - dy), .init(x: c.x + dx, y: c.y), .init(x: c.x - dx, y: c.y)].enumerated() {
+                let frame = GraphRect(center: center, width: caption.width, height: caption.height)
+                var cost = Double(order) * 0.3 + 40 * Double(taken.count { $0.intersects(frame) })
+                cost += 6 * Double(lines.count { line in
+                    line.bounds.intersects(frame) && zip(line.points, line.points.dropFirst()).contains { frame.insetBy(-line.room).crosses($0, $1) }
+                })
+                if cost < best?.cost ?? .infinity { best = (frame, cost) }
+            }
+            guard let best else { return node }
+            taken.append(best.frame)
+            return .init(node.value, origin: node.origin, captionCenter: best.frame.center)
+        }
+    }
+
     func movedToOrigin() throws -> GraphScene {
-        let dx = -bounds.x, dy = -bounds.y
+        try translated(x: -bounds.x, y: -bounds.y)
+    }
+
+    func translated(x dx: Double, y dy: Double) throws -> GraphScene {
+        func moved(_ point: GraphPoint) -> GraphPoint { .init(x: point.x + dx, y: point.y + dy) }
         func moved(_ label: Label?) -> Label? { label.map { .init($0.text, frame: $0.frame.translated(x: dx, y: dy)) } }
         return try GraphScene(
-            nodes: nodes.map { .init($0.value, origin: .init(x: $0.origin.x + dx, y: $0.origin.y + dy)) },
-            groups: groups.map { .init(id: $0.id, parent: $0.parent, frame: $0.frame.translated(x: dx, y: dy), label: moved($0.label)) },
+            nodes: nodes.map { .init($0.value, origin: moved($0.origin), captionCenter: $0.caption.map { moved($0.frame.center) }) },
+            groups: groups.map { .init(id: $0.id, parent: $0.parent, frame: $0.frame.translated(x: dx, y: dy), label: moved($0.label),
+                                      outline: $0.outline?.translated(x: dx, y: dy), color: $0.color) },
             edges: edges.map {
                 .init(id: $0.id, source: $0.source, target: $0.target, arrows: $0.arrows, sections: $0.sections.map { $0.translated(x: dx, y: dy) },
-                      label: moved($0.label), isConstraint: $0.isConstraint, line: $0.line)
-            }, diagnostics: diagnostics)
+                      label: moved($0.label), isConstraint: $0.isConstraint, line: $0.line, sourceEnd: $0.sourceEnd, targetEnd: $0.targetEnd)
+            }, legend: legend.map { .init($0.entry, origin: moved($0.origin)) }, diagnostics: diagnostics)
     }
 }
 
