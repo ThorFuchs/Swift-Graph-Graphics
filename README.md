@@ -83,6 +83,7 @@ let scene = try GraphvizGraphLayout(.dot).layout(graph)   // a MeasuredGraph
 Without a trait, the package has no dependencies and downloads nothing.
 
 - [Supported profiles, limits and examples](Documentation/Profiles.md)
+- [Matrix of the layouts since 0.4.0](Documentation/LayoutMatrix.md): expected geometry, tests, catalogue keys
 - [Comparison with ElkSwift](Documentation/ElkComparison.md)
 - [Plan and status](Documentation/Plan.md) · [Work in both repositories](Documentation/Codex.md)
 

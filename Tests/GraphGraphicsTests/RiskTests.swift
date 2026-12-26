@@ -149,6 +149,26 @@ private func crossed(_ scene: GraphScene) -> [String] {
         #expect(throws: GraphIssue.invalidID("a.0")) { try TableGraphLayout().layout(.init(tables: [tables[0], .init(id: "z", rows: tables[0].rows)], links: [])) }
     }
 
+    /// Two relations between the same rows, or the same tables, are two lines. Both still end at their row.
+    @Test(arguments: [2, 3, 6]) func parallelLinksStandSideBySide(count: Int) throws {
+        let tables = try ["a", "b"].map { id in try TableGraph.Table(id: .init(id), title: .init(id, width: 20, height: 15), rows: (0..<2).map { try node("\(id).\($0)", 70, 22) }) }
+        for (source, target) in [(GraphEndpoint.node("a.0"), GraphEndpoint.node("b.1")), (.group("a"), .group("b")), (.node("a.1"), .group("b"))] {
+            let links = (0..<count).map { TableGraph.Link(id: .init("e\($0)"), source: $0 % 2 == 0 ? source : target, target: $0 % 2 == 0 ? target : source) }
+            for columns in [nil, [["a", "b"]]] as [[[GroupID]]?] {
+                let scene = try TableGraphLayout().layout(.init(tables: tables, links: links, columns: columns)), rows = Dictionary(uniqueKeysWithValues: scene.nodes.map { ($0.id, $0.frame) })
+                var ways: Set<[GraphPoint]> = []
+                for edge in scene.edges {
+                    let points = edge.sections[0].flattened(), first = points[0], last = points[points.count - 1]
+                    ways.insert(edge.source == source ? points : points.reversed())
+                    for (end, point) in [(edge.source, first), (edge.target, last)] {
+                        if let row = end.nodeID.flatMap({ rows[$0] }) { #expect(point.y > row.y && point.y < row.maxY, "\(edge.id)") }
+                    }
+                }
+                #expect(ways.count == count, "\(source) to \(target)")
+            }
+        }
+    }
+
     @Test func marksOfRelationsAreDrawnAndAnnounced() throws {
         for end in GraphEnd.allCases {
             let strokes = end.strokes(at: .init(x: 100, y: 50), from: .init(x: 40, y: 50)), points = strokes.flatMap { $0.flattened() }
