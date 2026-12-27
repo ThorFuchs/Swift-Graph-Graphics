@@ -498,7 +498,7 @@ private func keep(_ name: String, pdf: Data) {
             // The nodes of a ring have their words beside them.
             let words = scene.nodes.map(\.value.label) + scene.nodes.compactMap(\.value.caption?.text)
             let first = try #require(words.first { !$0.isEmpty })
-            // PDFKit returns the underscores of this PDF apart from their words, so "customer_no" isn't found as a whole.
+            // PDFKit returns underscores apart from their words, also for the native PDF, so "customer_no" isn't found as a whole.
             for part in first.split(whereSeparator: { $0 == "\n" || $0 == "_" }) { #expect(text.contains(part), "searchable text") }
             let native = try GraphRenderer(scene).pdf()
             let nativeText = PDFDocument(data: native)?.string ?? ""
