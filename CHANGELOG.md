@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - `GraphLine`: single edges can be dashed, dotted, thicker or colored, in SVG, PDF and SwiftUI. `MeasuredEdge`, `TreeItem` and `GraphScene.Edge` have the optional property `line`, and every layout keeps it.
 - Seven layouts without Graphviz, on every platform: `TournamentBracketLayout`, `StructuredDataLayout` for JSON and YAML, `CauseEffectLayout` after Ishikawa, `ContainmentLayout` for boxes in boxes, `ProcessCycleLayout`, `OrganizationChartLayout` with assistants and second reporting lines, and `FamilyTreeLayout` with two parents for a child.
@@ -12,9 +12,16 @@
 - `GraphNodeShape` has the new cases `circle`, `triangle`, `andGate` and `orGate`. `GraphEnd` marks the ends of a relation in crow's foot notation.
 - `RankedNetworkLayout(line: .straight)` draws straight lines, as for neural networks.
 - `GraphIssue` has the new cases `notACycle`, `crowdedMatch`, `assistantWithReports`, `invalidFamily`, `sameSide`, `invalidProbability` and `misplaced`, `GraphFeature` the case `captions` and `GraphElementID` the case `legend`. A `switch` over all cases needs them.
-- [A matrix](Documentation/LayoutMatrix.md) lists what each new layout promises, its tests and its catalogue key.
+- [A matrix](https://github.com/ThorFuchs/Swift-Graph-Graphics/blob/0.5.0/Documentation/LayoutMatrix.md) lists what each new layout promises, its tests and its catalogue key.
 
 Drawings without a `line` do not change, except for titles of groups that Graphviz ran a line through, and narrow groups that dot now makes wider for their title.
+
+Known limits:
+
+- PDFKit finds names with underscores only in parts. Arabic and joined emoji can't be found by searching the PDF of `GraphGraphicsPDF`. Both are drawn right.
+- No person has checked the accessibility with VoiceOver yet.
+
+[Profiles and limits](https://github.com/ThorFuchs/Swift-Graph-Graphics/blob/0.5.0/Documentation/Profiles.md). Depend on it with `from: "0.5.0"`. Before 1.0 a minor version may add cases to an enumeration, as this one does.
 
 ## 0.4.0
 
