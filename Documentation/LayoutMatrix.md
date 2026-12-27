@@ -82,6 +82,8 @@ The catalogue also has the new keys `graphs/network/valued-network`, `concept-ma
 
 `RenderingTests` draws every example as bitmap, PDF and SwiftUI view and compares the ink of every single label, name, legend entry and line. With the trait `VectorKit` the same comparison goes through the SVG and a second engine. `comparisonNoticesEveryMissingPart` shows that the comparison fails for each part that is left out. `Scripts/check-consumer.sh` places all examples in an empty package that depends on the committed revision, and on macOS with the trait `Graphviz` also draws them in PDF and SwiftUI.
 
+In the PDF that Swift-VectorKit makes from the SVG, PDFKit returns the underscores of a name such as `customer_no` apart from its words, so a search for the whole name finds nothing. The example `data-lineage` shows it. The drawing is right.
+
 VoiceOver has two states, and they aren't the same:
 
 - **Data, automatic.** `examplesAreReadCompletely` reads the live view of all examples through the accessibility tree of macOS and compares names, values and order.
