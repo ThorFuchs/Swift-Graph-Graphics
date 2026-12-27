@@ -486,8 +486,10 @@ private func keep(_ name: String, _ image: CGImage) {
                 #expect((0.6...1.4).contains(share), "\(name): \(part.name) has \(share) of its ink")
             }
             let text = try #require(PDFDocument(data: pdf.data)?.string)
-            let first = try #require(scene.nodes.first { !$0.value.label.isEmpty })
-            for line in first.value.label.split(separator: "\n") { #expect(text.contains(line), "searchable text") }
+            // The nodes of a ring have their words beside them.
+            let words = scene.nodes.map(\.value.label) + scene.nodes.compactMap(\.value.caption?.text)
+            let first = try #require(words.first { !$0.isEmpty })
+            for line in first.split(separator: "\n") { #expect(text.contains(line), "searchable text") }
             keep("\(name)-svg", image)
         }
     }
