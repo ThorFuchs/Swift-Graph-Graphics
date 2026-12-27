@@ -111,6 +111,9 @@ private func passes(_ section: GraphSection, _ circle: GraphRect) -> Bool {
                 let frame = try #require(frames[id]), distances = corners(frame).map { hypot($0.x - middle.x, $0.y - middle.y) }
                 #expect(hypot(frame.center.x - middle.x, frame.center.y - middle.y) > inside && distances.allSatisfy { $0 < border }, "\(id) on \(ring.id)")
             }
+            let title = try #require(scene.groups.first { $0.id == ring.id }?.label).frame
+            #expect(corners(title).allSatisfy { hypot($0.x - middle.x, $0.y - middle.y) < border }, "the title of \(ring.id) leaves its ring")
+            #expect(scene.edges.allSatisfy { edge in let way = edge.sections[0].flattened(steps: 60); return !zip(way, way.dropFirst()).contains { title.crosses($0, $1) } })
             inside = border
         }
         #expect(scene.nodes.allSatisfy { node in input.rings.first { $0.nodes.contains(node.id) }?.id == node.value.group })
@@ -241,6 +244,8 @@ private func passes(_ section: GraphSection, _ circle: GraphRect) -> Bool {
         for (link, edge) in zip(graph.links, scene.edges) {
             let line = edge.sections[0].flattened(steps: 60), sign = try #require(edge.label).frame.center
             #expect(edge.arrows == .forward)
+            let frame = try #require(edge.label).frame
+            #expect(scene.edges.allSatisfy { other in let way = other.sections[0].flattened(steps: 60); return !zip(way, way.dropFirst()).contains { frame.crosses($0, $1) } }, "\(edge.id): a line runs through the sign")
             #expect(hypot(sign.x - edge.sections[0].end.x, sign.y - edge.sections[0].end.y) < hypot(sign.x - edge.sections[0].start.x, sign.y - edge.sections[0].start.y), "the sign belongs to the arrowhead")
             #expect(!scene.nodes.contains { node in node.id != link.source && node.id != link.target && line.contains { node.frame.insetBy(0.5).contains($0) } })
         }

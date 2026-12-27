@@ -101,6 +101,18 @@ import Testing
         for element in elements { #expect(element.actions.map { $0.name }.sorted() == ["Auswählen", "Öffnen"]) }
     }
 
+    /// Values, signs, rows and barriers are read with their names in every layout of Documentation/LayoutMatrix.md.
+    @Test func examplesAreReadCompletely() throws {
+        for (name, scene) in try Samples.examples() {
+            let screen = Screen(Host(scene: scene, model: Model()), width: 1000, height: 800)
+            let expected = GraphInteraction(scene).accessibilityElements(.german), elements = screen.elements
+            // A label can have several lines. How the system joins them doesn't matter here.
+            func words(_ text: String) -> [Substring] { text.split { $0.isWhitespace } }
+            #expect(elements.map { words($0.label) } == expected.map { words($0.label) }, "\(name)")
+            #expect(elements.map { words($0.value) } == expected.map { words($0.value) }, "\(name)")
+        }
+    }
+
     @Test func actionsSelectAndOpen() async throws {
         let model = Model(), screen = Screen(Host(scene: try network(), model: model), width: 600, height: 400)
         #expect(screen.elements.count == 5 && screen.elements.allSatisfy { !$0.isSelected })

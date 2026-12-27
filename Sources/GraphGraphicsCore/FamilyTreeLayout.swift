@@ -411,11 +411,12 @@ public struct FamilyTreeLayout: GraphLayoutProvider {
             if !households[link.lower].members.isEmpty, let to = outlines[input.people[link.child].id]?.border(behind: .init(x: end, y: 0), side: .top) { points.append(to) }
             routes[link.child] = points
         }
-        for (family, members) in input.families.enumerated() {
+        // A child is in one family, so its ID names the line. New families elsewhere don't change it.
+        for members in input.families {
             let source = members.union?.id ?? members.partners[0]
             for child in members.children {
                 guard let index = input.people.firstIndex(where: { $0.id == child }), let points = routes[index] else { continue }
-                edges.append(.init(id: .init("child/\(family + 1)/" + child.rawValue), source: .node(source), target: .node(child), arrows: .none, sections: Self.route(points)))
+                edges.append(.init(id: .init("child/" + child.rawValue), source: .node(source), target: .node(child), arrows: .none, sections: Self.route(points)))
             }
         }
         return try GraphScene(nodes: nodes, edges: edges).movedToOrigin()

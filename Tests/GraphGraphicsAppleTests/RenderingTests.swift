@@ -14,7 +14,7 @@ import SwiftUI
 import Testing
 
 /// Scenes with measured labels, one per profile.
-@MainActor private enum Samples {
+@MainActor enum Samples {
     static let text = GraphText(font: .init(size: 12))
 
     static func tree() throws -> [TreeItem] {
@@ -34,6 +34,41 @@ import Testing
             ("line-styles", try lines()),
             ("valued-network", try values()), ("table-graph", try tables()),
         ]
+    }
+
+    /// The layouts of Documentation/LayoutMatrix.md with their examples, measured again with the font that draws them.
+    static func examples() throws -> [(String, GraphScene)] {
+        func place<Layout: GraphLayoutProvider>(_ name: String, _ layout: Layout) throws -> (String, GraphScene) where Layout.Input: Decodable {
+            let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Examples")
+            let source = try JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(name + ".json")))
+            let input = try JSONDecoder().decode(Layout.Input.self, from: JSONSerialization.data(withJSONObject: measured(source)))
+            return (name, try layout.layout(input))
+        }
+        return [
+            try place("tournament-bracket", TournamentBracketLayout()), try place("structured-data", StructuredDataLayout()),
+            try place("cause-effect", CauseEffectLayout()), try place("containment", ContainmentLayout()),
+            try place("process-cycle", ProcessCycleLayout()), try place("organization-chart", OrganizationChartLayout()),
+            try place("family-tree", FamilyTreeLayout()), try place("ring-network", RingNetworkLayout()),
+            try place("bipartite-network", BipartiteNetworkLayout()), try place("bundled-network", BundledNetworkLayout()),
+            try place("causal-loop", CausalLoopLayout()), try place("decision-tree", DecisionTreeLayout()),
+            try place("fault-tree", FaultTreeLayout()), try place("bow-tie", BowTieLayout()),
+            try place("entity-relationship", TableGraphLayout()), try place("data-lineage", TableGraphLayout()),
+        ]
+    }
+
+    /// Boxes that are too narrow for their text on this system become wider, nothing becomes smaller.
+    private static func measured(_ value: Any) -> Any {
+        if let list = value as? [Any] { return list.map(measured) }
+        guard var object = value as? [String: Any] else { return value }
+        for (key, part) in object { object[key] = measured(part) }
+        guard let width = object["width"] as? Double else { return object }
+        if let words = object["text"] as? String {
+            object["width"] = max(width, text.measure(lines: words).width)
+        } else if let words = object["label"] as? String, !words.isEmpty {
+            let symbol = object["symbol"] == nil ? 0 : GraphSymbol.size + GraphSymbol.spacing
+            object["width"] = max(width, text.measure(lines: words).width + symbol + 16)
+        }
+        return object
     }
 
     /// Every outline a node can have.
@@ -169,66 +204,120 @@ private struct Part {
     let without: GraphScene
     var isRoute = false
 
-    /// Everything visible, one part at a time.
+    /// Everything visible, one part at a time. An invisible part keeps its place, so that the page stays the same.
     static func all(_ scene: GraphScene) throws -> [Part] {
-        func with(nodes: [GraphScene.Node]? = nil, groups: [GraphScene.Group]? = nil, edges: [GraphScene.Edge]? = nil) throws -> GraphScene {
-            let edges = edges ?? scene.edges
-            let missing = edges.filter { $0.sections.isEmpty }.map { GraphDiagnostic(.missingRoute, element: .edge($0.id), message: "removed") }
-            return try GraphScene(nodes: nodes ?? scene.nodes, groups: groups ?? scene.groups, edges: edges, legend: scene.legend, diagnostics: missing)
+        func with(nodes: [GraphScene.Node]? = nil, groups: [GraphScene.Group]? = nil, edges: [GraphScene.Edge]? = nil, legend: [GraphScene.LegendItem]? = nil) throws -> GraphScene {
+            try GraphScene(nodes: nodes ?? scene.nodes, groups: groups ?? scene.groups, edges: edges ?? scene.edges, legend: legend ?? scene.legend)
         }
-        func edge(_ edge: GraphScene.Edge, sections: [GraphSection], label: GraphScene.Label?) -> GraphScene.Edge {
-            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: sections, label: label, line: edge.line, sourceEnd: edge.sourceEnd, targetEnd: edge.targetEnd)
+        func node(_ node: GraphScene.Node, label: String, caption: MeasuredLabel?) throws -> GraphScene.Node {
+            let value = node.value
+            let changed = try MeasuredNode(id: node.id, label: label, width: value.width, height: value.height, group: value.group, symbol: label.isEmpty ? nil : value.symbol, shape: value.shape,
+                                           detailLines: label.isEmpty ? 0 : value.detailLines, color: value.color, caption: caption)
+            return .init(changed, origin: node.origin, captionCenter: node.caption?.frame.center)
         }
+        func edge(_ edge: GraphScene.Edge, label: GraphScene.Label?, line: GraphLine?) -> GraphScene.Edge {
+            .init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows, sections: edge.sections, label: label, line: line, sourceEnd: edge.sourceEnd, targetEnd: edge.targetEnd)
+        }
+        func blank(_ label: GraphScene.Label) -> GraphScene.Label { .init(" ", frame: label.frame) }
         var parts: [Part] = []
-        for (index, node) in scene.nodes.enumerated() where !node.value.label.isEmpty {
+        for (index, value) in scene.nodes.enumerated() {
             var nodes = scene.nodes
-            nodes[index] = .init(try .init(id: node.id, label: "", width: node.value.width, height: node.value.height, group: node.value.group, shape: node.value.shape,
-                                            color: node.value.color, caption: node.value.caption), origin: node.origin, captionCenter: node.caption?.frame.center)
-            parts.append(.init(name: "label \(node.id)", frame: node.frame, without: try with(nodes: nodes)))
+            if !value.value.label.isEmpty {
+                nodes[index] = try node(value, label: "", caption: value.value.caption)
+                parts.append(.init(name: "label \(value.id)", frame: value.frame, without: try with(nodes: nodes)))
+            }
+            if let caption = value.caption {
+                nodes[index] = try node(value, label: value.value.label, caption: .init(" ", width: caption.frame.width, height: caption.frame.height))
+                parts.append(.init(name: "caption \(value.id)", frame: caption.frame, without: try with(nodes: nodes)))
+            }
         }
         for (index, group) in scene.groups.enumerated() {
             guard let label = group.label else { continue }
             var groups = scene.groups
-            groups[index] = .init(id: group.id, parent: group.parent, frame: group.frame, outline: group.outline, color: group.color)
+            groups[index] = .init(id: group.id, parent: group.parent, frame: group.frame, label: blank(label), outline: group.outline, color: group.color)
             parts.append(.init(name: "label \(group.id)", frame: label.frame, without: try with(groups: groups)))
+        }
+        for (index, item) in scene.legend.enumerated() {
+            var legend = scene.legend
+            let label = MeasuredLabel(" ", width: item.entry.label.width, height: item.entry.label.height)
+            let entry: GraphLegendEntry = if let line = item.entry.line { .init(label, line: line) } else { .init(label, color: item.entry.color, shape: item.entry.shape) }
+            legend[index] = .init(entry, origin: item.origin)
+            parts.append(.init(name: "legend \(item.entry.label.text)", frame: item.frame, without: try with(legend: legend)))
         }
         let interaction = GraphInteraction(scene)
         for (index, value) in scene.edges.enumerated() where !value.isConstraint {
             var edges = scene.edges
             if let label = value.label {
-                edges[index] = edge(value, sections: value.sections, label: nil)
+                edges[index] = edge(value, label: blank(label), line: value.line)
                 parts.append(.init(name: "label \(value.id)", frame: label.frame, without: try with(edges: edges)))
             }
-            edges[index] = edge(value, sections: [], label: value.label)
-            // Room for the pen, and for a line that is exactly horizontal.
+            let clear = GraphColor(red: 0, green: 0, blue: 0, alpha: 0)
+            edges[index] = edge(value, label: value.label, line: .init(value.line?.pattern ?? .solid, width: value.line?.width ?? 1, color: clear))
+            // Room for the pen, for marks at the ends, and for a line that is exactly horizontal.
             let bounds = try #require(interaction.frame(of: .edge(value.id)))
-            parts.append(.init(name: "route \(value.id)", frame: bounds.insetBy(-4), without: try with(edges: edges), isRoute: true))
+            parts.append(.init(name: "route \(value.id)", frame: bounds.insetBy(-6), without: try with(edges: edges), isRoute: true))
         }
         return parts
     }
 }
 
-/// How much of the ink of every part `image` shows, compared with the reference: 1 is the same, 0 is missing.
+/// How much of the ink of every part an image shows, compared with the reference: 1 is the same, 0 is missing.
 ///
 /// A mean over the page misses small parts: all labels together are less than one percent of it.
 /// The box around a route also holds other nodes and lines, and routes of an indented tree share a
 /// trunk. So for routes only the pixels count that clearly change without it, and their neighbors.
-private func shares(_ image: CGImage, of scene: GraphScene, scale: Double) throws -> [(part: Part, share: Double)] {
-    let renderer = GraphRenderer(scene), canvas = renderer.drawing.canvas
-    let reference = try Ink(renderer.image(scale: scale)), candidate = try Ink(image)
-    return try Part.all(scene).map { part in
-        // Without an outer line the page can end earlier, but it starts at the same point.
-        let other = GraphRenderer(part.without)
-        try #require(other.drawing.canvas.x == canvas.x && other.drawing.canvas.y == canvas.y, "\(part.name)")
-        let without = try Ink(other.image(scale: scale))
-        var pixels = reference.pixels(in: part.frame, canvas: canvas, scale: scale)
-        if part.isRoute {
+/// For words it is the box around such pixels: SwiftUI blends the border of a node differently, and
+/// around a short word in a wide row that is as much as a quarter of its ink.
+/// White words on a dark node take ink away, so the amount of a part can be negative.
+private struct Reference {
+    struct Share {
+        let part: Part
+        let pixels: [(x: Int, y: Int)]
+        let background, expected: Double
+    }
+
+    let shares: [Share]
+
+    init(_ scene: GraphScene, scale: Double) throws {
+        let renderer = GraphRenderer(scene), canvas = renderer.drawing.canvas
+        let reference = try Ink(renderer.image(scale: scale))
+        var result: [Share] = []
+        for part in try Part.all(scene) {
+            let other = GraphRenderer(part.without)
+            try #require(other.drawing.canvas == canvas, "\(part.name)")
+            let without = try Ink(other.image(scale: scale))
+            var pixels = reference.pixels(in: part.frame, canvas: canvas, scale: scale)
             func changes(_ x: Int, _ y: Int) -> Bool { abs(reference.at(x, y) - without.at(x, y)) > 0.2 }
-            pixels = pixels.filter { p in (-1...1).contains { dy in (-1...1).contains { dx in changes(p.x + dx, p.y + dy) } } }
+            if part.isRoute {
+                pixels = pixels.filter { p in (-1...1).contains { dy in (-1...1).contains { dx in changes(p.x + dx, p.y + dy) } } }
+            } else {
+                // The box around the words. Letters may move a little inside of it.
+                let words = pixels.filter { changes($0.x, $0.y) }, room = Int((1.5 * scale).rounded(.up))
+                let left = (words.map(\.x).min() ?? 0) - room, right = (words.map(\.x).max() ?? 0) + room
+                let top = (words.map(\.y).min() ?? 0) - room, bottom = (words.map(\.y).max() ?? 0) + room
+                pixels = pixels.filter { $0.x >= left && $0.x <= right && $0.y >= top && $0.y <= bottom }
+            }
+            let background = without.amount(at: pixels), expected = reference.amount(at: pixels) - background
+            #expect(abs(expected) > 1, "\(part.name) has ink")
+            result.append(.init(part: part, pixels: pixels, background: background, expected: expected))
         }
-        let background = without.amount(at: pixels), expected = reference.amount(at: pixels) - background
-        #expect(expected > 0, "\(part.name) has ink")
-        return (part, (candidate.amount(at: pixels) - background) / expected)
+        shares = result
+    }
+
+    func compare(_ image: CGImage) throws -> [(part: Part, share: Double)] {
+        let candidate = try Ink(image)
+        return shares.map { ($0.part, (candidate.amount(at: $0.pixels) - $0.background) / $0.expected) }
+    }
+
+    /// Several tests compare with the same scene.
+    @MainActor private static var known: [String: Reference] = [:]
+
+    @MainActor static func of(_ name: String, _ scene: GraphScene, scale: Double) throws -> Reference {
+        let key = "\(name)@\(scale)"
+        if let reference = known[key] { return reference }
+        let reference = try Reference(scene, scale: scale)
+        known[key] = reference
+        return reference
     }
 }
 
@@ -255,6 +344,11 @@ private func keep(_ name: String, _ image: CGImage) {
         CGImageDestinationAddImage(destination, image, nil)
         CGImageDestinationFinalize(destination)
     }
+}
+
+private func keep(_ name: String, pdf: Data) {
+    guard let folder = ProcessInfo.processInfo.environment["GRAPH_IMAGES"] else { return }
+    try? pdf.write(to: URL(fileURLWithPath: folder).appendingPathComponent(name + ".pdf"))
 }
 
 @MainActor @Suite struct RenderingTests {
@@ -300,46 +394,47 @@ private func keep(_ name: String, _ image: CGImage) {
     }
 
     @Test func canvasBitmapAndPDFShowTheSameDrawing() throws {
-        for (name, scene) in try Samples.all() {
-            for scale in [1.0, 2.0, 3.0] {
-                let renderer = GraphRenderer(scene)
-                let bitmap = try renderer.image(scale: scale)
-                let document = try rasterize(renderer.pdf(), scale: scale)
-                let snapshot = ImageRenderer(content: GraphSceneView(scene: scene))
-                snapshot.scale = scale
-                let canvas = try #require(snapshot.cgImage)
-                #expect(abs(canvas.width - bitmap.width) <= 1 && abs(canvas.height - bitmap.height) <= 1)
-                let pdfDifference = try difference(bitmap, document), canvasDifference = try difference(bitmap, canvas)
-                print("image comparison \(name) @\(Int(scale))x: PDF \(pdfDifference), Canvas \(canvasDifference)")
-                #expect(pdfDifference < 0.005, "\(name) PDF")
-                #expect(canvasDifference < 0.005, "\(name) Canvas")
-                for (output, image) in [("PDF", document), ("Canvas", canvas)] {
-                    let shares = try shares(image, of: scene, scale: scale)
-                    print("ink \(name) @\(Int(scale))x \(output): \(shares.map { $0.share }.min() ?? 1) to \(shares.map { $0.share }.max() ?? 1)")
-                    for (part, share) in shares { #expect((0.75...1.25).contains(share), "\(name) \(output) @\(scale)x: \(part.name) has \(share) of its ink") }
-                }
-                if scale == 2 {
-                    keep("\(name)-canvas", canvas)
-                    keep("\(name)-pdf", document)
-                }
-            }
+        for (name, scene) in try Samples.all() { for scale in [1.0, 2.0, 3.0] { try compare(name, scene, scale: scale) } }
+    }
+
+    /// The same for each of the layouts in Documentation/LayoutMatrix.md.
+    @Test func examplesLookTheSameInCanvasBitmapAndPDF() throws {
+        for (name, scene) in try Samples.examples() { try compare(name, scene, scale: 2) }
+    }
+
+    private func compare(_ name: String, _ scene: GraphScene, scale: Double) throws {
+        let renderer = GraphRenderer(scene)
+        let bitmap = try renderer.image(scale: scale)
+        let document = try rasterize(renderer.pdf(), scale: scale)
+        let snapshot = ImageRenderer(content: GraphSceneView(scene: scene))
+        snapshot.scale = scale
+        let canvas = try #require(snapshot.cgImage)
+        #expect(abs(canvas.width - bitmap.width) <= 1 && abs(canvas.height - bitmap.height) <= 1)
+        let pdfDifference = try difference(bitmap, document), canvasDifference = try difference(bitmap, canvas)
+        print("image comparison \(name) @\(Int(scale))x: PDF \(pdfDifference), Canvas \(canvasDifference)")
+        #expect(pdfDifference < 0.005, "\(name) PDF")
+        #expect(canvasDifference < 0.005, "\(name) Canvas")
+        let reference = try Reference.of(name, scene, scale: scale)
+        for (output, image) in [("PDF", document), ("Canvas", canvas)] {
+            let shares = try reference.compare(image)
+            print("ink \(name) @\(Int(scale))x \(output): \(shares.map { $0.share }.min() ?? 1) to \(shares.map { $0.share }.max() ?? 1)")
+            for (part, share) in shares { #expect((0.75...1.25).contains(share), "\(name) \(output) @\(scale)x: \(part.name) has \(share) of its ink") }
+        }
+        if scale == 2 {
+            keep("\(name)-canvas", canvas)
+            keep("\(name)-pdf", document)
         }
     }
 
     /// The comparison above has to fail for every single label or line that is missing.
     @Test func comparisonNoticesEveryMissingPart() throws {
-        for (name, scene) in try Samples.all() {
-            var checked = 0
-            for part in try Part.all(scene) {
-                let broken = GraphRenderer(part.without)
-                // Without an outer line the page is smaller, which the comparison of the sizes notices.
-                guard broken.drawing.canvas == GraphRenderer(scene).drawing.canvas else { continue }
-                for (other, share) in try shares(broken.image(scale: 2), of: scene, scale: 2) where other.name == part.name {
-                    #expect(abs(share) < 0.01, "\(name): \(part.name)")
-                    checked += 1
-                }
+        for (name, scene) in try Samples.all() + Samples.examples() {
+            let reference = try Reference.of(name, scene, scale: 2)
+            #expect(reference.shares.count >= scene.edges.count, "\(name)")
+            for (index, share) in reference.shares.enumerated() {
+                let broken = try reference.compare(GraphRenderer(share.part.without).image(scale: 2))[index]
+                #expect(abs(broken.share) < 0.01, "\(name): \(share.part.name)")
             }
-            #expect(checked >= scene.nodes.count, "\(name)")
         }
     }
 
@@ -350,10 +445,10 @@ private func keep(_ name: String, _ image: CGImage) {
             renderer.scale = 2
             return try #require(renderer.cgImage)
         }
-        for (name, scene) in try Samples.all() {
+        for (name, scene) in try Samples.all() + Samples.examples() {
             let canvas = GraphRenderer(scene).drawing.canvas
             let browser = try image(GraphBrowser(scene: scene, selection: .constant(nil)), width: canvas.width, height: canvas.height)
-            for (part, share) in try shares(browser, of: scene, scale: 2) { #expect((0.75...1.25).contains(share), "\(name): \(part.name) has \(share) of its ink") }
+            for (part, share) in try Reference.of(name, scene, scale: 2).compare(browser) { #expect((0.75...1.25).contains(share), "\(name): \(part.name) has \(share) of its ink") }
             let selected = try image(GraphBrowser(scene: scene, selection: .constant(GraphElementID.node(scene.nodes[0].id))), width: canvas.width, height: canvas.height)
             #expect(try difference(browser, selected) > 0, "\(name): the selection is visible")
             // A smaller window shows all of it, smaller.
@@ -373,7 +468,8 @@ private func keep(_ name: String, _ image: CGImage) {
         // Swift-VectorKit draws Japanese and emoji a little smaller than Core Text, so the letters are a few
         // pixels apart. The comparison leaves this text out, but its ink has to match like any other.
         let smaller: Set<String> = ["日本語テキスト", "👩‍👩‍👧 emoji"]
-        for (name, scene) in try Samples.all() {
+        let samples = try Samples.all(), examples = try Samples.examples()
+        for (index, (name, scene)) in (samples + examples).enumerated() {
             let bitmap = try GraphRenderer(scene).image(scale: 2)
             let canvas = GraphRenderer(scene).drawing.canvas
             let ignored = scene.nodes.filter { smaller.contains($0.value.label) }.map { node in
@@ -389,15 +485,29 @@ private func keep(_ name: String, _ image: CGImage) {
             let pdf = try exporter.pdf(scene)
             let pdfDifference = try difference(bitmap, rasterize(pdf.data, scale: 2), ignoring: ignored)
             print("image comparison \(name) @2x: SVG PNG \(svgDifference), SVG PDF \(pdfDifference)")
-            #expect(svgDifference < 0.01 && pdfDifference < 0.01, "\(name)")
-            let shares = try shares(image, of: scene, scale: 2)
+            // Core Text sets letters on whole pixels, the other engine doesn't, and its letters are lighter. This adds up
+            // with the number of words: the tables of the examples are full of them. The ink of each part is checked below.
+            #expect(svgDifference < (index < samples.count ? 0.01 : 0.012), "\(name)")
+            #expect(pdfDifference < 0.01, "\(name)")
+            let shares = try Reference.of(name, scene, scale: 2).compare(image)
             print("ink \(name) @2x SVG: \(shares.map { "\($0.part.name) \(($0.share * 100).rounded() / 100)" }.joined(separator: ", "))")
             for (part, share) in shares {
                 #expect((0.6...1.4).contains(share), "\(name): \(part.name) has \(share) of its ink")
             }
             let text = try #require(PDFDocument(data: pdf.data)?.string)
-            #expect(text.contains(scene.nodes[0].value.label), "searchable text")
+            // The nodes of a ring have their words beside them.
+            let words = scene.nodes.map(\.value.label) + scene.nodes.compactMap(\.value.caption?.text)
+            let first = try #require(words.first { !$0.isEmpty })
+            // PDFKit returns underscores apart from their words, also for the native PDF, so "customer_no" isn't found as a whole.
+            for part in first.split(whereSeparator: { $0 == "\n" || $0 == "_" }) { #expect(text.contains(part), "searchable text") }
+            let native = try GraphRenderer(scene).pdf()
+            let nativeText = PDFDocument(data: native)?.string ?? ""
+            for line in Set(words.flatMap { $0.split(separator: "\n") }).sorted() where !text.contains(line) || !nativeText.contains(line) {
+                print("search \(name): \(line), SVG PDF \(text.contains(line)), PDF \(nativeText.contains(line))")
+            }
             keep("\(name)-svg", image)
+            keep("\(name)-svg", pdf: pdf.data)
+            keep("\(name)-pdf", pdf: native)
         }
     }
 

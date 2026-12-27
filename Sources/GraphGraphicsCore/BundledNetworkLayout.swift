@@ -108,7 +108,8 @@ public struct BundledNetworkLayout: GraphLayoutProvider {
 
         var edges: [GraphScene.Edge] = [], diagnostics: [GraphDiagnostic] = []
         let indices = Dictionary(uniqueKeysWithValues: input.nodes.enumerated().map { ($1.id, $0) })
-        for edge in input.edges {
+        let places = placesBeside(input.edges.map { ($0.source, $0.target) })
+        for (edge, place) in zip(input.edges, places) {
             guard let a = edge.source.nodeID.flatMap({ indices[$0] }), let b = edge.target.nodeID.flatMap({ indices[$0] }) else { continue }
             // The way up to the common group and down again. The common group itself only counts where nothing else bends the line.
             let shared = zip(paths[a], paths[b]).prefix { $0 == $1 }.count
@@ -119,7 +120,13 @@ public struct BundledNetworkLayout: GraphLayoutProvider {
             let up = paths[a].dropFirst(shared).reversed().map(stop), down = paths[b].dropFirst(shared).map(stop)
             var way = up + down
             if way.isEmpty { way = [shared > 0 ? stop(paths[a][shared - 1]) : .init(x: 0, y: 0)] }
-            func onRim(_ index: Int) -> GraphPoint { .init(x: rim * cos(angle[index]), y: rim * sin(angle[index])) }
+            // Edges between the same nodes start side by side, so that each has a part of its own outside of the bundle.
+            let room = min(input.nodes[a].width, input.nodes[a].height, input.nodes[b].width, input.nodes[b].height)
+            let shift = place.count > 1 ? place.position * min(5, room * 0.8 / Double(place.count - 1)) / rim : 0
+            func onRim(_ index: Int) -> GraphPoint {
+                let own = angle[index] + (index == min(a, b) ? shift : -shift)
+                return .init(x: rim * cos(own), y: rim * sin(own))
+            }
             edges.append(.init(id: edge.id, source: edge.source, target: edge.target, arrows: edge.arrows,
                                sections: [spline([onRim(a)] + way + [onRim(b)])], isConstraint: edge.isConstraint, line: edge.line))
         }

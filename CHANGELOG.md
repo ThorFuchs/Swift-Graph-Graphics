@@ -12,6 +12,7 @@
 - `GraphNodeShape` has the new cases `circle`, `triangle`, `andGate` and `orGate`. `GraphEnd` marks the ends of a relation in crow's foot notation.
 - `RankedNetworkLayout(line: .straight)` draws straight lines, as for neural networks.
 - `GraphIssue` has the new cases `notACycle`, `crowdedMatch`, `assistantWithReports`, `invalidFamily`, `sameSide`, `invalidProbability` and `misplaced`, `GraphFeature` the case `captions` and `GraphElementID` the case `legend`. A `switch` over all cases needs them.
+- [A matrix](Documentation/LayoutMatrix.md) lists what each new layout promises, its tests and its catalogue key.
 
 Drawings without a `line` do not change, except for titles of groups that Graphviz ran a line through, and narrow groups that dot now makes wider for their title.
 

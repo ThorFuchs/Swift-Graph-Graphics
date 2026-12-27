@@ -111,12 +111,23 @@ public struct TableGraphLayout: GraphLayoutProvider {
             return try MeasuredNode(id: .init(table.id.rawValue), label: "", width: card.width, height: card.height)
         }
         /// The middle of a row, from the middle of its table.
-        var middles: [NodeID: Double] = [:]
+        var middles: [NodeID: Double] = [:], heights: [NodeID: Double] = [:]
         for (card, box) in zip(cards, boxes) {
             guard let card else { continue }
-            for row in card.placed(in: .init(x: 0, y: -box.height / 2, width: box.width, height: box.height)).rows { middles[row.id] = row.frame.center.y }
+            for row in card.placed(in: .init(x: 0, y: -box.height / 2, width: box.width, height: box.height)).rows { (middles[row.id], heights[row.id]) = (row.frame.center.y, row.frame.height) }
         }
-        func offset(_ endpoint: GraphEndpoint) -> Double? { endpoint.nodeID.map { middles[$0] ?? 0 } }
+        // Links between the same two ends stand side by side, all inside of their rows.
+        func height(_ endpoint: GraphEndpoint) -> Double {
+            switch endpoint {
+            case .node(let id, _): heights[id] ?? 0
+            case .group(let id): tables[id].map { boxes[$0].height } ?? 0
+            }
+        }
+        let shifts = zip(input.links, placesBeside(input.links.map { ($0.source, $0.target) })).map { link, place in
+            place.count > 1 ? place.position * min(12, min(height(link.source), height(link.target)) * 0.6 / Double(place.count - 1)) : 0
+        }
+        /// Where a link meets its row, from the middle of the table.
+        func offset(_ endpoint: GraphEndpoint, of link: Int) -> Double? { endpoint.nodeID.map { (middles[$0] ?? 0) + shifts[link] } }
         // Links inside of a column are drawn here afterwards.
         var column = [Int](repeating: 0, count: input.tables.count)
         for (number, members) in columns.enumerated() { for index in members { column[index] = number } }
@@ -127,7 +138,7 @@ public struct TableGraphLayout: GraphLayoutProvider {
         })
         let placed = try RankedNetworkLayout(rankGap: columnGap, nodeGap: tableGap).layout(.init(graph, ranks: columns.map { $0.map { boxes[$0].id } })) { edge, node in
             let index = across[edge]
-            return offset(node == boxes[ends[index].source].id ? input.links[index].source : input.links[index].target)
+            return offset(node == boxes[ends[index].source].id ? input.links[index].source : input.links[index].target, of: index)
         }
 
         var nodes: [GraphScene.Node] = [], groups: [GraphScene.Group] = []
@@ -152,7 +163,7 @@ public struct TableGraphLayout: GraphLayoutProvider {
                 let a = placed.nodes[ends[index].source].frame, b = placed.nodes[ends[index].target].frame, number = column[ends[index].source]
                 let free = [true, false].filter { side in [link.source, link.target].allSatisfy { !used.contains(.init(end: $0, isRight: side)) } }
                 let isRight = free.first ?? true, sign = isRight ? 1.0 : -1.0
-                var from = GraphPoint(x: isRight ? a.maxX : a.x, y: a.center.y + (offset(link.source) ?? 0)), to = GraphPoint(x: isRight ? b.maxX : b.x, y: b.center.y + (offset(link.target) ?? 0))
+                var from = GraphPoint(x: isRight ? a.maxX : a.x, y: a.center.y + (offset(link.source, of: index) ?? shifts[index])), to = GraphPoint(x: isRight ? b.maxX : b.x, y: b.center.y + (offset(link.target, of: index) ?? shifts[index]))
                 // A link from a row or a table to itself needs two places.
                 if link.source == link.target { (from.y, to.y) = (from.y - 6, to.y + 6) }
                 let bow = 2 * number + (isRight ? 1 : 0), out = from.x + sign * (40 + 10 * Double(bows[bow] % 4))

@@ -378,3 +378,14 @@ extension MeasuredGraph {
         guard nodes.count <= Self.networkNodes else { throw GraphIssue.tooLarge }
     }
 }
+
+/// For every link its place among those between the same two ends, in either direction: 0 in the middle, with steps of 1. A loop stands alone.
+func placesBeside<End: Hashable>(_ links: [(End, End)]) -> [(position: Double, count: Int)] {
+    var members: [Set<End>: [Int]] = [:]
+    for (index, link) in links.enumerated() where link.0 != link.1 { members[[link.0, link.1], default: []].append(index) }
+    var result = [(position: Double, count: Int)](repeating: (0, 1), count: links.count)
+    for indices in members.values {
+        for (position, index) in indices.enumerated() { result[index] = (Double(position) - Double(indices.count - 1) / 2, indices.count) }
+    }
+    return result
+}

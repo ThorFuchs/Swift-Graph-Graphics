@@ -86,9 +86,13 @@ public struct RingNetworkLayout: GraphLayoutProvider {
         func groups(_ nodes: [GraphScene.Node], _ edges: [GraphScene.Edge]) -> [GraphScene.Group] { input.rings.indices.map { position in
             let ring = input.rings[position], r = borders[position], frame = GraphRect(x: -r, y: -r, width: 2 * r, height: 2 * r)
             return GraphScene.Group(id: ring.id, parent: position + 1 < input.rings.count ? input.rings[position + 1].id : nil, frame: frame, label: ring.label.map { label in
-                // At the upper or lower end, or a little beside it.
-                let places = [(0.0, -1.0), (0, 1), (-0.35, -0.9367), (0.35, -0.9367), (-0.35, 0.9367), (0.35, 0.9367), (-0.6, -0.8), (0.6, -0.8), (-0.6, 0.8), (0.6, 0.8)].map { x, y in
-                    GraphRect(center: .init(x: x * (r - 5 - label.height / 2), y: y * (r - 5 - label.height / 2)), width: label.width, height: label.height)
+                // Inside of the border, from the upper or lower end to the sides.
+                let w = label.width / 2, h = label.height / 2, places = (0...18).flatMap { step -> [GraphRect] in
+                    let angle = Double(step) * .pi / 36, x = sin(angle), y = cos(angle)
+                    // So far out that the outer corner of the text still keeps its distance from the border.
+                    let along = x * w + y * h, room = along * along - w * w - h * h + (r - 4) * (r - 4)
+                    let distance = max(0, room > 0 ? room.squareRoot() - along : 0)
+                    return [(-x, -y), (x, -y), (-x, y), (x, y)].map { GraphRect(center: .init(x: $0 * distance, y: $1 * distance), width: label.width, height: label.height) }
                 }
                 return .init(label.text, frame: GraphScene.clearest(places, boxes: nodes.map(\.frame) + nodes.compactMap { $0.caption?.frame } + edges.compactMap { $0.label?.frame }, edges: edges) ?? places[0])
             }, outline: GraphNodeShape.circle.outline(in: frame))

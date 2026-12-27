@@ -36,9 +36,9 @@ Networks are placed without any dependency:
 let scene = try ClusteredNetworkLayout().layout(graph)   // a MeasuredGraph
 ```
 
-Size, color and line width can carry values, with groups as hulls and a legend:
+Size, color and line width can carry values, groups become hulls, and a legend can stand below:
 
-![A network with values, two groups and a legend](Documentation/images/valued-network.svg)
+![Authors in three groups, with circles as large as their number of papers](Documentation/images/valued-network.svg)
 
 Processes run through the lanes of the people who do the work:
 
@@ -83,6 +83,7 @@ let scene = try GraphvizGraphLayout(.dot).layout(graph)   // a MeasuredGraph
 Without a trait, the package has no dependencies and downloads nothing.
 
 - [Supported profiles, limits and examples](Documentation/Profiles.md)
+- [Matrix of the layouts since 0.4.0](Documentation/LayoutMatrix.md): expected geometry, tests, catalogue keys
 - [Comparison with ElkSwift](Documentation/ElkComparison.md)
 - [Plan and status](Documentation/Plan.md) · [Work in both repositories](Documentation/Codex.md)
 

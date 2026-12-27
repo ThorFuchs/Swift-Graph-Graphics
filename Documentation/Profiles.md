@@ -1,6 +1,6 @@
 # Supported profiles
 
-Thirty-five profiles are ready for use. Each one is chosen explicitly; no provider replaces another.
+Thirty-five profiles are ready for use. Each one is chosen explicitly; no provider replaces another. The [matrix of the layouts since 0.4.0](LayoutMatrix.md) lists what each new one promises, its tests and its catalogue key.
 
 | Profile | Input and its checks | Placement | Routing | Example |
 | --- | --- | --- | --- | --- |
@@ -192,4 +192,7 @@ A person still has to hear and feel it, in about five minutes. Run `swift run gr
 - [ ] Control-Option-Command-Space opens the actions. "Select" moves the outline, keeps the focus and is announced.
 - [ ] After zooming and dragging, the focus ring sits on the element.
 - [ ] In "Tidy tree", the Arabic, Japanese and German labels are pronounced and drawn completely.
+- [ ] In "Decision tree", nodes are read with their kind and value, and lines with their branch.
+- [ ] In "Entity relationship", a relation is read with both rows and "one" or "zero or many".
+- [ ] In "Family tree", both parents are read as connected to the mark between them, and the mark to the children.
 - [ ] With VoiceOver off, arrow keys, `n`, `p` and Escape work, and Tab leaves the graph.

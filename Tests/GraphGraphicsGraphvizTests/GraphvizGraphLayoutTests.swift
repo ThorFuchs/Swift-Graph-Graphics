@@ -74,8 +74,16 @@ private func distanceToBorder(_ point: GraphPoint, _ frame: GraphRect) -> Double
 
     @Test(arguments: GraphvizGraphLayout.Engine.allCases, [GraphDirection.down, .right]) func linesEndAtTheOutline(engine: GraphvizGraphLayout.Engine, direction: GraphDirection) throws {
         let shapes = GraphNodeShape.allCases
-        let nodes = try (0..<12).map { try MeasuredNode(id: .init("n\($0)"), label: "", width: Double(60 + $0 * 17 % 80), height: Double(30 + $0 * 11 % 50), shape: shapes[$0 % 8]) }
-        let edges = (0..<18).map { MeasuredEdge(id: .init("e\($0)"), source: .node(.init("n\($0 * 5 % 12)")), target: .node(.init("n\(($0 * 7 + 3) % 12)")), arrows: $0 % 3 == 0 ? .both : .forward) }
+        var nodes: [MeasuredNode] = [], edges: [MeasuredEdge] = []
+        for index in 0..<12 {
+            let width: Int = 60 + index * 17 % 80, height: Int = 30 + index * 11 % 50
+            nodes.append(try MeasuredNode(id: NodeID("n\(index)"), label: "", width: Double(width), height: Double(height), shape: shapes[index % 8]))
+        }
+        for index in 0..<18 {
+            let source: Int = index * 5 % 12, target: Int = (index * 7 + 3) % 12
+            let arrows: GraphArrows = index % 3 == 0 ? .both : .forward
+            edges.append(MeasuredEdge(id: EdgeID("e\(index)"), source: .node(NodeID("n\(source)")), target: .node(NodeID("n\(target)")), arrows: arrows))
+        }
         let graph = try MeasuredGraph(direction: engine == .dot ? direction : .down, nodes: nodes, edges: edges), scene = try GraphvizGraphLayout(engine).layout(graph)
         for edge in scene.edges where !scene.diagnostics.contains(where: { $0.element == "edge \(edge.id)" }) {
             for (endpoint, start) in [(edge.source, true), (edge.target, false)] {
@@ -87,6 +95,49 @@ private func distanceToBorder(_ point: GraphPoint, _ frame: GraphRect) -> Double
                 #expect(node.outline.contains(moved(3)) && !node.outline.contains(moved(-3)), "\(engine) \(edge.id) at \(node.id), \(node.value.shape)")
             }
         }
+    }
+
+    /// Graphviz only places. The scene keeps every ID and end of the input, like the scene of a native layout, and once stored
+    /// it is drawn again without Graphviz.
+    @Test func nativeAndGraphvizScenesHaveTheSameIdentities() throws {
+        let graph = try example("clustered-network"), scenes = [try ClusteredNetworkLayout().layout(graph), try GraphvizGraphLayout().layout(graph), try GraphvizGraphLayout(.fdp).layout(graph)]
+        for scene in scenes {
+            expectSameTopology(scene, graph)
+            let stored = try JSONDecoder().decode(GraphScene.self, from: JSONEncoder().encode(scene))
+            #expect(stored == scene)
+            #expect(SVGExporter().svg(stored) == SVGExporter().svg(scene))
+            let interaction = GraphInteraction(scene), native = GraphInteraction(scenes[0])
+            #expect(Set(interaction.readingOrder) == Set(native.readingOrder))
+            let labels = interaction.accessibilityElements().map(\.label), expected = native.accessibilityElements().map(\.label)
+            #expect(labels.sorted() == expected.sorted())
+            for node in scene.nodes { #expect(interaction.element(at: node.frame.center) == .node(node.id)) }
+        }
+    }
+
+    /// Multilingual words, a loop, parallel edges and a circle, with groups and a port.
+    @Test func wordsLoopsAndParallelEdgesWithGroupsAndPorts() throws {
+        let port = GraphPort(id: "out", side: .right, offset: 12)
+        let graph = try MeasuredGraph(direction: .right, nodes: [
+            .init(id: "größe", label: "Größe <&>", width: 90, height: 30, ports: [port], group: "gruppe"),
+            .init(id: "日本", label: "日本語", width: 70, height: 30, group: "gruppe"),
+            .init(id: "عربي", label: "نص عربي", width: 70, height: 30),
+        ], groups: [.init(id: "gruppe", label: .init("Übersicht \"1\"", width: 80, height: 16))], edges: [
+            .init(id: "ü1", source: .node("größe", port: "out"), target: .node("عربي"), arrows: .forward, label: .init("ja 👍", width: 40, height: 14)),
+            .init(id: "ü2", source: .node("größe"), target: .node("عربي"), arrows: .forward),
+            .init(id: "zurück", source: .node("عربي"), target: .node("größe"), arrows: .forward),
+            .init(id: "schleife", source: .node("日本"), target: .node("日本"), arrows: .forward),
+        ])
+        let scene = try GraphvizGraphLayout().layout(graph)
+        expectSameTopology(scene, graph)
+        #expect(scene.diagnostics.isEmpty, "\(scene.diagnostics)")
+        #expect(try GraphvizGraphLayout().layout(graph) == scene, "the same input gives the same scene")
+        let interaction = GraphInteraction(scene)
+        for edge in scene.edges {
+            let points = edge.sections.flatMap { $0.flattened(steps: 40) }
+            #expect(points.contains { interaction.element(at: $0, tolerance: 1) == .edge(edge.id) }, "\(edge.id) can be hit")
+        }
+        let node = try #require(scene.nodes.first), start = try tip(scene.edges.first, start: true), anchor = port.anchor(in: node.frame)
+        #expect(abs(start.x - anchor.x) < 1e-9 && abs(start.y - anchor.y) < 1e-9)
     }
 
     @Test func groupsPortsLabelsAndConstraints() throws {

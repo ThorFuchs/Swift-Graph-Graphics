@@ -9,15 +9,15 @@
 <g class="edge" data-id="partner/2/u3"><path d="M295.353,114L281.353,114" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
 <g class="edge" data-id="partner/1/u4"><path d="M135.774,206L149.774,206" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
 <g class="edge" data-id="partner/2/u4"><path d="M220.774,206L206.774,206" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/1/Paul"><path d="M123.5,34L123.5,68L186.353,68L186.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/1/Ruth"><path d="M123.5,34L123.5,68L114.353,68L114.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/2/Jens"><path d="M394.5,34L394.5,68L414.94,68L414.94,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/2/Anna"><path d="M394.5,34L394.5,68L320.353,68L320.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/3/Mia"><path d="M252.853,126L252.853,160L111.774,160L111.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/3/Tim"><path d="M252.853,126L252.853,160L319.774,160L319.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/3/Lena"><path d="M252.853,126L252.853,160L391.774,160L391.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/4/Noah"><path d="M178.274,218L178.274,252L141.524,252L141.524,276" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
-<g class="edge" data-id="child/4/Ella"><path d="M178.274,218L178.274,252L215.024,252L215.024,276" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Paul"><path d="M123.5,34L123.5,68L186.353,68L186.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Ruth"><path d="M123.5,34L123.5,68L114.353,68L114.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Jens"><path d="M394.5,34L394.5,68L414.94,68L414.94,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Anna"><path d="M394.5,34L394.5,68L320.353,68L320.353,92" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Mia"><path d="M252.853,126L252.853,160L111.774,160L111.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Tim"><path d="M252.853,126L252.853,160L319.774,160L319.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Lena"><path d="M252.853,126L252.853,160L391.774,160L391.774,184" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Noah"><path d="M178.274,218L178.274,252L141.524,252L141.524,276" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
+<g class="edge" data-id="child/Ella"><path d="M178.274,218L178.274,252L215.024,252L215.024,276" fill="none" stroke="#6c6c70" stroke-width="1.25"/></g>
 <g class="node" data-id="Karl"><title>Karl&#10;1931–2004</title><rect x="0" y="0" width="81" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
 <g class="node" data-id="u1"><title>⚭ 1956</title><path d="M107,10L140,10C146.627,10 152,15.373 152,22L152,22C152,28.627 146.627,34 140,34L107,34C100.373,34 95,28.627 95,22L95,22C95,15.373 100.373,10 107,10Z" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
 <g class="node" data-id="Greta"><title>Greta&#10;1935–2019</title><rect x="166" y="0" width="81" height="44" rx="6" fill="#0a5cc2" fill-opacity="0.12" stroke="#0a5cc2" stroke-width="1.25"/></g>
