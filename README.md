@@ -11,6 +11,7 @@ Draws graphs and ordered trees from measured data, natively in SwiftUI, PDF and 
 | **GraphGraphicsSwiftUI** | `GraphSceneView` and the interactive `GraphBrowser` with accessibility |
 | **GraphGraphicsGraphviz** | Automatic layout of graphs with [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) 0.3 or later. Needs the package trait `Graphviz`. |
 | **GraphGraphicsVectorKit** | PDF and PNG from the exported SVG with [Swift-VectorKit](https://github.com/ThorFuchs/Swift-VectorKit). Needs the package trait `VectorKit`. |
+| **GraphGraphicsScene** | Hands a graph to the shared `DiagramScene` of [Swift-DiagramKit](https://github.com/ThorFuchs/Swift-DiagramKit), with its SVG and its SwiftUI view with selection and context menus. Needs the package trait `DiagramScene`. |
 
 ```swift
 import GraphGraphicsCore
