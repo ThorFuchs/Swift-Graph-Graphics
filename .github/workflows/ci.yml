@@ -25,6 +25,8 @@ jobs:
           persist-credentials: false
       - run: swift test
       - run: swift test -c release
+      - name: Test the shared scene
+        run: swift test --traits DiagramScene --filter GraphGraphicsSceneTests --scratch-path .build-scene
       - name: Use the package in an empty one, without dependencies
         run: |
           git config --global --add safe.directory '*'

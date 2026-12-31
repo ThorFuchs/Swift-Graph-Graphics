@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New product `GraphGraphicsScene` with the trait `DiagramScene`: `DiagramScene(graph, style:)` turns a placed graph into the shared scene of Swift-DiagramKit, on every platform. Nodes, connections, groups and entries of the legend keep their IDs, so an app can select them, show a text at the pointer and offer a context menu. The other products and their drawings do not change.
+
 ## 0.5.0
 
 - `GraphLine`: single edges can be dashed, dotted, thicker or colored, in SVG, PDF and SwiftUI. `MeasuredEdge`, `TreeItem` and `GraphScene.Edge` have the optional property `line`, and every layout keeps it.
