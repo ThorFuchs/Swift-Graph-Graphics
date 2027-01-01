@@ -23,8 +23,7 @@ let package = Package(
         // Each is resolved only with its trait. The other products have no dependencies.
         .package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.4.0"),
         .package(url: "https://github.com/ThorFuchs/Swift-GraphViz.git", from: "0.3.0"),
-        // TODO: `from:` the release with `DiagramScene`, before this is merged.
-        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", revision: "90683177e39e3844b12f1e59c1e726fa97c546a1"),
+        .package(url: "https://github.com/ThorFuchs/Swift-DiagramKit.git", from: "0.4.0"),
     ],
     targets: [
         // Portable: validation, tree layouts, interaction and SVG.
