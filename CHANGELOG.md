@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 - New product `GraphGraphicsScene` with the trait `DiagramScene`: `DiagramScene(graph, style:)` turns a placed graph into the shared scene of Swift-DiagramKit, on every platform. Nodes, connections, groups and entries of the legend keep their IDs, so an app can select them, show a text at the pointer and offer a context menu. The other products and their drawings do not change.
 

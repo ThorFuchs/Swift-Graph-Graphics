@@ -72,7 +72,7 @@ Control flows with groups, ports, constraints and free ranks are placed by Graph
 Enable the trait where you add the package:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.5.0", traits: ["Graphviz"])
+.package(url: "https://github.com/ThorFuchs/Swift-Graph-Graphics.git", from: "0.6.0", traits: ["Graphviz"])
 ```
 
 ```swift
